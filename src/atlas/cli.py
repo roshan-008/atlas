@@ -22,6 +22,8 @@ from atlas.kernel.state_machine import current_status
 from atlas.kernel.store import Store
 from atlas.orchestrator import run_approve, run_execution, run_propose, run_tree
 from atlas.platform import create_platform
+from atlas.replication.report import render_markdown as render_replication_markdown
+from atlas.replication.workflow import replicate_paper
 from atlas.retrieval.find import find_prior_art
 from atlas.retrieval.recent import discover_recent_papers, render_recent_report, write_recent_artifacts
 from atlas.tree.final_report import render_final_report
@@ -205,6 +207,35 @@ def recent_cmd(
     if out_dir is not None:
         write_recent_artifacts(report, out_dir)
         console.print(f"\nWrote recent-literature artifacts: {out_dir}")
+
+
+@app.command("replicate")
+def replicate_cmd(
+    paper: Path = typer.Argument(..., exists=True, help="Paper text/markdown to replicate"),
+    observed: Path | None = typer.Option(
+        None,
+        exists=True,
+        help="Optional observed metrics JSON: {metrics:[{name,value,std,n}]}",
+    ),
+    out_dir: Path | None = typer.Option(
+        None,
+        help="Optional output directory for replication artifacts",
+    ),
+    proxy_run: bool = typer.Option(
+        False,
+        help="Generate deterministic proxy-smoke observed metrics when no observed JSON is supplied",
+    ),
+) -> None:
+    """Paper → assumptions/datasets/metrics → experiment DAG → replication report."""
+    report = replicate_paper(
+        paper,
+        observed_path=observed,
+        out_dir=out_dir,
+        proxy_run=proxy_run,
+    )
+    console.print(render_replication_markdown(report))
+    if out_dir is not None:
+        console.print(f"\nWrote replication artifacts: {out_dir}")
 
 
 @app.command("eval")

@@ -1,0 +1,16 @@
+{
+  "metrics": [
+    {
+      "name": "bleu",
+      "value": 28.1,
+      "std": 0.2,
+      "n": 5
+    },
+    {
+      "name": "perplexity",
+      "value": 4.25,
+      "std": 0.1,
+      "n": 5
+    }
+  ]
+}

@@ -1,10 +1,17 @@
 # Atlas
 
-Atlas is a claim-grounded scientific evidence tracing pipeline: proposal in,
-scope-honest prior-art report out, with a path from human-approved research
-trees to budgeted experiment execution. The current codebase is intentionally
-infrastructure-heavy: typed workflows, registries, local experiment tracking,
-artifact stores, benchmark suites, dashboards and deterministic demo packs.
+Atlas is a stateful autonomous research engine: idea in, scoped literature
+review, research-project state, workflow DAG, paper-replication plan,
+experiment registry and publishable artifact pack out. The current codebase is
+intentionally infrastructure-heavy: typed workflows, registries, relational
+experiment tracking, local artifact stores, benchmark suites, dashboards,
+replication reports and deterministic demo packs.
+
+Its core rule is that each subsystem uses its natural data structure instead of
+forcing everything into one fashionable shape: project lifecycle is a state
+machine, orchestration is a DAG, retrieval uses provider results plus a local
+index, experiments and metrics are relational tables, and graphs are reserved
+for citations, dependencies and workflows.
 
 ## Latest reproducible demo
 
@@ -18,6 +25,7 @@ Generated artifacts live in `bench/results/public_demo/`.
 | Knowledge coverage bar | 1.000 / 1.000 | content-addressed `final_state.json` |
 | Run dashboard | generated | `bench/results/public_demo/atlas-dashboard.html` |
 | Social/GitHub copy | generated | `bench/results/public_demo/social_posts.md` |
+| Paper replication demo | 2/2 metrics reproduced | `bench/results/replication_demo/replication_report.md` |
 
 ```bash
 PYTHONPATH=src:. .venv/bin/python -m bench.public_demo
@@ -35,8 +43,9 @@ PYTHONPATH=src:. .venv/bin/python -m bench.public_demo
 | Stage01–04 exact-id strict@20 | 0.900 point-in-time | still below the strict ≥0.95 bar |
 | Stage01–04 title-equivalent any@20 | **0.968 point-in-time** | clears the prior-art retention bar after identifier-loss correction |
 | Live no-key provider smoke | 9/9 calls OK | arXiv + OpenAlex + Crossref fallback stack works on real APIs |
-| Live recent-paper scan | 60 in-window pool → 10 relevant fresh papers | `atlas recent` frontier mode (server-side windowed), not a prior-art verdict |
+| Live recent-paper scan | 11 in-window pool → 2 relevant fresh papers | `atlas recent` frontier mode (server-side windowed), not a prior-art verdict |
 | Live no-key workflow | `SUCCEEDED`, 9 candidates → 9 knowledge items | real arXiv + OpenAlex + Crossref through the workflow DAG |
+| Paper replication demo | BLEU Δ -0.3000, perplexity Δ +0.0500, both reproduced | paper contract → experiment DAG → relational registry → report |
 
 ### Retrieval upgrades — before / after (`bench/results/stage1_upgraded/`)
 
@@ -93,6 +102,7 @@ atlas architecture
 atlas workflow-run "graph neural network retrieval" --config configs/atlas.offline.toml
 atlas dashboard --data-dir .atlas --output atlas-dashboard.html
 atlas eval-suite suite.json predictions.json
+atlas replicate examples/replication/mini_transformer.md --observed examples/replication/mini_transformer_observed.json --out-dir bench/results/replication_demo
 ```
 
 Atlas never reports “novel.” Its negative verdict is
@@ -130,6 +140,8 @@ Atlas now has a load-bearing research-OS spine around the original stage code:
 - `core/`: typed subsystem contracts, PyTorch-style registries, Hydra-style
   hierarchical config, MLflow/W&B-style local experiment tracking, content
   addressed artifact store.
+- `project.py`: central immutable `ResearchProject` state machine for idea →
+  literature review → planning → execution → evaluation → report.
 - `kernel/`: immutable objects, SQLite WAL store, evidence gate, event stream,
   state machines, derived beliefs and memory tiers. No LLM calls.
 - `workflow/`: LangGraph-style explicit workflow DAG with dependencies,
@@ -140,6 +152,8 @@ Atlas now has a load-bearing research-OS spine around the original stage code:
 - `retrieval/`: plugin retriever registry, canonical ladder, cached arXiv/S2
   clients, SPECTER + graph/age ranking, clustering, citation drilling and
   saturation/budget stop rules.
+- `index/`: local vector/lexical index boundary for semantic retrieval without
+  making the whole knowledge layer a graph.
 - `ingest/`: LlamaIndex-style separation of parsing, chunking, indexing,
   local lexical search and SourceSpan conversion.
 - `agents/`: replaceable judgment behind one lazy LiteLLM boundary, including
@@ -149,6 +163,12 @@ Atlas now has a load-bearing research-OS spine around the original stage code:
 - `execution/`: specs, restricted criteria interpreter, smoke/baseline gates,
   Docker and Modal runner interfaces, local/Ray task backend contracts, budget
   kill-switch and evidence write-back.
+- `experiments/`: dependency DAGs, ablation planning, compute budgeting,
+  bootstrap statistics and a SQLite-backed experiment/metric registry.
+- `replication/`: paper contract extraction, replication planning, metric
+  comparison, deviation analysis and report/artifact generation.
+- `reporting/`: project-level research reports from the state machine and
+  relational registry.
 - `eval/`: contamination-aware RetroNovelty schemas, OpenAI-Evals/OpenCompass
   style benchmark suites, objective metrics and pre-registered bars.
 - `dashboard.py`: local dashboard/run comparison output from tracked metrics.
@@ -179,6 +199,7 @@ PYTHONPATH=src:. .venv/bin/python -m bench.stage1_publishable
 PYTHONPATH=src:. .venv/bin/python -m bench.provider_smoke --max-results 5
 PYTHONPATH=src:. .venv/bin/python -m bench.public_demo
 PYTHONPATH=src:. .venv/bin/python -m atlas.cli recent "retrieval augmented generation" --days 365 --out-dir bench/results/recent_papers
+PYTHONPATH=src:. .venv/bin/python -m atlas.cli replicate examples/replication/mini_transformer.md --observed examples/replication/mini_transformer_observed.json --out-dir bench/results/replication_demo
 ```
 
 See [the executable laws](docs/laws.md), [threat model](docs/threat_model.md),

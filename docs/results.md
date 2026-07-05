@@ -31,6 +31,43 @@ Generated files:
 - `atlas-dashboard.html` — local run comparison dashboard.
 - `social_posts.md` — X, LinkedIn and README-ready copy grounded in metrics.
 
+## Paper replication demo
+
+Artifact directory: `bench/results/replication_demo/`
+
+Command:
+
+```bash
+PYTHONPATH=src:. .venv/bin/python -m atlas.cli replicate examples/replication/mini_transformer.md --observed examples/replication/mini_transformer_observed.json --out-dir bench/results/replication_demo
+```
+
+| Metric | Reported | Observed | Delta | Status |
+|---|---:|---:|---:|---|
+| BLEU | 28.4 | 28.1 | -0.3000 | `REPRODUCED` |
+| perplexity | 4.2 | 4.25 | +0.0500 | `REPRODUCED` |
+
+Interpretation:
+
+- This is the new research-engine path, not just retrieval: paper text →
+  extracted replication contract → experiment/dependency DAG → observed metric
+  comparison → deviation analysis → follow-up hypothesis tree.
+- Experiment metadata, metrics and artifacts are stored in
+  `experiment_registry/experiments.sqlite`, with JSONL mirrors for GitHub
+  readability.
+- The demo proves the local infrastructure path is wired end to end. It does
+  not prove broad real-world replication success across arbitrary papers.
+
+Generated files:
+
+- `replication_report.md` — human-readable replication result.
+- `replication_report.json` — machine-readable contract, graph and comparisons.
+- `replication_graph.mmd` — dependency graph for the replication plan.
+- `replication_metrics.svg` — shareable metric visual.
+- `research_project.json` — serialized central research project state.
+- `research_project_report.md` — project-level report generated from state +
+  registry.
+- `experiment_registry/experiments.sqlite` — relational experiment/metric store.
+
 ## Stage01–04 retention snapshot
 
 Artifact directory: `bench/results/stage1_publishable/`
@@ -145,6 +182,7 @@ PYTHONPATH=src:. .venv/bin/python -m bench.stage1_publishable
 PYTHONPATH=src:. .venv/bin/python -m bench.provider_smoke --max-results 5
 PYTHONPATH=src:. .venv/bin/python -m bench.public_demo
 PYTHONPATH=src:. .venv/bin/python -m atlas.cli recent "retrieval augmented generation" --days 365 --top-k 8 --per-provider 10 --out-dir bench/results/recent_papers
+PYTHONPATH=src:. .venv/bin/python -m atlas.cli replicate examples/replication/mini_transformer.md --observed examples/replication/mini_transformer_observed.json --out-dir bench/results/replication_demo
 ```
 
 For offline validation:

@@ -1,0 +1,16 @@
+flowchart TD
+  extract["extract\nExtract replication contract"]
+  environment["environment\nPrepare execution environment"]
+  extract --> environment
+  dataset_1["dataset_1\nPrepare WMT14"]
+  environment --> dataset_1
+  baseline["baseline\nBaseline reproduction"]
+  dataset_1 --> baseline
+  replication["replication\nReplication run"]
+  baseline --> replication
+  statistics["statistics\nStatistical comparison"]
+  replication --> statistics
+  deviation_analysis["deviation_analysis\nDeviation analysis"]
+  statistics --> deviation_analysis
+  hypothesis_tree["hypothesis_tree\nFollow-up hypothesis tree"]
+  deviation_analysis --> hypothesis_tree

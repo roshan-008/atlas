@@ -1,0 +1,239 @@
+{
+  "comparisons": [
+    {
+      "confidence_interval": [
+        27.924692,
+        28.275308
+      ],
+      "delta": -0.3,
+      "metric": "bleu",
+      "note": "observed value is within tolerance or confidence interval overlaps the reported value",
+      "observed": 28.1,
+      "relative_delta": -0.010563,
+      "reported": 28.4,
+      "status": "REPRODUCED",
+      "tolerance": 0.852
+    },
+    {
+      "confidence_interval": [
+        4.162346,
+        4.337654
+      ],
+      "delta": 0.05,
+      "metric": "perplexity",
+      "note": "observed value is within tolerance or confidence interval overlaps the reported value",
+      "observed": 4.25,
+      "relative_delta": 0.011905,
+      "reported": 4.2,
+      "status": "REPRODUCED",
+      "tolerance": 0.126
+    }
+  ],
+  "deviations": [
+    {
+      "explanation": "reported result reproduced within the configured tolerance/interval",
+      "metric": "bleu",
+      "next_check": "stress-test across seeds, data subsets and implementation variants",
+      "severity": "info"
+    },
+    {
+      "explanation": "reported result reproduced within the configured tolerance/interval",
+      "metric": "perplexity",
+      "next_check": "stress-test across seeds, data subsets and implementation variants",
+      "severity": "info"
+    }
+  ],
+  "followup_hypotheses": [
+    {
+      "hypothesis": "The reproduced result is robust across seeds and data slices",
+      "hypothesis_id": "h_stress_1",
+      "motivation": "core reported metrics reproduced in the current comparison",
+      "suggested_experiment": "run seed sweep and subgroup/error-slice analysis"
+    },
+    {
+      "hypothesis": "One extracted assumption is a hidden moderator of the reported result",
+      "hypothesis_id": "h_assumption_1",
+      "motivation": "paper contains explicit method/setup assumptions",
+      "suggested_experiment": "turn each assumption into a controlled ablation in the experiment graph"
+    }
+  ],
+  "graph": {
+    "graph_id": "replication_f31b4a5caeb4",
+    "nodes": [
+      {
+        "action": "parse paper assumptions, datasets, metrics and code hints",
+        "depends_on": [],
+        "inputs": {},
+        "name": "Extract replication contract",
+        "node_id": "extract",
+        "outputs": [
+          "target"
+        ],
+        "success_criteria": null
+      },
+      {
+        "action": "resolve implementation, dependencies and deterministic seeds",
+        "depends_on": [
+          "extract"
+        ],
+        "inputs": {
+          "implementation_hints": [
+            "https://github.com/example/mini-transformer",
+            "paper mentions implementation/code availability"
+          ]
+        },
+        "name": "Prepare execution environment",
+        "node_id": "environment",
+        "outputs": [
+          "environment_receipt"
+        ],
+        "success_criteria": "environment_receipt.resolved == true"
+      },
+      {
+        "action": "download/validate dataset checksum and split contract",
+        "depends_on": [
+          "environment"
+        ],
+        "inputs": {
+          "dataset": "WMT14",
+          "split": null
+        },
+        "name": "Prepare WMT14",
+        "node_id": "dataset_1",
+        "outputs": [
+          "dataset_1_receipt"
+        ],
+        "success_criteria": "dataset_1_receipt.validated == true"
+      },
+      {
+        "action": "run author/baseline configuration before changing anything",
+        "depends_on": [
+          "dataset_1"
+        ],
+        "inputs": {},
+        "name": "Baseline reproduction",
+        "node_id": "baseline",
+        "outputs": [
+          "baseline_metrics"
+        ],
+        "success_criteria": null
+      },
+      {
+        "action": "run target configuration across declared seeds",
+        "depends_on": [
+          "baseline"
+        ],
+        "inputs": {
+          "reported_metrics": [
+            "bleu",
+            "perplexity"
+          ]
+        },
+        "name": "Replication run",
+        "node_id": "replication",
+        "outputs": [
+          "observed_metrics"
+        ],
+        "success_criteria": null
+      },
+      {
+        "action": "compare reproduced metrics against paper values and tolerance",
+        "depends_on": [
+          "replication"
+        ],
+        "inputs": {},
+        "name": "Statistical comparison",
+        "node_id": "statistics",
+        "outputs": [
+          "metric_comparisons"
+        ],
+        "success_criteria": null
+      },
+      {
+        "action": "explain gaps using dataset, implementation, metric and stochasticity checks",
+        "depends_on": [
+          "statistics"
+        ],
+        "inputs": {},
+        "name": "Deviation analysis",
+        "node_id": "deviation_analysis",
+        "outputs": [
+          "deviation_report"
+        ],
+        "success_criteria": null
+      },
+      {
+        "action": "turn deviations and reproduced claims into next experiments",
+        "depends_on": [
+          "deviation_analysis"
+        ],
+        "inputs": {},
+        "name": "Follow-up hypothesis tree",
+        "node_id": "hypothesis_tree",
+        "outputs": [
+          "followup_hypotheses"
+        ],
+        "success_criteria": null
+      }
+    ]
+  },
+  "run_kind": "observed",
+  "status": "OBSERVED",
+  "target": {
+    "assumptions": [
+      {
+        "kind": "method",
+        "text": "We train a compact Transformer on the WMT14 dataset."
+      },
+      {
+        "kind": "method",
+        "text": "We use AdamW, label smoothing and a cosine schedule."
+      },
+      {
+        "kind": "limitation",
+        "text": "A limitation is that all reported numbers use three random seeds."
+      },
+      {
+        "kind": "method",
+        "text": "We evaluate with the same tokenization and checkpoint averaging protocol as the baseline."
+      }
+    ],
+    "datasets": [
+      {
+        "evidence": "Mini Transformer for Toy Translation. Abstract. We train a compact Transformer on the WMT14 dataset. We use AdamW, label smoothing and a cosine schedule. The main evaluation reports BLEU 28.4 and perpl",
+        "name": "WMT14",
+        "split": null
+      }
+    ],
+    "implementation_hints": [
+      {
+        "kind": "repository",
+        "value": "https://github.com/example/mini-transformer"
+      },
+      {
+        "kind": "text",
+        "value": "paper mentions implementation/code availability"
+      }
+    ],
+    "metrics": [
+      {
+        "evidence": "former on the WMT14 dataset. We use AdamW, label smoothing and a cosine schedule. The main evaluation reports BLEU 28.4 and perplexity 4.2 on the validation split. Code is available at https://github.com/example/mini-transformer.",
+        "higher_is_better": true,
+        "name": "bleu",
+        "tolerance": 0.852,
+        "unit": "",
+        "value": 28.4
+      },
+      {
+        "evidence": "WMT14 dataset. We use AdamW, label smoothing and a cosine schedule. The main evaluation reports BLEU 28.4 and perplexity 4.2 on the validation split. Code is available at https://github.com/example/mini-transformer. A limitation is tha",
+        "higher_is_better": false,
+        "name": "perplexity",
+        "tolerance": 0.126,
+        "unit": "",
+        "value": 4.2
+      }
+    ],
+    "paper_id": "mini_transformer",
+    "title": "Mini Transformer for Toy Translation."
+  }
+}

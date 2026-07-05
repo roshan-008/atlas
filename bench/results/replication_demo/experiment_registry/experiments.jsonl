@@ -1,0 +1,2 @@
+{"commit": null, "config_hash": "replication_f31b4a5caeb4", "created_at": "2026-07-05T13:57:47.331688+00:00", "dataset_hash": "WMT14", "experiment_id": "replication_f31b4a5caeb4", "hardware": null, "hypothesis_id": "mini_transformer", "model_hash": null, "seed": null, "status": "OBSERVED"}
+{"commit": null, "config_hash": "replication_f31b4a5caeb4", "created_at": "2026-07-05T14:25:36.199783+00:00", "dataset_hash": "WMT14", "experiment_id": "replication_f31b4a5caeb4", "hardware": null, "hypothesis_id": "mini_transformer", "model_hash": null, "seed": null, "status": "OBSERVED"}

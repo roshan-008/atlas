@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 PYTEST ?= $(PYTHON) -m pytest
 
-.PHONY: test compile stage1 provider-smoke recent live-workflow demo validate dashboard
+.PHONY: test compile stage1 provider-smoke recent live-workflow demo replication validate dashboard
 
 test:
 	PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTEST) -q -p no:cacheprovider
@@ -24,7 +24,10 @@ live-workflow:
 demo:
 	PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m bench.public_demo
 
+replication:
+	PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m atlas.cli replicate examples/replication/mini_transformer.md --observed examples/replication/mini_transformer_observed.json --out-dir bench/results/replication_demo
+
 dashboard:
 	PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m atlas.cli dashboard --data-dir bench/results/public_demo/workflow_data --output bench/results/public_demo/atlas-dashboard.html
 
-validate: compile test stage1 demo
+validate: compile test stage1 demo replication

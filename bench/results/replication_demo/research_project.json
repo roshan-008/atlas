@@ -1,0 +1,78 @@
+{
+  "artifacts": [
+    "replication_report.json",
+    "replication_report.md",
+    "replication_graph.mmd",
+    "replication_metrics.svg"
+  ],
+  "experiments": [
+    {
+      "artifact_ids": [
+        "replication_report.json",
+        "replication_report.md",
+        "replication_graph.mmd",
+        "replication_metrics.svg"
+      ],
+      "experiment_id": "replication_f31b4a5caeb4",
+      "metric_ids": [
+        "bleu",
+        "perplexity"
+      ],
+      "status": "OBSERVED",
+      "title": "Replication: Mini Transformer for Toy Translation."
+    }
+  ],
+  "hypotheses": [
+    {
+      "confidence": 0.55,
+      "evidence_ids": [
+        "mini_transformer"
+      ],
+      "hypothesis_id": "h_stress_1",
+      "open_questions": [
+        "run seed sweep and subgroup/error-slice analysis"
+      ],
+      "text": "The reproduced result is robust across seeds and data slices"
+    },
+    {
+      "confidence": 0.45,
+      "evidence_ids": [
+        "mini_transformer"
+      ],
+      "hypothesis_id": "h_assumption_1",
+      "open_questions": [
+        "turn each assumption into a controlled ablation in the experiment graph"
+      ],
+      "text": "One extracted assumption is a hidden moderator of the reported result"
+    }
+  ],
+  "idea": "Replicate and validate: Mini Transformer for Toy Translation.",
+  "literature": [],
+  "memory": [
+    {
+      "confidence_delta": 0.05,
+      "item_id": "mem_bleu",
+      "kind": "successful_experiment",
+      "linked_ids": [
+        "replication_f31b4a5caeb4"
+      ],
+      "text": "bleu: reported result reproduced within the configured tolerance/interval"
+    },
+    {
+      "confidence_delta": 0.05,
+      "item_id": "mem_perplexity",
+      "kind": "successful_experiment",
+      "linked_ids": [
+        "replication_f31b4a5caeb4"
+      ],
+      "text": "perplexity: reported result reproduced within the configured tolerance/interval"
+    }
+  ],
+  "project_id": "project_mini_transformer",
+  "reports": [
+    "replication_report.md",
+    "research_project_report.md"
+  ],
+  "stage": "REPLICATION",
+  "updated_at": "2026-07-05T14:25:36.205971+00:00"
+}

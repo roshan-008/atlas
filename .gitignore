@@ -16,5 +16,6 @@ atlas-dashboard.html
 # The per-concept rows.jsonl and rendered reports ARE kept — they are the
 # reproducible evidence; only the raw cache is excluded.
 **/http_cache/
+bench/results/find_ui_cache/
 .ollama/
-experiments/
+/experiments/
