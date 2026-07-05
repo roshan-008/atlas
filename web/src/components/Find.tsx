@@ -151,32 +151,42 @@ export default function Find() {
               <span className="spinner" />running smoke → full through Atlas's execution engine…
             </div>
           )}
-          {exec && !execLoading && (
-            <div className="runcard">
-              <div className="rc-head">
-                <span className={"pill " + (exec.resolved === "SUPPORTED" ? "good" : exec.resolved === "REFUTED" ? "bad" : "warn")}>
-                  <span className="lamp" />{exec.resolved.replace(/_/g, " ")}
-                </span>
-                <code>{exec.entrypoint}</code>
-                <span className="rc-crit">criterion <b>{exec.success_criteria}</b></span>
-              </div>
-              <div className="rc-tiers">
-                {(["smoke", "full"] as const).map((t) => {
-                  const r = t === "smoke" ? exec.smoke : exec.full;
-                  if (!r) return <div className="rc-tier" key={t}><span className="tk">{t}</span><span className="skip">skipped (smoke gate blocked)</span></div>;
-                  return (
-                    <div className="rc-tier" key={t}>
-                      <span className="tk">{t}</span>
-                      <span className="sc">score.mean <b>{r.score_mean}</b></span>
-                      <span className="seeds">seeds {r.scores.join(" · ")}</span>
-                      <span className={"exit " + (r.exit_code === 0 ? "ok" : "bad")}>exit {r.exit_code}</span>
+          {exec && !execLoading && (() => {
+            const maxY = exec.series ? Math.max(...exec.series.points.map((p) => p.y), 0.0001) : 1;
+            return (
+              <div className="runcard">
+                <div className="rc-head">
+                  <span className={"pill " + (exec.resolved === "SUPPORTED" ? "good" : exec.resolved === "REFUTED" ? "bad" : "warn")}>
+                    <span className="lamp" />{exec.resolved.replace(/_/g, " ")}
+                  </span>
+                  <span className="rc-gates">smoke exit {exec.smoke_exit} → full exit {exec.full_exit ?? "—"}</span>
+                  <span className="rc-crit">criterion <b>{exec.success_criteria}</b></span>
+                </div>
+                <div className="rc-headline">
+                  {exec.headline.map((h, i) => (
+                    <div className="rc-num" key={i}>
+                      <span className="lbl">{h.label}</span>
+                      <span className="val tnum">{h.value == null ? "—" : h.value}</span>
                     </div>
-                  );
-                })}
+                  ))}
+                </div>
+                {exec.series && (
+                  <div className="rc-series">
+                    <div className="rc-slabel">{exec.series.label}</div>
+                    <div className="rc-bars">
+                      {exec.series.points.map((p, i) => (
+                        <div className="rc-bar" key={i} title={`${p.x}: ${p.y.toFixed(4)}`}>
+                          <div className="rc-track"><div className="rc-fill" style={{ height: `${Math.max(3, (p.y / maxY) * 100)}%` }} /></div>
+                          <span className="rc-x">{p.x}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <div className="rc-note">Real run: <code>{exec.entrypoint}</code> — a codebook trained by Lloyd iteration (VQ-VAE's quantizer), metrics read from the run's JSONL and checked against the pre-registered criterion.</div>
               </div>
-              <div className="rc-note">Real run: a codebook trained by Lloyd iteration (VQ-VAE's quantizer), metrics read from the run's JSONL, checked against the pre-registered criterion.</div>
-            </div>
-          )}
+            );
+          })()}
         </>
       )}
 

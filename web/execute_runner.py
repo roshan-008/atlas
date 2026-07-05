@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
-"""Actually execute one branch of the plan through Atlas's Stage 7-8 engine.
+"""Execute one plan branch through Atlas's real Stage 7-8 engine.
 
-Runs the bundled experiment (a genuine VQ codebook trained by Lloyd iteration —
-the mechanism at the heart of VQ-VAE's quantizer) through the real
-SubprocessRunner: smoke tier first, then full, reading metrics back from the
-JSONL the experiment writes and checking the pre-registered success criterion.
-
-This is the real machinery. For an arbitrary proposal Atlas would run the
-branch's registered experiment code; here we run the bundled example so the
-smoke → full → gate path is exercised end to end with real numbers.
+Each branch maps to a genuinely different experiment (see branch_experiment.py)
+run through the real SubprocessRunner at smoke then full tier. Metrics are read
+back from the run's JSONL and reduced into a branch-specific verdict. This is
+the real machinery; only the experiment code behind a branch is swapped.
 """
 from __future__ import annotations
 
 import json
+import statistics
 import sys
 import tempfile
 from pathlib import Path
@@ -21,66 +18,119 @@ from atlas.execution.subprocess_runner import SubprocessRunner
 from atlas.kernel.objects import DatasetRef, DockerSpec, ExperimentSpec, MetricSpec, SmokeSpec
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPERIMENT = ROOT / "bench" / "example_experiment.py"
+EXPERIMENT = Path(__file__).resolve().parent / "branch_experiment.py"
 
 
-def spec(branch: str) -> ExperimentSpec:
+def variant_of(branch: str) -> str:
+    b = branch.lower()
+    if "ablat" in b:
+        return "ablation"
+    if "scal" in b:
+        return "scaling"
+    if "robust" in b:
+        return "robustness"
+    return "main"
+
+
+CRITERIA = {
+    "ablation": "contribution.mean > 0.05",
+    "scaling": "score increases with codebook size",
+    "robustness": "score.std < 0.05",
+    "main": "score.mean > 0.5",
+}
+PRIMARY = {"ablation": "contribution", "scaling": "score", "robustness": "score", "main": "score"}
+
+
+def make_spec(branch: str, variant: str) -> ExperimentSpec:
     return ExperimentSpec(
         branch_id=branch or "branch",
         hypothesis="the proposed method reconstructs the discrete structure",
         image=DockerSpec(image="python:3.11", python_version="3.11"),
         dataset=DatasetRef(uri="synthetic://vq", sha256="c" * 64),
-        entrypoint=f"{sys.executable} {EXPERIMENT}",
+        entrypoint=f"{sys.executable} {EXPERIMENT} {variant}",
         seeds=[1, 2, 3], max_steps=50,
-        metrics=[MetricSpec(name="score", direction="maximize")],
-        success_criteria="score.mean > 0.5",
-        plausibility_bounds={"score": (0.0, 1.0)},
+        metrics=[MetricSpec(name=PRIMARY[variant], direction="maximize")],
+        success_criteria="score.mean > 0.5",  # engine-level guard; branch verdict computed below
+        plausibility_bounds={PRIMARY[variant]: (0.0, 1.0)},
         budget_usd=5.0, gpu="local",
         smoke=SmokeSpec(), baseline=None,
     )
 
 
-def tier_result(raw, criterion_pass: bool | None = None) -> dict:
-    scores = list(raw.metric_series.get("score", ())) if raw.metric_series else []
-    mean = sum(scores) / len(scores) if scores else None
-    return {
-        "exit_code": raw.exit_code,
-        "scores": [round(s, 4) for s in scores],
-        "score_mean": round(mean, 4) if mean is not None else None,
-        "cost_usd": round(getattr(raw, "cost_usd", 0.0) or 0.0, 6),
-        "infra_error": getattr(raw, "infra_error", None),
-        "criterion_pass": criterion_pass,
-    }
+def reduce_branch(variant: str, ms: dict) -> dict:
+    """Turn the raw metric series into headline numbers, an optional series, and a pass."""
+    def col(name):
+        return [round(v, 4) for v in ms.get(name, ())]
+
+    if variant == "ablation":
+        full, abl, contr = col("full"), col("ablated"), col("contribution")
+        fm = statistics.mean(full) if full else 0.0
+        am = statistics.mean(abl) if abl else 0.0
+        cm = statistics.mean(contr) if contr else 0.0
+        return {
+            "headline": [
+                {"label": "full method", "value": round(fm, 4)},
+                {"label": "component ablated", "value": round(am, 4)},
+                {"label": "Δ contribution", "value": round(cm, 4)},
+            ],
+            "series": None,
+            "pass": cm > 0.05,
+        }
+    if variant == "scaling":
+        scores = col("score")
+        sizes = [int(v) for v in ms.get("codebook_size", ())]
+        pts = [{"x": f"K={s}", "y": y} for s, y in zip(sizes, scores)]
+        up = len(scores) >= 2 and scores[-1] > scores[0]
+        return {
+            "headline": [
+                {"label": f"K={sizes[0]}" if sizes else "min", "value": scores[0] if scores else None},
+                {"label": f"K={sizes[-1]}" if sizes else "max", "value": scores[-1] if scores else None},
+            ],
+            "series": {"label": "codebook size → reconstruction score", "points": pts},
+            "pass": up,
+        }
+    if variant == "robustness":
+        scores = col("score")
+        mean = round(statistics.mean(scores), 4) if scores else 0.0
+        sd = round(statistics.pstdev(scores), 4) if len(scores) > 1 else 0.0
+        return {
+            "headline": [
+                {"label": "mean score", "value": mean},
+                {"label": "std (8 seeds)", "value": sd},
+            ],
+            "series": {"label": "per-seed score", "points": [{"x": f"s{i+1}", "y": y} for i, y in enumerate(scores)]},
+            "pass": sd < 0.05,
+        }
+    scores = col("score")
+    mean = round(statistics.mean(scores), 4) if scores else 0.0
+    return {"headline": [{"label": "score.mean", "value": mean}], "series": None, "pass": mean > 0.5}
 
 
 def main() -> None:
     branch = sys.argv[1] if len(sys.argv) > 1 else "branch"
+    variant = variant_of(branch)
+    spec = make_spec(branch, variant)
     runner = SubprocessRunner()
     with tempfile.TemporaryDirectory() as tmp:
         ws = Path(tmp)
-        s = spec(branch)
-        smoke = runner.run(s, ws, tier="smoke", budget_remaining_usd=5.0)
-        smoke_ok = smoke.exit_code == 0
-        full = None
-        if smoke_ok:
-            full = runner.run(s, ws, tier="full", budget_remaining_usd=5.0)
+        smoke = runner.run(spec, ws, tier="smoke", budget_remaining_usd=5.0)
+        full = runner.run(spec, ws, tier="full", budget_remaining_usd=5.0) if smoke.exit_code == 0 else None
 
-        full_res = None
-        crit_pass = None
-        if full is not None:
-            scores = list(full.metric_series.get("score", ())) if full.metric_series else []
-            mean = sum(scores) / len(scores) if scores else 0.0
-            crit_pass = full.exit_code == 0 and mean > 0.5
-            full_res = tier_result(full, crit_pass)
+        if full is None:
+            resolved, red = "BLOCKED_AT_SMOKE", {"headline": [], "series": None, "pass": None}
+        else:
+            red = reduce_branch(variant, full.metric_series or {})
+            resolved = "SUPPORTED" if red["pass"] else "REFUTED"
 
         print(json.dumps({
-            "branch": branch,
-            "entrypoint": s.entrypoint.replace(str(ROOT) + "/", ""),
-            "seeds": list(s.seeds),
-            "success_criteria": s.success_criteria,
-            "smoke": tier_result(smoke, smoke_ok),
-            "full": full_res,
-            "resolved": "SUPPORTED" if crit_pass else ("REFUTED" if crit_pass is False else "BLOCKED_AT_SMOKE"),
+            "branch": branch, "variant": variant,
+            "entrypoint": spec.entrypoint.replace(str(ROOT) + "/", ""),
+            "success_criteria": CRITERIA[variant],
+            "smoke_exit": smoke.exit_code,
+            "full_exit": full.exit_code if full else None,
+            "resolved": resolved,
+            "headline": red["headline"],
+            "series": red["series"],
         }))
 
 
