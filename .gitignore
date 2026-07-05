@@ -1,5 +1,7 @@
+# Environment & Tooling
 .DS_Store
 .venv/
+node_modules/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -12,10 +14,19 @@ build/
 *.egg-info/
 atlas-dashboard.html
 
-# Regenerable HTTP response cache from live sweeps (77MB+; not evidence).
-# The per-concept rows.jsonl and rendered reports ARE kept — they are the
-# reproducible evidence; only the raw cache is excluded.
+# Environment variables & secrets
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Caches, logs & temporary outputs
 **/http_cache/
 bench/results/find_ui_cache/
 .ollama/
 /experiments/
+logs/
+tmp/
+.cache/

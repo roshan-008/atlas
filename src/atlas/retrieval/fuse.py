@@ -25,6 +25,7 @@ buried by a bad similarity score.
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
@@ -40,11 +41,12 @@ RRF_K = 60  # standard reciprocal-rank-fusion damping constant
 
 @dataclass(frozen=True, slots=True)
 class FuseWeights:
-    similarity: float = 0.40
-    rrf: float = 0.25
+    similarity: float = 0.30
+    keyword: float = 0.20
+    rrf: float = 0.20
     graph: float = 0.15
-    citation: float = 0.12
-    age: float = 0.08
+    citation: float = 0.10
+    age: float = 0.05
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,6 +55,7 @@ class FusedCandidate:
     rank: int
     score: float
     similarity: float
+    keyword: float
     rrf: float
     in_degree: int
     cited_by: int
@@ -137,29 +140,42 @@ def fuse_rank(
     max_year = max((y for y in years if y is not None), default=0)
     age_raw = [-(y if y is not None else max_year) for y in years]
 
+    # Lexical / keyword term-frequency match score
+    query_terms = set(re.findall(r"[a-zA-Z0-9]+", proposal.lower())) - {
+        "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "or", "is", "are", "we", "our", "this", "that"
+    }
+    keyword_raw = []
+    for c in pool:
+        title_words = set(re.findall(r"[a-zA-Z0-9]+", (c.title or "").lower()))
+        abstract_words = set(re.findall(r"[a-zA-Z0-9]+", (c.abstract or "").lower()))
+        if not query_terms:
+            kw_score = 0.0
+        else:
+            title_hits = len(query_terms & title_words)
+            abs_hits = len(query_terms & abstract_words)
+            kw_score = (title_hits * 3.0 + abs_hits * 1.0) / len(query_terms)
+        keyword_raw.append(kw_score)
+
     sim_n = _rank_normalize(similarities)
+    kw_n = _rank_normalize(keyword_raw)
     rrf_n = _rank_normalize(rrf_raw)
     graph_n = _rank_normalize(graph_raw)
     cite_n = _rank_normalize(citation_raw)
     age_n = _rank_normalize(age_raw)
 
     total_weight = (
-        weights.similarity + weights.rrf + weights.graph + weights.citation + weights.age
+        weights.similarity + weights.keyword + weights.rrf + weights.graph + weights.citation + weights.age
     )
     scores = []
     for i in range(len(pool)):
         score = (
             weights.similarity * sim_n[i]
+            + weights.keyword * kw_n[i]
             + weights.rrf * rrf_n[i]
             + weights.graph * graph_n[i]
             + weights.citation * cite_n[i]
             + weights.age * age_n[i]
         ) / total_weight
-        # Floor boost is gated on above-median similarity: in an off-domain
-        # snowball neighborhood EVERY junk paper carries in_degree >= floor
-        # (observed live: 1970s IR classics with deg 2-3 burying a 2020
-        # target), so unconditional graph promotion amplifies poisoning. An
-        # on-domain seminal (GCN, Dropout) clears the median easily.
         if in_degree.get(keys[i], 0) >= floor and sim_n[i] >= 0.5:
             score += floor_boost
         scores.append(score)
@@ -171,6 +187,7 @@ def fuse_rank(
             rank=rank,
             score=round(scores[i], 6),
             similarity=similarities[i],
+            keyword=keyword_raw[i],
             rrf=rrf_raw[i],
             in_degree=int(in_degree.get(keys[i], 0)),
             cited_by=int(pool[i].cited_by_count or 0),

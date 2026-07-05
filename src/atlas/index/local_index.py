@@ -191,15 +191,67 @@ class LocalIndex:
             )
         return cls(records=records, vectors=vectors, embed=embed or _default_embed())
 
-    def search(
+    def search_keyword(
         self, text: str, *, top_k: int = 20, before: str | None = None
     ) -> list[tuple[IndexRecord, float]]:
-        """Cosine top-k for `text`; `before` (ISO date) point-in-time filters."""
+        """Lexical keyword term-matching search over title and abstract."""
+        import re
+        terms = set(re.findall(r"[a-zA-Z0-9]+", text.lower())) - {
+            "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "or", "is", "are"
+        }
+        if not terms:
+            return [(r, 0.0) for r in self.records[:top_k]]
+        scores = []
+        for record in self.records:
+            t_words = set(re.findall(r"[a-zA-Z0-9]+", record.title.lower()))
+            a_words = set(re.findall(r"[a-zA-Z0-9]+", (record.abstract or "").lower()))
+            score = (len(terms & t_words) * 3.0 + len(terms & a_words) * 1.0) / len(terms)
+            scores.append(score)
+        order = np.argsort(-np.array(scores))
+        out: list[tuple[IndexRecord, float]] = []
+        for i in order:
+            record = self.records[int(i)]
+            if before and record.published and record.published >= before:
+                continue
+            out.append((record, float(scores[int(i)])))
+            if len(out) >= top_k:
+                break
+        return out
+
+    def search(
+        self, text: str, *, top_k: int = 20, before: str | None = None, mode: str = "hybrid"
+    ) -> list[tuple[IndexRecord, float]]:
+        """Top-k search supporting 'hybrid' (semantic vector + keyword lexical), 'semantic', or 'keyword'."""
+        if mode == "keyword":
+            return self.search_keyword(text, top_k=top_k, before=before)
+
+        # Vector semantic score
         query = np.asarray(self.embed([text]), dtype=np.float32)[0]
         norm = float(np.linalg.norm(query))
         if norm > 0:
             query = query / norm
-        scores = self.vectors @ query
+        sem_scores = self.vectors @ query
+
+        if mode == "semantic":
+            scores = sem_scores
+        else:
+            # Hybrid mode: combine vector cosine with lexical keyword score
+            import re
+            terms = set(re.findall(r"[a-zA-Z0-9]+", text.lower())) - {
+                "a", "an", "the", "of", "for", "to", "in", "on", "with", "and", "or", "is", "are"
+            }
+            kw_scores = np.zeros(len(self.records), dtype=np.float32)
+            if terms:
+                for idx, record in enumerate(self.records):
+                    t_words = set(re.findall(r"[a-zA-Z0-9]+", record.title.lower()))
+                    a_words = set(re.findall(r"[a-zA-Z0-9]+", (record.abstract or "").lower()))
+                    kw_scores[idx] = (len(terms & t_words) * 3.0 + len(terms & a_words) * 1.0) / len(terms)
+            # Normalize kw_scores to max 1.0
+            kw_max = float(np.max(kw_scores)) if len(kw_scores) > 0 else 1.0
+            if kw_max > 0:
+                kw_scores = kw_scores / kw_max
+            scores = 0.6 * sem_scores + 0.4 * kw_scores
+
         order = np.argsort(-scores)
         out: list[tuple[IndexRecord, float]] = []
         for i in order:

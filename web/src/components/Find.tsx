@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import type { DagNode, ExecResult, FindResult } from "../lib/types";
-import { runExecute, runFind } from "../lib/api";
+import type { DagNode, FindResult, Paper, PlanResult, Repo } from "../lib/types";
+import { runFind, runPlan } from "../lib/api";
 import FindGraph from "./FindGraph";
 import Dag from "./Dag";
+import CodeRun from "./CodeRun";
 
 const EXAMPLE = "VQ-VAE for CelebA: a vector-quantized autoencoder that learns discrete latent codes for face image generation.";
 
@@ -16,17 +17,95 @@ const VerdictPill = ({ v }: { v: string }) => (
   <span className={"pill " + verdictTone(v)}><span className="lamp" />{v.replace(/_/g, " ")}</span>
 );
 
-function PlanDetail({ node }: { node: DagNode | null }) {
+/* ---- Paper detail panel (opened from graph node click OR paper card) ---- */
+function PaperPanel({ paper, onClose }: { paper: Paper; onClose: () => void }) {
+  return (
+    <div className="paper-panel">
+      <button className="pp-close" onClick={onClose} aria-label="close">×</button>
+      <div className="pp-meta">
+        <span className="pp-rank">#{paper.rank}</span>
+        <span className="pp-src">{paper.source}</span>
+        {paper.published && <span>{paper.published.slice(0, 10)}</span>}
+        {paper.origin && <span className="brtag">likely origin</span>}
+      </div>
+      <h3 className="pp-title">{paper.title || "(untitled)"}</h3>
+      <div className="pp-stats">
+        <div className="pp-stat">
+          <span className="pp-stat-lbl">Similarity</span>
+          <span className="pp-stat-val">{paper.similarity.toFixed(3)}</span>
+        </div>
+        <div className="pp-stat">
+          <span className="pp-stat-lbl">Score</span>
+          <span className="pp-stat-val">{paper.score.toFixed(3)}</span>
+        </div>
+        {paper.cited_by > 0 && (
+          <div className="pp-stat">
+            <span className="pp-stat-lbl">Citations</span>
+            <span className="pp-stat-val">▲ {paper.cited_by.toLocaleString()}</span>
+          </div>
+        )}
+      </div>
+      {paper.abstract && <p className="pp-abstract">{paper.abstract}…</p>}
+      {paper.url && (
+        <a className="pp-open" href={paper.url} target="_blank" rel="noreferrer">
+          Open paper ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+/* ---- GitHub repo cards ---- */
+function RepoCards({ repos }: { repos: Repo[] }) {
+  if (!repos.length) return null;
+  return (
+    <div className="repos">
+      {repos.map((r) => (
+        <a className="repo" key={r.name} href={r.url} target="_blank" rel="noreferrer">
+          <div className="rp-top"><span className="rp-name">{r.name}</span><span className="rp-stars">★ {r.stars.toLocaleString()}</span></div>
+          {r.desc && <div className="rp-desc">{r.desc}</div>}
+          {r.lang && <div className="rp-lang">{r.lang}</div>}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/* ---- Plan node detail sidebar ---- */
+function PlanDetail({ node, onExecute }: { node: DagNode | null; onExecute?: () => void }) {
   if (!node) return null;
   return (
     <div className="node-detail">
-      <div className="nd-name">{node.name}{node.branch && <span className="brtag">branch</span>}</div>
+      <div className="nd-name">
+        {node.name}
+        {node.branch && <span className="brtag">experiment</span>}
+      </div>
       <div className="nd-id">{node.node_id}</div>
       <div className="nd-k">Action</div>
       <div className="nd-v">{node.action}</div>
-      {node.depends_on.length > 0 && (<><div className="nd-k">Depends on</div><div className="chiplist">{node.depends_on.map((d) => <span key={d}>{d}</span>)}</div></>)}
-      {node.outputs.length > 0 && (<><div className="nd-k">Produces</div><div className="chiplist">{node.outputs.map((o) => <span key={o}>{o}</span>)}</div></>)}
-      {node.success_criteria && (<><div className="nd-k">Success criteria</div><div className="nd-v">{node.success_criteria}</div></>)}
+      {node.depends_on.length > 0 && (
+        <>
+          <div className="nd-k">Depends on</div>
+          <div className="chiplist">{node.depends_on.map((d) => <span key={d}>{d}</span>)}</div>
+        </>
+      )}
+      {node.outputs.length > 0 && (
+        <>
+          <div className="nd-k">Produces</div>
+          <div className="chiplist">{node.outputs.map((o) => <span key={o}>{o}</span>)}</div>
+        </>
+      )}
+      {node.success_criteria && (
+        <>
+          <div className="nd-k">Success criteria</div>
+          <div className="nd-v">{node.success_criteria}</div>
+        </>
+      )}
+      {node.branch && onExecute && (
+        <button className="nd-exec-btn" onClick={onExecute}>
+          <span className="dot" />Generate & execute this experiment
+        </button>
+      )}
     </div>
   );
 }
@@ -36,33 +115,67 @@ export default function Find() {
   const [res, setRes] = useState<FindResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [plan, setPlan] = useState<PlanResult | null>(null);
+  const [planLoading, setPlanLoading] = useState(false);
   const [planSel, setPlanSel] = useState<string | null>(null);
-  const [execFirst, setExecFirst] = useState<string | null>(null);
-  const [exec, setExec] = useState<ExecResult | null>(null);
-  const [execLoading, setExecLoading] = useState(false);
+  const [genNode, setGenNode] = useState<DagNode | null>(null);
+  const [executedIds, setExecutedIds] = useState<string[]>([]);
+  const [openPaper, setOpenPaper] = useState<Paper | null>(null);
 
   const run = () => {
     if (!idea.trim()) return;
-    setLoading(true); setError(null); setRes(null); setPlanSel(null); setExecFirst(null); setExec(null);
-    runFind(idea).then(setRes).catch((e) => setError(String(e.message || e))).finally(() => setLoading(false));
+    setLoading(true); setError(null); setRes(null); setPlan(null); setPlanSel(null);
+    setGenNode(null); setOpenPaper(null); setExecutedIds([]);
+    runFind(idea)
+      .then((r) => {
+        setRes(r);
+        // the deterministic plan renders instantly as a draft…
+        setPlan({ planner: "draft", family: r.family, family_label: r.family_label, plan: r.plan });
+        // …while the local model writes the real plan in the background.
+        setPlanLoading(true);
+        runPlan(r.idea, r.papers, r.family)
+          .then((p) => { setPlan(p); setPlanSel(null); setGenNode(null); })
+          .catch(() => { /* draft stays; it is already labeled */ })
+          .finally(() => setPlanLoading(false));
+      })
+      .catch((e) => setError(String(e.message || e)))
+      .finally(() => setLoading(false));
   };
 
-  const execute = (branchName: string) => {
-    setExecLoading(true); setExec(null);
-    runExecute(branchName).then(setExec).catch((e) => setError(String(e.message || e))).finally(() => setExecLoading(false));
+  const onGraphPaperClick = (paperId: string) => {
+    if (!res) return;
+    const rank = Number(paperId.replace(/^p/, ""));
+    const p = res.papers.find((pp) => pp.rank === rank);
+    if (p) setOpenPaper((cur) => (cur?.rank === p.rank ? null : p));
+  };
+
+  const onPaperCardClick = (paper: Paper) => {
+    setOpenPaper((cur) => (cur?.rank === paper.rank ? null : paper));
   };
 
   const onPlanSelect = (id: string) => {
     setPlanSel(id);
-    const n = res?.plan.nodes.find((x) => x.node_id === id);
-    if (n?.branch) setExecFirst(id);
+    // don't auto-clear genNode — let user close it themselves
   };
+
+  const startExperiment = (node: DagNode) => {
+    setGenNode(node);
+    // scroll to code
+    setTimeout(() => {
+      document.getElementById("code-run-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  const selNode = plan?.plan.nodes.find((n) => n.node_id === planSel) ?? null;
 
   const providerTotals = useMemo(() => {
     const m = new Map<string, number>();
     res?.stages.forEach((s) => m.set(s.provider, (m.get(s.provider) || 0) + s.found));
     return [...m.entries()];
   }, [res]);
+
+  const secNum = (n: number) => String(n).padStart(2, "0");
+  let sec = 0;
 
   return (
     <>
@@ -76,7 +189,7 @@ export default function Find() {
         <button className="run" onClick={run} disabled={loading || !idea.trim()}>
           <span className="dot" />{loading ? "Searching the literature…" : "Search prior art"}
         </button>
-        <span className="note">arXiv · OpenAlex · Crossref → SPECTER rank · ⌘↵ to run</span>
+        <span className="note">arXiv · OpenAlex · Crossref → SPECTER rank → LLM plan · ⌘↵ to run</span>
       </div>
 
       {error && <div className="center-state"><span className="err">{error}</span></div>}
@@ -90,7 +203,8 @@ export default function Find() {
 
       {res && !loading && (
         <>
-          <div className="section-head"><span className="section-num">01</span><h2>Verdict</h2>
+          {/* 01 — Verdict */}
+          <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>Verdict</h2>
             <span className="hint">searched {res.pool_size} candidates in {res.elapsed_s}s</span></div>
           <div className="banner">
             <div className="title"><span className="k">Prior-art assessment</span><span className="v">{res.verdict_note}</span></div>
@@ -102,18 +216,34 @@ export default function Find() {
             <span className="hint2">check the papers below yourself — Atlas surfaces evidence, it does not decide novelty for you</span>
           </div>
 
-          <div className="section-head"><span className="section-num">02</span><h2>How Atlas searched</h2>
-            <span className="hint">idea → queries → retrieved papers · hover to trace</span></div>
-          <div className="dag-card"><FindGraph nodes={res.graph.nodes} edges={res.graph.edges} /></div>
+          {/* 02 — How Atlas searched (click a paper node to open it) */}
+          <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>How Atlas searched</h2>
+            <span className="hint">idea → queries → papers · click a paper node to read it</span></div>
+          <div className={"dag-wrap" + (openPaper ? " with-detail" : "")}>
+            <div className="dag-card">
+              <FindGraph nodes={res.graph.nodes} edges={res.graph.edges}
+                onSelectPaper={onGraphPaperClick}
+                selectedPaper={openPaper ? "p" + openPaper.rank : null} />
+            </div>
+            {openPaper && <PaperPanel paper={openPaper} onClose={() => setOpenPaper(null)} />}
+          </div>
 
-          <div className="section-head"><span className="section-num">03</span><h2>Closest prior work</h2>
-            <span className="hint">{res.papers.length} ranked · SPECTER similarity</span></div>
+          {/* 03 — Closest prior work (click a card to open detail) */}
+          <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>Closest prior work</h2>
+            <span className="hint">{res.papers.length} ranked · SPECTER similarity · click to read</span></div>
           <div className="cards">
             {res.papers.map((p) => (
-              <div className="card paper" key={p.rank}>
+              <div
+                className={"card paper" + (openPaper?.rank === p.rank ? " paper-active" : "")}
+                key={p.rank}
+                onClick={() => onPaperCardClick(p)}
+                role="button" tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter") onPaperCardClick(p); }}
+              >
                 <div className="ptop">
                   <span className="prank">#{p.rank}</span>
-                  <a className="ptitle" href={p.url || undefined} target="_blank" rel="noreferrer">{p.title || "(untitled)"}</a>
+                  <span className="ptitle">{p.title || "(untitled)"}</span>
+                  {p.origin && <span className="brtag">likely origin</span>}
                 </div>
                 <div className="pmeta">
                   <span className="src">{p.source}</span>
@@ -126,67 +256,82 @@ export default function Find() {
             ))}
           </div>
 
-          <div className="section-head"><span className="section-num">04</span><h2>Execution plan</h2>
-            <span className="hint">baselines grounded in the papers above · click a ⑂ branch to run first</span></div>
-          {execFirst && (() => {
-            const n = res.plan.nodes.find((x) => x.node_id === execFirst)!;
-            return (
-              <div className="execbar">
-                <span className="run-mark">▶</span>
-                <span>Queued to execute first: <b>{n.name}</b> — {n.action}</span>
-                <button className="run small" onClick={() => execute(n.name)} disabled={execLoading}>
-                  {execLoading ? "Running…" : "Execute on Atlas"}
-                </button>
-                <button className="ghost small" onClick={() => { setExecFirst(null); setPlanSel(null); setExec(null); }}>clear</button>
-              </div>
-            );
-          })()}
-          <div className={"dag-wrap" + (planSel ? " with-detail" : "")}>
-            <div className="dag-card"><Dag nodes={res.plan.nodes} selected={planSel} executed={execFirst} onSelect={onPlanSelect} /></div>
-            <PlanDetail node={res.plan.nodes.find((n) => n.node_id === planSel) ?? null} />
-          </div>
+          {/* 04 — GitHub reference code */}
+          {res.github.length > 0 && (
+            <>
+              <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>Reference code</h2>
+                <span className="hint">GitHub · sorted by stars</span></div>
+              <RepoCards repos={res.github} />
+            </>
+          )}
 
-          {execLoading && (
-            <div className="center-state" style={{ padding: "40px 0" }}>
-              <span className="spinner" />running smoke → full through Atlas's execution engine…
+          {/* 05 — Research plan (vertical DAG) */}
+          <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>Research plan</h2>
+            <span className="hint">
+              {plan?.planner === "llm" ? "planned via LLM engine" :
+               planLoading ? "synthesizing research graph…" : plan?.family_label}
+            </span></div>
+          {plan && (
+            <div className="planbar">
+              <span className={"pill " + (plan.planner === "llm" ? "clay" : "info")}>
+                <span className="lamp" />
+                {plan.planner === "llm" ? "LLM research plan" :
+                 plan.planner === "draft" ? "deterministic draft" : "deterministic plan"}
+              </span>
+              {planLoading && <span className="pb-note"><span className="spinner" /> synthesizing execution graph — interactive draft displayed below</span>}
+              {plan.planner_note && !planLoading && <span className="pb-note warn-note">{plan.planner_note}</span>}
+              {!planLoading && plan.planner === "llm" && <span className="pb-note">click any dashed ⑂ experiment node → then hit Execute</span>}
+              {!planLoading && plan.planner !== "llm" && <span className="pb-note">click a dashed ⑂ experiment node to execute it</span>}
             </div>
           )}
-          {exec && !execLoading && (() => {
-            const maxY = exec.series ? Math.max(...exec.series.points.map((p) => p.y), 0.0001) : 1;
-            return (
-              <div className="runcard">
-                <div className="rc-head">
-                  <span className={"pill " + (exec.resolved === "SUPPORTED" ? "good" : exec.resolved === "REFUTED" ? "bad" : "warn")}>
-                    <span className="lamp" />{exec.resolved.replace(/_/g, " ")}
-                  </span>
-                  <span className="rc-gates">smoke exit {exec.smoke_exit} → full exit {exec.full_exit ?? "—"}</span>
-                  <span className="rc-crit">criterion <b>{exec.success_criteria}</b></span>
-                </div>
-                <div className="rc-headline">
-                  {exec.headline.map((h, i) => (
-                    <div className="rc-num" key={i}>
-                      <span className="lbl">{h.label}</span>
-                      <span className="val tnum">{h.value == null ? "—" : h.value}</span>
-                    </div>
-                  ))}
-                </div>
-                {exec.series && (
-                  <div className="rc-series">
-                    <div className="rc-slabel">{exec.series.label}</div>
-                    <div className="rc-bars">
-                      {exec.series.points.map((p, i) => (
-                        <div className="rc-bar" key={i} title={`${p.x}: ${p.y.toFixed(4)}`}>
-                          <div className="rc-track"><div className="rc-fill" style={{ height: `${Math.max(3, (p.y / maxY) * 100)}%` }} /></div>
-                          <span className="rc-x">{p.x}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <div className="rc-note">Real run: <code>{exec.entrypoint}</code> — a codebook trained by Lloyd iteration (VQ-VAE's quantizer), metrics read from the run's JSONL and checked against the pre-registered criterion.</div>
+          {plan && (
+            <div className={"dag-wrap" + (planSel ? " with-detail" : "")}>
+              <div className="dag-card">
+                <Dag vertical nodes={plan.plan.nodes} selected={planSel}
+                  executed={executedIds} onSelect={onPlanSelect} />
               </div>
-            );
-          })()}
+              <PlanDetail
+                node={selNode}
+                onExecute={selNode?.branch ? () => startExperiment(selNode) : undefined}
+              />
+            </div>
+          )}
+
+          {/* Execute bar — always visible when an experiment node is selected */}
+          {selNode?.branch && (
+            <div className="execbar execbar-big">
+              <div className="execbar-left">
+                <span className="exec-icon">▶</span>
+                <div className="exec-info">
+                  <strong>{selNode.name}</strong>
+                  <span className="exec-desc">{selNode.action}</span>
+                </div>
+              </div>
+              <div className="execbar-right">
+                {executedIds.includes(selNode.node_id) && <span className="pill good"><span className="lamp" />ran</span>}
+                <button className="run exec-btn"
+                  onClick={() => startExperiment(selNode)}
+                  disabled={genNode?.node_id === selNode.node_id}>
+                  <span className="dot" />
+                  {genNode?.node_id === selNode.node_id ? "Generating below…" : "Execute experiment"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Code generation + run section */}
+          {genNode && (
+            <div id="code-run-section">
+              <div className="section-head"><span className="section-num">{secNum(++sec)}</span><h2>Execute: {genNode.name}</h2>
+                <span className="hint">LLM generates the code → you approve → Atlas runs it</span></div>
+              <CodeRun
+                branch={genNode.name}
+                idea={idea}
+                action={genNode.action}
+                onDone={() => setExecutedIds((ids) => [...new Set([...ids, genNode.node_id])])}
+              />
+            </div>
+          )}
         </>
       )}
 
