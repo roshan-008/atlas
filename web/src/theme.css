@@ -112,6 +112,13 @@ body {
 .card.paper .pmeta .sim { color: var(--ink-2); }
 .card.paper .pabs { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
 
+/* execution plan */
+.execbar { display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--coral) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--coral) 40%, var(--line)); border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; font-size: 13.5px; color: var(--ink-2); }
+.execbar .run-mark { color: var(--coral-deep); font-weight: 700; }
+.execbar b { color: var(--ink); }
+.execbar .ghost.small { margin-left: auto; padding: 6px 12px; font-size: 12px; }
+.node-detail .brtag { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--coral-deep); background: color-mix(in srgb, var(--coral) 14%, transparent); border-radius: 5px; padding: 2px 6px; margin-left: 8px; vertical-align: middle; }
+
 /* ---------- metric callouts ---------- */
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }

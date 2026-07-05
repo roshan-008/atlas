@@ -20,6 +20,7 @@ export interface DagNode {
   inputs: Record<string, unknown>;
   outputs: string[];
   success_criteria: string | null;
+  branch?: boolean;
 }
 
 export interface Assumption { kind: string; text: string; }
@@ -60,4 +61,5 @@ export interface FindResult {
   idea: string; queries: string[]; elapsed_s: number; pool_size: number;
   stages: Stage[]; verdict: string; verdict_note: string;
   papers: Paper[]; graph: { nodes: GraphNode[]; edges: GraphEdge[] };
+  plan: { nodes: DagNode[]; branches: string[] };
 }

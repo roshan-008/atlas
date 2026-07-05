@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import type { FindResult } from "../lib/types";
+import type { DagNode, FindResult } from "../lib/types";
 import { runFind } from "../lib/api";
 import FindGraph from "./FindGraph";
+import Dag from "./Dag";
 
 const EXAMPLE = "VQ-VAE for CelebA: a vector-quantized autoencoder that learns discrete latent codes for face image generation.";
 
@@ -15,16 +16,39 @@ const VerdictPill = ({ v }: { v: string }) => (
   <span className={"pill " + verdictTone(v)}><span className="lamp" />{v.replace(/_/g, " ")}</span>
 );
 
+function PlanDetail({ node }: { node: DagNode | null }) {
+  if (!node) return null;
+  return (
+    <div className="node-detail">
+      <div className="nd-name">{node.name}{node.branch && <span className="brtag">branch</span>}</div>
+      <div className="nd-id">{node.node_id}</div>
+      <div className="nd-k">Action</div>
+      <div className="nd-v">{node.action}</div>
+      {node.depends_on.length > 0 && (<><div className="nd-k">Depends on</div><div className="chiplist">{node.depends_on.map((d) => <span key={d}>{d}</span>)}</div></>)}
+      {node.outputs.length > 0 && (<><div className="nd-k">Produces</div><div className="chiplist">{node.outputs.map((o) => <span key={o}>{o}</span>)}</div></>)}
+      {node.success_criteria && (<><div className="nd-k">Success criteria</div><div className="nd-v">{node.success_criteria}</div></>)}
+    </div>
+  );
+}
+
 export default function Find() {
   const [idea, setIdea] = useState(EXAMPLE);
   const [res, setRes] = useState<FindResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [planSel, setPlanSel] = useState<string | null>(null);
+  const [execFirst, setExecFirst] = useState<string | null>(null);
 
   const run = () => {
     if (!idea.trim()) return;
-    setLoading(true); setError(null); setRes(null);
+    setLoading(true); setError(null); setRes(null); setPlanSel(null); setExecFirst(null);
     runFind(idea).then(setRes).catch((e) => setError(String(e.message || e))).finally(() => setLoading(false));
+  };
+
+  const onPlanSelect = (id: string) => {
+    setPlanSel(id);
+    const n = res?.plan.nodes.find((x) => x.node_id === id);
+    if (n?.branch) setExecFirst(id);
   };
 
   const providerTotals = useMemo(() => {
@@ -93,6 +117,23 @@ export default function Find() {
                 {p.abstract && <p className="pabs">{p.abstract}…</p>}
               </div>
             ))}
+          </div>
+
+          <div className="section-head"><span className="section-num">04</span><h2>Execution plan</h2>
+            <span className="hint">baselines grounded in the papers above · click a ⑂ branch to run first</span></div>
+          {execFirst && (() => {
+            const n = res.plan.nodes.find((x) => x.node_id === execFirst)!;
+            return (
+              <div className="execbar">
+                <span className="run-mark">▶</span>
+                <span>Queued to execute first: <b>{n.name}</b> — {n.action}</span>
+                <button className="ghost small" onClick={() => { setExecFirst(null); setPlanSel(null); }}>clear</button>
+              </div>
+            );
+          })()}
+          <div className={"dag-wrap" + (planSel ? " with-detail" : "")}>
+            <div className="dag-card"><Dag nodes={res.plan.nodes} selected={planSel} executed={execFirst} onSelect={onPlanSelect} /></div>
+            <PlanDetail node={res.plan.nodes.find((n) => n.node_id === planSel) ?? null} />
           </div>
         </>
       )}

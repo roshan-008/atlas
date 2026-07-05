@@ -49,6 +49,32 @@ def make_queries(idea: str) -> list[str]:
     return queries[:3]
 
 
+def build_plan(idea: str, papers: list[dict]) -> dict:
+    """Deterministic research execution graph for the proposal. Baselines are
+    grounded in the top prior-art the sweep found. Three branch nodes are
+    decision points the user can choose to execute first."""
+    bl = [p["title"] for p in papers[:2] if p["title"]]
+    baseline_txt = "; ".join(t[:42] for t in bl) or "the strongest reported prior method"
+
+    def N(nid, name, action, dep, outs, sc=None, branch=False):
+        return {"node_id": nid, "name": name, "action": action, "depends_on": dep,
+                "inputs": {}, "outputs": outs, "success_criteria": sc, "branch": branch}
+
+    nodes = [
+        N("formalize", "Formalize proposal", "turn the statement into a falsifiable hypothesis with a primary metric", [], ["hypothesis", "metric"]),
+        N("data", "Datasets & metrics", "fix datasets, splits and evaluation metrics", ["formalize"], ["dataset"]),
+        N("baseline", "Reproduce baselines", f"reproduce prior art as baselines: {baseline_txt}", ["data"], ["baseline_scores"]),
+        N("implement", "Implement method", "implement the proposed method with pinned deterministic seeds", ["formalize"], ["method"]),
+        N("train", "Run method", "train and evaluate the method against the baselines", ["implement", "data"], ["method_scores"]),
+        N("abl", "Ablation branch", "remove each proposed component and re-evaluate its contribution", ["train"], ["ablation_scores"], "each component contributes beyond tolerance", True),
+        N("scale", "Scaling branch", "vary model / data size to test whether the trend holds", ["train"], ["scaling_curve"], "the trend is monotone", True),
+        N("robust", "Robustness branch", "seed sweep + data-slice / error-slice analysis", ["train"], ["robustness"], "result is stable across seeds and slices", True),
+        N("evaluate", "Statistical comparison", "paired tests vs baselines with confidence intervals and effect sizes", ["baseline", "abl", "scale", "robust"], ["comparison"]),
+        N("analyze", "Decision & write-up", "deviation analysis, decision, and follow-up hypotheses", ["evaluate"], ["report"]),
+    ]
+    return {"nodes": nodes, "branches": ["abl", "scale", "robust"]}
+
+
 def verdict(ranked) -> tuple[str, str]:
     if not ranked:
         return "NO_PRIOR_ART_FOUND_IN_SCOPE", "No sufficiently related literature surfaced for this statement."
@@ -134,6 +160,7 @@ def main() -> None:
         "pool_size": len(seen), "stages": stages,
         "verdict": verd, "verdict_note": verd_note,
         "papers": papers, "graph": {"nodes": nodes, "edges": edges},
+        "plan": build_plan(idea, papers),
     }))
 
 

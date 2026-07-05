@@ -8,9 +8,9 @@ const PAL = {
 const W = 158, H = 54, COL = 224, ROW = 84, PAD = 20;
 
 export default function Dag({
-  nodes, selected, onSelect,
+  nodes, selected, onSelect, executed,
 }: {
-  nodes: DagNode[]; selected: string | null; onSelect: (id: string) => void;
+  nodes: DagNode[]; selected: string | null; onSelect: (id: string) => void; executed?: string | null;
 }) {
   const [revealed, setRevealed] = useState(false);
   const mounted = useRef(false);
@@ -85,7 +85,9 @@ export default function Dag({
       {nodes.map((n) => {
         const p = pos.get(n.node_id)!;
         const sel = selected === n.node_id;
+        const exec = executed === n.node_id;
         const terminal = n.node_id === nodes[nodes.length - 1].node_id;
+        const accent = exec ? PAL.coral : n.branch ? PAL.coral : terminal ? PAL.teal : PAL.navy;
         return (
           <g
             key={n.node_id}
@@ -96,11 +98,14 @@ export default function Dag({
           >
             <rect
               width={W} height={H} rx={12}
-              fill={sel ? "#fbf3ef" : PAL.surface}
-              stroke={sel ? PAL.coral : PAL.line}
-              strokeWidth={sel ? 2 : 1.2}
+              fill={sel || exec ? "#fbf3ef" : PAL.surface}
+              stroke={sel || exec ? PAL.coral : PAL.line}
+              strokeWidth={sel || exec ? 2 : 1.2}
+              strokeDasharray={n.branch && !exec && !sel ? "5 3" : undefined}
             />
-            <rect width={4} height={H} rx={2} fill={sel ? PAL.coral : terminal ? PAL.teal : PAL.navy} />
+            <rect width={4} height={H} rx={2} fill={accent} />
+            {exec && <text x={W - 13} y={H - 8} fontSize={11} fill={PAL.coral} textAnchor="end">▶</text>}
+            {n.branch && !exec && <text x={W - 11} y={H - 8} fontSize={10} fill={PAL.muted} textAnchor="end">⑂</text>}
             <text x={16} y={22} fontSize={9} fill={PAL.muted} letterSpacing="0.06em">
               {n.node_id.toUpperCase().slice(0, 20)}
             </text>
