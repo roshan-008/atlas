@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import type { DagNode, FindResult } from "../lib/types";
-import { runFind } from "../lib/api";
+import type { DagNode, ExecResult, FindResult } from "../lib/types";
+import { runExecute, runFind } from "../lib/api";
 import FindGraph from "./FindGraph";
 import Dag from "./Dag";
 
@@ -38,11 +38,18 @@ export default function Find() {
   const [error, setError] = useState<string | null>(null);
   const [planSel, setPlanSel] = useState<string | null>(null);
   const [execFirst, setExecFirst] = useState<string | null>(null);
+  const [exec, setExec] = useState<ExecResult | null>(null);
+  const [execLoading, setExecLoading] = useState(false);
 
   const run = () => {
     if (!idea.trim()) return;
-    setLoading(true); setError(null); setRes(null); setPlanSel(null); setExecFirst(null);
+    setLoading(true); setError(null); setRes(null); setPlanSel(null); setExecFirst(null); setExec(null);
     runFind(idea).then(setRes).catch((e) => setError(String(e.message || e))).finally(() => setLoading(false));
+  };
+
+  const execute = (branchName: string) => {
+    setExecLoading(true); setExec(null);
+    runExecute(branchName).then(setExec).catch((e) => setError(String(e.message || e))).finally(() => setExecLoading(false));
   };
 
   const onPlanSelect = (id: string) => {
@@ -127,7 +134,10 @@ export default function Find() {
               <div className="execbar">
                 <span className="run-mark">▶</span>
                 <span>Queued to execute first: <b>{n.name}</b> — {n.action}</span>
-                <button className="ghost small" onClick={() => { setExecFirst(null); setPlanSel(null); }}>clear</button>
+                <button className="run small" onClick={() => execute(n.name)} disabled={execLoading}>
+                  {execLoading ? "Running…" : "Execute on Atlas"}
+                </button>
+                <button className="ghost small" onClick={() => { setExecFirst(null); setPlanSel(null); setExec(null); }}>clear</button>
               </div>
             );
           })()}
@@ -135,6 +145,38 @@ export default function Find() {
             <div className="dag-card"><Dag nodes={res.plan.nodes} selected={planSel} executed={execFirst} onSelect={onPlanSelect} /></div>
             <PlanDetail node={res.plan.nodes.find((n) => n.node_id === planSel) ?? null} />
           </div>
+
+          {execLoading && (
+            <div className="center-state" style={{ padding: "40px 0" }}>
+              <span className="spinner" />running smoke → full through Atlas's execution engine…
+            </div>
+          )}
+          {exec && !execLoading && (
+            <div className="runcard">
+              <div className="rc-head">
+                <span className={"pill " + (exec.resolved === "SUPPORTED" ? "good" : exec.resolved === "REFUTED" ? "bad" : "warn")}>
+                  <span className="lamp" />{exec.resolved.replace(/_/g, " ")}
+                </span>
+                <code>{exec.entrypoint}</code>
+                <span className="rc-crit">criterion <b>{exec.success_criteria}</b></span>
+              </div>
+              <div className="rc-tiers">
+                {(["smoke", "full"] as const).map((t) => {
+                  const r = t === "smoke" ? exec.smoke : exec.full;
+                  if (!r) return <div className="rc-tier" key={t}><span className="tk">{t}</span><span className="skip">skipped (smoke gate blocked)</span></div>;
+                  return (
+                    <div className="rc-tier" key={t}>
+                      <span className="tk">{t}</span>
+                      <span className="sc">score.mean <b>{r.score_mean}</b></span>
+                      <span className="seeds">seeds {r.scores.join(" · ")}</span>
+                      <span className={"exit " + (r.exit_code === 0 ? "ok" : "bad")}>exit {r.exit_code}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="rc-note">Real run: a codebook trained by Lloyd iteration (VQ-VAE's quantizer), metrics read from the run's JSONL, checked against the pre-registered criterion.</div>
+            </div>
+          )}
         </>
       )}
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DagNode } from "../lib/types";
 
 const PAL = {
@@ -13,7 +13,6 @@ export default function Dag({
   nodes: DagNode[]; selected: string | null; onSelect: (id: string) => void; executed?: string | null;
 }) {
   const [revealed, setRevealed] = useState(false);
-  const mounted = useRef(false);
 
   // longest-path depth per node → layered left-to-right layout
   const { pos, layers } = useMemo(() => {
@@ -46,8 +45,6 @@ export default function Dag({
   }, [nodes]);
 
   useEffect(() => {
-    if (mounted.current) return;
-    mounted.current = true;
     const id = requestAnimationFrame(() => setRevealed(true));
     return () => cancelAnimationFrame(id);
   }, []);

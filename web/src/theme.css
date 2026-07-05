@@ -116,7 +116,25 @@ body {
 .execbar { display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--coral) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--coral) 40%, var(--line)); border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; font-size: 13.5px; color: var(--ink-2); }
 .execbar .run-mark { color: var(--coral-deep); font-weight: 700; }
 .execbar b { color: var(--ink); }
-.execbar .ghost.small { margin-left: auto; padding: 6px 12px; font-size: 12px; }
+.execbar .run.small { margin-left: auto; padding: 8px 15px; font-size: 12.5px; }
+.execbar .ghost.small { padding: 8px 13px; font-size: 12px; }
+
+/* execution run result */
+.runcard { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+.rc-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.rc-head code { font-family: var(--mono); font-size: 12px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; }
+.rc-head .rc-crit { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.rc-head .rc-crit b { color: var(--coral-deep); }
+.rc-tiers { display: grid; gap: 8px; }
+.rc-tier { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; padding: 11px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.rc-tier .tk { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 700; color: var(--navy); width: 46px; }
+.rc-tier .sc b { color: var(--ink); }
+.rc-tier .seeds { color: var(--muted); }
+.rc-tier .exit { margin-left: auto; font-size: 12px; }
+.rc-tier .exit.ok { color: var(--good); }
+.rc-tier .exit.bad { color: var(--bad); }
+.rc-tier .skip { color: var(--muted); font-style: italic; }
+.rc-note { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 .node-detail .brtag { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--coral-deep); background: color-mix(in srgb, var(--coral) 14%, transparent); border-radius: 5px; padding: 2px 6px; margin-left: 8px; vertical-align: middle; }
 
 /* ---------- metric callouts ---------- */

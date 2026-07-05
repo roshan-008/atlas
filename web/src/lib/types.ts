@@ -49,6 +49,9 @@ export interface Project {
 
 export interface Bundle { report: Report; project: Project | null; }
 
+export interface TierRun { exit_code: number; scores: number[]; score_mean: number | null; cost_usd: number; infra_error: string | null; criterion_pass: boolean | null; }
+export interface ExecResult { branch: string; entrypoint: string; seeds: number[]; success_criteria: string; smoke: TierRun; full: TierRun | null; resolved: string; }
+
 export interface Stage { query: string; provider: string; found: number; error?: string; }
 export interface Paper {
   rank: number; title: string; id: string; source: string;

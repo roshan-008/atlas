@@ -107,8 +107,31 @@ app.post("/api/find", (req, res) => {
   });
 });
 
+// execute a plan branch through Atlas's real Stage 7-8 engine (smoke -> full
+// gates, metrics read from the run's JSONL, success criterion checked).
+app.post("/api/execute", (req, res) => {
+  const branch = String(req.body?.branch || "branch").slice(0, 40);
+  const proc = spawn(PY, [join(__dirname, "execute_runner.py"), branch], {
+    cwd: ROOT,
+    env: { ...process.env, PYTHONPATH: "src" },
+  });
+  let out = "", err = "";
+  proc.stdout.on("data", (d) => (out += d));
+  proc.stderr.on("data", (d) => (err += d));
+  proc.on("error", (e) => res.status(500).json({ error: String(e.message || e) }));
+  proc.on("close", (code) => {
+    try {
+      if (code !== 0) throw new Error(err.trim().split("\n").pop() || `execute exited ${code}`);
+      res.json(JSON.parse(out));
+    } catch (e) {
+      res.status(502).json({ error: String(e.message || e) });
+    }
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`  atlas console service  →  http://localhost:${PORT}`);
   console.log(`  engine: ${PY} -m atlas.cli replicate  (cwd ${ROOT})`);
 });
+
 

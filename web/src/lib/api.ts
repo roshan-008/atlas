@@ -1,4 +1,4 @@
-import type { Bundle, FindResult } from "./types";
+import type { Bundle, ExecResult, FindResult } from "./types";
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, init);
@@ -18,6 +18,13 @@ export const runFind = (idea: string) =>
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ idea }),
+  });
+
+export const runExecute = (branch: string) =>
+  req<ExecResult>("/api/execute", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ branch }),
   });
 
 export const runReplicate = (paper: string, observed: string) =>
