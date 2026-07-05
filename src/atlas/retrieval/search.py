@@ -87,12 +87,15 @@ def _s2_get(client: httpx.Client, url: str, params: dict) -> httpx.Response:
     return _get_with_backoff(client, url, params, headers=_s2_headers())
 
 
-def _arxiv_date_clause(before: str) -> str:
-    """arXiv `submittedDate` range clause for a `before` ISO date (exclusive-ish;
-    the client-side `date_cap` hedge enforces exactness). arXiv wants
-    YYYYMMDDHHMM GMT timestamps."""
-    compact = re.sub(r"[^0-9]", "", before)[:8].ljust(8, "0")
-    return f"submittedDate:[190001010000 TO {compact}0000]"
+def _arxiv_date_clause(before: str | None = None, since: str | None = None) -> str:
+    """arXiv `submittedDate` range clause bounded by an optional `since` (lower)
+    and `before` (upper) ISO date (exclusive-ish; the client-side `date_cap`
+    hedge enforces exactness). arXiv wants YYYYMMDDHHMM GMT timestamps. Prior-art
+    search passes only `before`; recent-paper search passes both to make the
+    window server-side instead of crowding it out client-side."""
+    lo = re.sub(r"[^0-9]", "", since)[:8].ljust(8, "0") if since else "19000101"
+    hi = re.sub(r"[^0-9]", "", before)[:8].ljust(8, "0") if before else "29991231"
+    return f"submittedDate:[{lo}0000 TO {hi}0000]"
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,6 +136,7 @@ def s2_paper_id(candidate: Candidate) -> str:
 def search_arxiv(
     query: str, max_results: int = 20, client: httpx.Client | None = None,
     *, field: str = "all", sort_by: str | None = None, before: str | None = None,
+    since: str | None = None,
 ) -> list[Candidate]:
     """Keyword search. `field` selects the arXiv search prefix ("all" = default
     full-text; "ti" = title-scoped). `sort_by` (e.g. "submittedDate") overrides
@@ -145,8 +149,8 @@ def search_arxiv(
     client, owns_client = _new_client(client)
     try:
         search_query = f"{field}:{query}"
-        if before:
-            search_query = f"{search_query} AND {_arxiv_date_clause(before)}"
+        if before or since:
+            search_query = f"{search_query} AND {_arxiv_date_clause(before, since)}"
         params: dict = {"search_query": search_query, "max_results": max_results}
         if sort_by:
             params["sortBy"] = sort_by
@@ -178,7 +182,7 @@ def search_arxiv(
 
 def search_semantic_scholar(
     query: str, max_results: int = 20, client: httpx.Client | None = None,
-    *, before: str | None = None,
+    *, before: str | None = None, since: str | None = None,
 ) -> list[Candidate]:
     client, owns_client = _new_client(client)
     try:
@@ -187,9 +191,10 @@ def search_semantic_scholar(
             "limit": max_results,
             "fields": "title,abstract,publicationDate,externalIds",
         }
-        if before:
-            # S2 open-start date range ":<date>"; date_cap() re-filters client-side.
-            params["publicationDateOrYear"] = f":{before}"
+        if before or since:
+            # S2 date range "<since>:<before>"; either end may be open. date_cap()
+            # re-filters client-side.
+            params["publicationDateOrYear"] = f"{since or ''}:{before or ''}"
         resp = _s2_get(client, f"{S2_API}/paper/search", params)
         data = resp.json()
         return [
@@ -211,14 +216,15 @@ def search_semantic_scholar(
 
 def search_openalex(
     query: str, max_results: int = 20, client: httpx.Client | None = None,
-    *, before: str | None = None,
+    *, before: str | None = None, since: str | None = None,
 ) -> list[Candidate]:
     """OpenAlex work search.
 
     OpenAlex is Atlas's S2-independent broad scholarly graph provider. We keep
     its records in the same Candidate type so the ranking/review code is
-    provider-agnostic. `before` becomes a server-side `to_publication_date`
-    filter (date_cap() still re-filters client-side per §14.3).
+    provider-agnostic. `before`/`since` become server-side
+    `to_publication_date`/`from_publication_date` filters (date_cap() still
+    re-filters client-side per §14.3).
     """
 
     client, owns_client = _new_client(client)
@@ -228,8 +234,13 @@ def search_openalex(
             "per-page": max_results,
             "select": _OPENALEX_SELECT,
         }
+        date_filters = []
+        if since:
+            date_filters.append(f"from_publication_date:{since}")
         if before:
-            params["filter"] = f"to_publication_date:{before}"
+            date_filters.append(f"to_publication_date:{before}")
+        if date_filters:
+            params["filter"] = ",".join(date_filters)
         resp = _get_with_backoff(
             client,
             f"{OPENALEX_API}/works",
@@ -243,15 +254,20 @@ def search_openalex(
 
 def search_crossref(
     query: str, max_results: int = 20, client: httpx.Client | None = None,
-    *, before: str | None = None,
+    *, before: str | None = None, since: str | None = None,
 ) -> list[Candidate]:
     """Crossref metadata search. Useful DOI/metadata fallback, not a graph."""
 
     client, owns_client = _new_client(client)
     try:
         params: dict = {"query": query, "rows": max_results}
+        date_filters = []
+        if since:
+            date_filters.append(f"from-pub-date:{since}")
         if before:
-            params["filter"] = f"until-pub-date:{before}"
+            date_filters.append(f"until-pub-date:{before}")
+        if date_filters:
+            params["filter"] = ",".join(date_filters)
         resp = _get_with_backoff(
             client,
             f"{CROSSREF_API}/works",

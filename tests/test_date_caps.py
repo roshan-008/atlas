@@ -83,6 +83,49 @@ def test_s2_search_carries_external_ids():
     assert candidate.doi == "10.1/x"
 
 
+@respx.mock
+def test_arxiv_since_and_before_bound_the_submitted_date_window():
+    route = respx.get(ARXIV_API).mock(
+        return_value=httpx.Response(200, text=_EMPTY_FEED)
+    )
+    search_arxiv("rag", since="2025-07-04", before="2026-07-04")
+    query = route.calls[0].request.url.params["search_query"]
+    assert "submittedDate:[202507040000 TO 202607040000]" in query
+
+
+@respx.mock
+def test_openalex_since_becomes_from_publication_date_filter():
+    route = respx.get(f"{OPENALEX_API}/works").mock(
+        return_value=httpx.Response(200, json={"results": []})
+    )
+    search_openalex("rag", since="2025-07-04", before="2026-07-04")
+    assert route.calls[0].request.url.params["filter"] == (
+        "from_publication_date:2025-07-04,to_publication_date:2026-07-04"
+    )
+
+
+@respx.mock
+def test_crossref_since_becomes_from_pub_date_filter():
+    route = respx.get(f"{CROSSREF_API}/works").mock(
+        return_value=httpx.Response(200, json={"message": {"items": []}})
+    )
+    search_crossref("rag", since="2025-07-04", before="2026-07-04")
+    assert route.calls[0].request.url.params["filter"] == (
+        "from-pub-date:2025-07-04,until-pub-date:2026-07-04"
+    )
+
+
+@respx.mock
+def test_s2_since_and_before_become_closed_date_range():
+    route = respx.get(f"{S2_API}/paper/search").mock(
+        return_value=httpx.Response(200, json={"data": []})
+    )
+    search_semantic_scholar("rag", since="2025-07-04", before="2026-07-04")
+    assert route.calls[0].request.url.params["publicationDateOrYear"] == (
+        "2025-07-04:2026-07-04"
+    )
+
+
 def test_function_retriever_forwards_before_only_when_supported():
     seen: dict = {}
 

@@ -35,7 +35,7 @@ PYTHONPATH=src:. .venv/bin/python -m bench.public_demo
 | Stage01–04 exact-id strict@20 | 0.900 point-in-time | still below the strict ≥0.95 bar |
 | Stage01–04 title-equivalent any@20 | **0.968 point-in-time** | clears the prior-art retention bar after identifier-loss correction |
 | Live no-key provider smoke | 9/9 calls OK | arXiv + OpenAlex + Crossref fallback stack works on real APIs |
-| Live recent-paper scan | 11 pool → 2 relevant fresh papers | `atlas recent` frontier mode, not a prior-art verdict |
+| Live recent-paper scan | 60 in-window pool → 10 relevant fresh papers | `atlas recent` frontier mode (server-side windowed), not a prior-art verdict |
 | Live no-key workflow | `SUCCEEDED`, 9 candidates → 9 knowledge items | real arXiv + OpenAlex + Crossref through the workflow DAG |
 
 ### Retrieval upgrades — before / after (`bench/results/stage1_upgraded/`)

@@ -1,13 +1,19 @@
 from datetime import date
 
+import httpx
+import respx
+
 from atlas.retrieval.recent import (
+    discover_recent_papers,
     is_query_relevant,
     parse_published_date,
     rank_recent_papers,
     render_recent_report,
 )
-from atlas.retrieval.search import Candidate
+from atlas.retrieval.search import ARXIV_API, CROSSREF_API, OPENALEX_API, Candidate
 from atlas.retrieval.recent import RecentReport
+
+_EMPTY_FEED = '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"></feed>'
 
 
 def test_parse_published_date_accepts_common_provider_formats():
@@ -64,6 +70,45 @@ def test_recent_query_relevance_rejects_loose_generation_matches():
 
     assert not is_query_relevant(loose, "retrieval augmented generation")
     assert is_query_relevant(relevant, "retrieval augmented generation")
+
+
+@respx.mock
+def test_discover_recent_pushes_window_to_every_provider():
+    # The window floor must reach the providers server-side, not just filter
+    # client-side — otherwise a wide window returns only the newest handful.
+    arxiv = respx.get(ARXIV_API).mock(
+        return_value=httpx.Response(200, text=_EMPTY_FEED)
+    )
+    openalex = respx.get(f"{OPENALEX_API}/works").mock(
+        return_value=httpx.Response(200, json={"results": []})
+    )
+    crossref = respx.get(f"{CROSSREF_API}/works").mock(
+        return_value=httpx.Response(200, json={"message": {"items": []}})
+    )
+
+    report = discover_recent_papers(
+        "retrieval augmented generation",
+        days=365,
+        until=date(2026, 7, 4),
+    )
+
+    assert (
+        "submittedDate:[202507040000 TO 202607040000]"
+        in arxiv.calls[0].request.url.params["search_query"]
+    )
+    assert openalex.calls[0].request.url.params["filter"] == (
+        "from_publication_date:2025-07-04,to_publication_date:2026-07-04"
+    )
+    assert crossref.calls[0].request.url.params["filter"] == (
+        "from-pub-date:2025-07-04,until-pub-date:2026-07-04"
+    )
+    # every provider answered; report is well-formed even with empty pools
+    assert {r.provider for r in report.provider_receipts} == {
+        "arxiv",
+        "openalex",
+        "crossref",
+    }
+    assert report.pool_size == 0
 
 
 def test_recent_report_mentions_frontier_not_prior_art():

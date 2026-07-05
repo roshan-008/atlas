@@ -1,10 +1,34 @@
 {
   "papers": [
     {
-      "age_days": 2,
+      "age_days": 34,
+      "candidate": {
+        "abstract": "Large language models (LLMs) have achieved strong empirical performance in various fields, benefiting from their huge amount of parameters that store knowledge. However, LLMs still suffer from several key issues, such as hallucination problems, knowledge update issues, and lacking domain-specific expertise. The appearance of retrieval-augmented generation (RAG), which leverages an external knowledge base to augment LLMs, mitigates these limitations. This paper presents a systematic review of RAG techniques for natural language processing (NLP), with a focus on retrievers and retrieval fusions. We introduce a novel taxonomy of retrieval fusions, such as query-based, logits-based, latent, and parametric fusion, and provide structured comparisons across accessibility, efficiency, and use cases. The paper further examines RAG applications across diverse NLP tasks, discusses evaluation methodologies and benchmark limitations, and analyzes training paradigms with and without knowledge base updates. Finally, we explore industrial deployment considerations and identify emerging challenges and future directions, including security, efficiency, and graph-based retrieval.",
+        "arxiv_id": null,
+        "cited_by_count": 16,
+        "doi": "10.1007/s10462-026-11605-7",
+        "openalex_id": "https://openalex.org/W4402854593",
+        "paper_id": "https://openalex.org/W4402854593",
+        "published": "2026-06-01",
+        "source": "openalex",
+        "title": "Retrieval-augmented generation for natural language processing: a survey"
+      },
+      "published_date": "2026-06-01",
+      "rank": 1,
+      "reasons": [
+        "34d old",
+        "DOI",
+        "abstract",
+        "openalex"
+      ],
+      "score": 1.5168
+    },
+    {
+      "age_days": 3,
       "candidate": {
         "abstract": "Understanding and reasoning over long contexts has become a key requirement for deploying large language models (LLMs) in realistic applications. Although recent LLMs support increasingly long context windows, they often fail to use relevant evidence that is already present in the input, revealing a gap between context access and effective context utilization. In this work, we propose Recursive Evidence Replay as LLM Harness for Long-Context Reasoning (RECONTEXT), a training-free inference method for improving long-context reasoning. RECONTEXT uses model-internal relevance signals to construct a query-conditioned evidence pool and replays it before final generation while preserving the full original context. This recursive selection process separates evidence organization from answer generation without training, external memory, or context pruning. We also provide a theoretical analysis based on associative memory, which characterizes the context as a memory store, the question as a retrieval cue, attention as cue-trace association, and replay as trace reactivation. Experiments on eight long-context datasets with 128K context length show that RECONTEXT consistently improves evidence utilization across Qwen3-4B, Qwen3-8B, and Llama3-8B, achieving the best average rank on all three backbones. Code is available at https://github.com/Yanjun-Zhao/ReContext.",
         "arxiv_id": null,
+        "cited_by_count": null,
         "doi": null,
         "openalex_id": null,
         "paper_id": "2607.02509v1",
@@ -13,61 +37,222 @@
         "title": "ReContext: Recursive Evidence Replay as LLM Harness for Long-Context Reasoning"
       },
       "published_date": "2026-07-02",
-      "rank": 1,
+      "rank": 2,
       "reasons": [
-        "2d old",
+        "3d old",
         "arXiv-linked",
         "abstract",
         "arxiv"
       ],
-      "score": 1.4879
+      "score": 1.4851
     },
     {
-      "age_days": 170,
+      "age_days": 31,
+      "candidate": {
+        "abstract": "Retrieval-Augmented Generation (RAG) has become the dominant approach for grounding large language model (LLM) responses in external knowledge. Yet despite its widespread adoption, RAG suffers from a structural accountability deficit: it provides no principled mechanism for declaring what information was absent, tracking how individual passages were selected, or preventing the LLM from silently drawing on parametric knowledge when retrieval fails. This paper introduces Pool-Gated Retrieval (PGR), an architecture that addresses these deficits by enforcing three epistemically distinct stages \u2014 Horizon, Warrant, and Commitment \u2014 each with a formally specified justificatory role. In PGR, the Pool (Horizon stage) collects candidates at high recall; an LLM-driven Warrant gate evaluates each candidate through explicit function calls, applying a Result Relevance Rule and a Knowledge Gap Recognition Rule; and only warrant-approved passages are Committed as the exclusive context for answer generation. Absence is treated as a first-class epistemic fact: a Knowledge Gap is structurally registered and propagated, rather than silently papered over. We present a reference implementation as an open Python package, demonstrate the architecture on a partial-coverage retrieval scenario, and systematically compare PGR against naive RAG across eight identified failure modes. The results show that PGR eliminates absence hallucination by structural design and produces a complete, auditable provenance record for every answer.",
+        "arxiv_id": null,
+        "cited_by_count": null,
+        "doi": "10.20944/preprints202606.0414.v1",
+        "openalex_id": null,
+        "paper_id": "doi:10.20944/preprints202606.0414.v1",
+        "published": "2026-06-04",
+        "source": "crossref",
+        "title": "Pool-Gated Retrieval: Beyond Retrieval-Augmented Generation Toward Accountable Evidential Admission"
+      },
+      "published_date": "2026-06-04",
+      "rank": 3,
+      "reasons": [
+        "31d old",
+        "DOI",
+        "abstract",
+        "crossref"
+      ],
+      "score": 1.4851
+    },
+    {
+      "age_days": 114,
+      "candidate": {
+        "abstract": "Affordance-Compiled Intelligence develops Cognitive Impedance Matching Theory (CIMT), an observable-only and no-meta protected compiler theory for LLM-integrated systems. The paper studies how a fixed model-policy can exhibit different operational capability when the surrounding world is redesigned through observations, typed action handles, validators, repair paths, rollback modes, authority scopes, context summaries, and auditable receipts. CIMT treats system-level capability amplification as a world-side compilation problem rather than a model-weight improvement problem. It defines operational claims through explicit claim objects and evidence objects, using committed observable ledgers, target-evaluation channels, deterministic reducers, validity budget ledgers, evidence dependency graphs, artifact I/O manifests, conformance envelopes, and finite-sample or sequential certificates. Human reviewers, LLM judges, benchmarks, and external auditors are not treated as privileged evaluators; they are modeled as named, fallible measurement channels. The theory provides a conservative certification framework for paired target-channel improvement, vector debt accounting, forbidden-coordinate zero certificates, target-firewall discipline, scope simulation, dynamic widening, runtime and model-policy conformance, macro reliability, repair contraction, distribution-shift transfer, and receipt sufficiency. It also includes worked examples for code-editing agents and retrieval-augmented generation systems. The intended contribution is a practical formal foundation for making fixed-model LLM systems more reliable through observable world-side interface, authority, validation, repair, and audit design.",
+        "arxiv_id": null,
+        "cited_by_count": 3009,
+        "doi": "10.5281/zenodo.18717227",
+        "openalex_id": "https://openalex.org/W3027879771",
+        "paper_id": "https://openalex.org/W3027879771",
+        "published": "2026-03-13",
+        "source": "openalex",
+        "title": "Affordance-Compiled Intelligence: Observable-Only Cognitive Impedance Matching for No-Meta LLM-Integrated Systems"
+      },
+      "published_date": "2026-03-13",
+      "rank": 4,
+      "reasons": [
+        "114d old",
+        "DOI",
+        "abstract",
+        "openalex"
+      ],
+      "score": 1.2977
+    },
+    {
+      "age_days": 135,
+      "candidate": {
+        "abstract": "Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) are essential for precise applications, yet their performance suffers from a significant gap between problem diagnosis and effective optimization. While recent diagnostic frameworks like THELMA offer fine-grained RAG performance insights, they still require manual expert intervention for resolution, leading to slow, experience-dependent optimization cycles. To bridge this \"diagnosis-to-optimization\" gap, we propose DynaRAG (Dynamic RAG Optimization Framework), an adaptive system that extends diagnostic capabilities to intelligent, LLMpowered strategy generation and semi-automated pipeline adjustment. DynaRAG comprises a Granular Diagnosis Module (GDM) using THELMA, a novel RAG Component Adaptation Knowledge Base (RCAK) mapping diagnostic patterns to root causes and optimization strategies, and an Adaptive Strategy Generation &amp; Recommendation Module (ASGR) generating specific, actionable advice, including configuration snippets. Experiments on the THELMA-WikiEval dataset and an expert-annotated subset demonstrate DynaRAG's superior performance across key metrics: achieving a Diagnosis Accuracy of 0.93, a Strategy Match Score of 0.87, an Actionability Score of 0.90, and an Average Performance Improvement of 0.15, significantly outperforming existing diagnostic-only or heuristic-based approaches. DynaRAG thus represents a significant step towards continuous, efficient, and semi-automated performance optimization for RAG applications.",
+        "arxiv_id": null,
+        "cited_by_count": null,
+        "doi": "10.36227/techrxiv.177155637.75354706/v1",
+        "openalex_id": null,
+        "paper_id": "doi:10.36227/techrxiv.177155637.75354706/v1",
+        "published": "2026-02-20",
+        "source": "crossref",
+        "title": "Adaptive Optimization for Retrieval-Augmented Generation via Diagnostic-Driven Strategy Generation"
+      },
+      "published_date": "2026-02-20",
+      "rank": 5,
+      "reasons": [
+        "135d old",
+        "DOI",
+        "abstract",
+        "crossref"
+      ],
+      "score": 1.2001
+    },
+    {
+      "age_days": 118,
       "candidate": {
         "abstract": "",
         "arxiv_id": null,
-        "doi": "10.14711/thesis-hdl167778",
+        "cited_by_count": null,
+        "doi": "10.1088/2515-7647/ae7491/v1/review3",
         "openalex_id": null,
-        "paper_id": "doi:10.14711/thesis-hdl167778",
-        "published": "2026-01-15",
+        "paper_id": "doi:10.1088/2515-7647/ae7491/v1/review3",
+        "published": "2026-03-09",
         "source": "crossref",
-        "title": "On Faithful Citations in Retrieval Augmented Generation"
+        "title": "Review for \"OptoChat: A large language model with retrieval augmented generation for optics\""
       },
-      "published_date": "2026-01-15",
-      "rank": 2,
+      "published_date": "2026-03-09",
+      "rank": 6,
       "reasons": [
-        "170d old",
+        "118d old",
         "DOI",
         "crossref"
       ],
-      "score": 1.0242
+      "score": 1.1667
+    },
+    {
+      "age_days": 163,
+      "candidate": {
+        "abstract": "This study evaluated retrieval methods in the implementation of a domain-specific chatbot based on Retrieval-Augmented Generation to improve information accuracy and relevance while reducing hallucination risks. The primary problem addressed was the incorrect selection and prioritization of contextual documents in chatbot systems built on large language models, particularly in technical domains. An experimental approach was applied by comparing three retrieval strategies: lexical retrieval based on term frequency\u2013inverse document frequency, semantic retrieval using vector representations, and a hybrid retrieval method combining lexical and semantic signals. System performance was measured using Recall at different ranking thresholds and Mean Reciprocal Rank to assess both document discovery and ranking quality. The results demonstrated that lexical retrieval achieved the highest precision at the top-ranked position, while semantic retrieval showed reduced effectiveness due to semantic drift in technical documents. The hybrid approach improved mid-range recall performance but still exhibited ranking ambiguity for top-ranked results. These findings indicated that retrieval quality in Retrieval-Augmented Generation systems depended more on effective ranking and context prioritization than on document availability alone. The study concluded that systematic evaluation of retrieval methods was essential for developing reliable domain-specific chatbots.",
+        "arxiv_id": null,
+        "cited_by_count": null,
+        "doi": "10.36085/jsai.v9i1.9897",
+        "openalex_id": null,
+        "paper_id": "doi:10.36085/jsai.v9i1.9897",
+        "published": "2026-01-23",
+        "source": "crossref",
+        "title": "Evaluation of Retrieval Methods in Domain-Specific Chatbots Based on Retrieval-Augmented Generation Evaluasi Metode Retrieval pada Chatbot Domain Khusus Berbasis Retrieval-Augmented Generation"
+      },
+      "published_date": "2026-01-23",
+      "rank": 7,
+      "reasons": [
+        "163d old",
+        "DOI",
+        "abstract",
+        "crossref"
+      ],
+      "score": 1.1234
+    },
+    {
+      "age_days": 184,
+      "candidate": {
+        "abstract": "Advancements in model algorithms, the growth of foundational models, and access to high-quality datasets have propelled the evolution of Artificial Intelligence Generated Content (AIGC). Despite its notable successes, AIGC still faces hurdles such as updating knowledge, handling long-tail data, mitigating data leakage, and managing high training and inference costs. Retrieval-augmented generation (RAG) has recently emerged as a paradigm to address such challenges. In particular, RAG introduces the information retrieval process, which enhances the generation process by retrieving relevant objects from available data stores, leading to higher accuracy and better robustness. In this paper, we comprehensively review existing efforts that integrate RAG techniques into AIGC scenarios. We first classify RAG foundations according to how the retriever augments the generator, distilling the fundamental abstractions of the augmentation methodologies for various retrievers and generators. This unified perspective encompasses all RAG scenarios, illuminating advancements and pivotal technologies that help with potential future progress. We also summarize additional enhancement methods for RAG, facilitating effective engineering and implementation of RAG systems. Then from another view, we survey practical applications of RAG across different modalities and tasks, offering valuable references for researchers and practitioners. Furthermore, we introduce the benchmarks for RAG, discuss the limitations of current RAG systems, and suggest potential directions for future research.",
+        "arxiv_id": null,
+        "cited_by_count": 55,
+        "doi": "10.1007/s41019-025-00335-5",
+        "openalex_id": "https://openalex.org/W7118085507",
+        "paper_id": "https://openalex.org/W7118085507",
+        "published": "2026-01-02",
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for AI-Generated Content: A Survey"
+      },
+      "published_date": "2026-01-02",
+      "rank": 8,
+      "reasons": [
+        "184d old",
+        "DOI",
+        "abstract",
+        "openalex"
+      ],
+      "score": 1.1059
+    },
+    {
+      "age_days": 179,
+      "candidate": {
+        "abstract": "General Background: The rapid adoption of artificial intelligence in smart tourism has increased the use of contextual chatbots to deliver destination information efficiently. Specific Background: However, tourism chatbots based on Large Language Models frequently encounter information hallucination, reducing reliability when handling dynamic and local tourism data. Knowledge Gap: Existing studies mainly focus on rule-based or single-model chatbot implementations and provide limited comparative evaluation of Retrieval Augmented Generation configurations combining embedding models and Large Language Models. Aims: This study aims to comparatively evaluate multiple Retrieval Augmented Generation configurations to identify the most suitable combination for contextual tourism chatbots and to analyze differences between large multilingual and small monolingual embedding models using a local tourism dataset. Results: Experimental evaluation using data from 49 tourist destinations in Banyumas Regency shows that the Multilingual-E5-Large embedding model consistently achieves perfect Precision, Recall, and F1-Score across all tested Large Language Models. The combination of Multilingual-E5-Large and GPT-4.1-Mini demonstrates the most balanced performance, achieving a BERTScore F1 of 0.7515 with an average response time of 1.555 seconds. Novelty: This research provides a systematic comparative assessment of embedding capacity and Large Language Model selection within a unified Retrieval Augmented Generation framework for tourism chatbots. Implications: The findings offer practical guidance for selecting model configurations that ensure accurate retrieval, high-quality responses, and efficient system performance in contextual tourism information services.\nHighlights\n\u2022 Multilingual embedding models deliver consistently higher retrieval accuracy across all tested configurations\u2022 GPT-4.1-Mini produces the most balanced generative quality and response latency\u2022 Embedding model selection plays a more decisive role than language model variation\nKeywords\nRetrieval Augmented Generation; Tourism Chatbot; Large Language Model; Embedding Model; Comparative Evaluation",
+        "arxiv_id": null,
+        "cited_by_count": null,
+        "doi": "10.21070/ijins.v27i1.1836",
+        "openalex_id": null,
+        "paper_id": "doi:10.21070/ijins.v27i1.1836",
+        "published": "2026-01-07",
+        "source": "crossref",
+        "title": "Comparative Performance of Retrieval Augmented Generation Tourism Chatbots"
+      },
+      "published_date": "2026-01-07",
+      "rank": 9,
+      "reasons": [
+        "179d old",
+        "DOI",
+        "abstract",
+        "crossref"
+      ],
+      "score": 1.0796
+    },
+    {
+      "age_days": 150,
+      "candidate": {
+        "abstract": "",
+        "arxiv_id": null,
+        "cited_by_count": null,
+        "doi": "10.3390/engproc2025120047",
+        "openalex_id": null,
+        "paper_id": "doi:10.3390/engproc2025120047",
+        "published": "2026-02-05",
+        "source": "crossref",
+        "title": "Tracert-Retrieval-Augmented Generation: Boosting Multi-Hop Retrieval-Augmented Generation with Direction-Aware Graph Traversal"
+      },
+      "published_date": "2026-02-05",
+      "rank": 10,
+      "reasons": [
+        "150d old",
+        "DOI",
+        "crossref"
+      ],
+      "score": 1.079
     }
   ],
-  "pool_size": 11,
+  "pool_size": 60,
   "provider_receipts": [
     {
       "error": null,
-      "n_results": 10,
+      "n_results": 20,
       "ok": true,
       "provider": "arxiv"
     },
     {
       "error": null,
-      "n_results": 10,
+      "n_results": 20,
       "ok": true,
       "provider": "openalex"
     },
     {
       "error": null,
-      "n_results": 10,
+      "n_results": 20,
       "ok": true,
       "provider": "crossref"
     }
   ],
   "query": "retrieval augmented generation",
-  "returned": 2,
-  "since": "2025-07-04",
-  "until": "2026-07-04",
+  "returned": 10,
+  "since": "2025-07-05",
+  "until": "2026-07-05",
   "window_days": 365
 }

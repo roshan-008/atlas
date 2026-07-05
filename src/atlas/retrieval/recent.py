@@ -335,12 +335,16 @@ def _search_recent_arxiv(
     until: date,
     client: httpx.Client,
 ) -> list[Candidate]:
-    del since, until
+    # Server-side window: newest-first AND bounded to [since, until], so a wide
+    # window is a real sweep instead of the ~per_provider newest papers with the
+    # rest crowded out before the client-side window filter runs.
     return search_arxiv(
         query,
         max_results=per_provider,
         client=client,
         sort_by="submittedDate",
+        since=since.isoformat(),
+        before=until.isoformat(),
     )
 
 
@@ -352,8 +356,13 @@ def _search_recent_openalex(
     until: date,
     client: httpx.Client,
 ) -> list[Candidate]:
-    del since, until
-    return search_openalex(query, max_results=per_provider, client=client)
+    return search_openalex(
+        query,
+        max_results=per_provider,
+        client=client,
+        since=since.isoformat(),
+        before=until.isoformat(),
+    )
 
 
 def _search_recent_crossref(
@@ -364,8 +373,13 @@ def _search_recent_crossref(
     until: date,
     client: httpx.Client,
 ) -> list[Candidate]:
-    del since, until
-    return search_crossref(query, max_results=per_provider, client=client)
+    return search_crossref(
+        query,
+        max_results=per_provider,
+        client=client,
+        since=since.isoformat(),
+        before=until.isoformat(),
+    )
 
 
 def _dedupe_key(candidate: Candidate) -> str:
