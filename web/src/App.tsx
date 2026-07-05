@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Bundle, Comparison, DagNode } from "./lib/types";
 import { fetchDemo, fetchExample, runReplicate } from "./lib/api";
 import Dag from "./components/Dag";
+import Find from "./components/Find";
 
 function statusTone(s: string): "good" | "warn" | "bad" | "info" {
   const u = s.toUpperCase();
@@ -63,6 +64,7 @@ export default function App() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
+  const [mode, setMode] = useState<"find" | "replicate">("find");
 
   useEffect(() => {
     fetchExample().then((e) => { setPaper(e.paper); setObserved(e.observed); }).catch(() => {});
@@ -106,15 +108,23 @@ export default function App() {
 
       <main className="page">
         <section className="hero">
-          <div className="eyebrow">Paper → contract → experiment graph → verdict</div>
-          <h1>Replicate a result, and see exactly where it holds.</h1>
+          <div className="eyebrow">{mode === "find" ? "Statement → literature sweep → verdict" : "Paper → contract → experiment graph → verdict"}</div>
+          <h1>{mode === "find" ? "State an idea. See who got there first." : "Replicate a result, and see exactly where it holds."}</h1>
           <p>
-            Atlas turns a paper into an executable replication contract, runs it through a
-            deterministic experiment graph, and compares observed metrics against what was reported —
-            with tolerances, confidence intervals, deviation analysis and follow-up hypotheses.
+            {mode === "find"
+              ? "Describe a research idea in a sentence. Atlas searches arXiv, OpenAlex and Crossref, ranks the closest prior work with SPECTER, shows how it searched, and gives a grounded prior-art verdict for you to check."
+              : "Atlas turns a paper into an executable replication contract, runs it through a deterministic experiment graph, and compares observed metrics against what was reported — with tolerances, confidence intervals, deviation analysis and follow-up hypotheses."}
           </p>
         </section>
 
+        <div className="tabs">
+          <button className={mode === "find" ? "on" : ""} onClick={() => setMode("find")}>Find prior art</button>
+          <button className={mode === "replicate" ? "on" : ""} onClick={() => setMode("replicate")}>Replicate a paper</button>
+        </div>
+
+        {mode === "find" && <Find />}
+
+        {mode === "replicate" && (<>
         <div className="composer">
           <div className="field">
             <label>Paper (abstract / methods / reported results)</label>
@@ -205,6 +215,7 @@ export default function App() {
             </div>
           </>
         )}
+        </>)}
       </main>
 
       <footer>

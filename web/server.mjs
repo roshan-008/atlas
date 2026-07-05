@@ -83,7 +83,32 @@ app.post("/api/replicate", (req, res) => {
   });
 });
 
+// prior-art search: research statement -> multi-provider literature sweep +
+// verdict + retrieval graph (runs the LLM-free find_runner against arXiv/
+// OpenAlex/Crossref). Streamed as one JSON when the sweep completes.
+app.post("/api/find", (req, res) => {
+  const idea = String(req.body?.idea || "").trim();
+  if (!idea) return res.status(400).json({ error: "research statement required" });
+  const proc = spawn(PY, [join(__dirname, "find_runner.py"), idea], {
+    cwd: ROOT,
+    env: { ...process.env, PYTHONPATH: "src" },
+  });
+  let out = "", err = "";
+  proc.stdout.on("data", (d) => (out += d));
+  proc.stderr.on("data", (d) => (err += d));
+  proc.on("error", (e) => res.status(500).json({ error: String(e.message || e) }));
+  proc.on("close", (code) => {
+    try {
+      if (code !== 0) throw new Error(err.trim().split("\n").pop() || `find exited ${code}`);
+      res.json(JSON.parse(out));
+    } catch (e) {
+      res.status(502).json({ error: String(e.message || e) });
+    }
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`  atlas console service  →  http://localhost:${PORT}`);
   console.log(`  engine: ${PY} -m atlas.cli replicate  (cwd ${ROOT})`);
 });
+

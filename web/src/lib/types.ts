@@ -47,3 +47,17 @@ export interface Project {
 }
 
 export interface Bundle { report: Report; project: Project | null; }
+
+export interface Stage { query: string; provider: string; found: number; error?: string; }
+export interface Paper {
+  rank: number; title: string; id: string; source: string;
+  published: string | null; doi: string | null; url: string | null;
+  score: number; similarity: number; cited_by: number; abstract: string;
+}
+export interface GraphNode { id: string; kind: "idea" | "query" | "paper"; label: string; score?: number; similarity?: number; cited_by?: number; }
+export interface GraphEdge { from: string; to: string; }
+export interface FindResult {
+  idea: string; queries: string[]; elapsed_s: number; pool_size: number;
+  stages: Stage[]; verdict: string; verdict_note: string;
+  papers: Paper[]; graph: { nodes: GraphNode[]; edges: GraphEdge[] };
+}
