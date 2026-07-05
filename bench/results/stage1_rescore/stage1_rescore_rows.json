@@ -1,0 +1,298 @@
+[
+  {
+    "idea_id": "moe",
+    "pool_size": 443,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "rag",
+    "pool_size": 303,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "diffusion_policy",
+    "pool_size": 505,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "ssm_mamba",
+    "pool_size": 175,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "speculative_decoding",
+    "pool_size": 268,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "clip",
+    "pool_size": 622,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "dpo",
+    "pool_size": 284,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "lora",
+    "pool_size": 365,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "gan",
+    "pool_size": 296,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "vae",
+    "pool_size": 266,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "vit",
+    "pool_size": 552,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 8,
+    "any_rank": 3
+  },
+  {
+    "idea_id": "ppo",
+    "pool_size": 486,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 84,
+    "any_rank": 84
+  },
+  {
+    "idea_id": "gnn",
+    "pool_size": 370,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 38,
+    "any_rank": 38
+  },
+  {
+    "idea_id": "chain_of_thought",
+    "pool_size": 425,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 5,
+    "any_rank": 5
+  },
+  {
+    "idea_id": "nerf",
+    "pool_size": 376,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "seq2seq",
+    "pool_size": 241,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 5,
+    "any_rank": 5
+  },
+  {
+    "idea_id": "batchnorm",
+    "pool_size": 401,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "word2vec",
+    "pool_size": 282,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "adam",
+    "pool_size": 225,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 4,
+    "any_rank": 4
+  },
+  {
+    "idea_id": "dropout",
+    "pool_size": 375,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 22,
+    "any_rank": 22
+  },
+  {
+    "idea_id": "transformer",
+    "pool_size": 356,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "bert",
+    "pool_size": 591,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "in_context_learning",
+    "pool_size": 323,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 2,
+    "any_rank": 2
+  },
+  {
+    "idea_id": "t5",
+    "pool_size": 180,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "instruction_tuning",
+    "pool_size": 438,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 109,
+    "any_rank": 4
+  },
+  {
+    "idea_id": "rlhf",
+    "pool_size": 263,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 3,
+    "any_rank": 3
+  },
+  {
+    "idea_id": "self_consistency",
+    "pool_size": 279,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "classifier_free_guidance",
+    "pool_size": 372,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 6,
+    "any_rank": 6
+  },
+  {
+    "idea_id": "grouped_query_attention",
+    "pool_size": 289,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "sliding_window_attention",
+    "pool_size": 222,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "process_reward_model",
+    "pool_size": 418,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 133,
+    "any_rank": 133
+  },
+  {
+    "idea_id": "mixture_of_depths",
+    "pool_size": 416,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  },
+  {
+    "idea_id": "flash_attention",
+    "pool_size": 382,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 4,
+    "any_rank": 4
+  },
+  {
+    "idea_id": "chinchilla",
+    "pool_size": 440,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 3,
+    "any_rank": 3
+  },
+  {
+    "idea_id": "toolformer",
+    "pool_size": 401,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 1,
+    "any_rank": 1
+  },
+  {
+    "idea_id": "hyena",
+    "pool_size": 342,
+    "has_strict_target": true,
+    "has_any_target": true,
+    "strict_rank": 4,
+    "any_rank": 4
+  },
+  {
+    "idea_id": "constitutional_ai",
+    "pool_size": 393,
+    "has_strict_target": false,
+    "has_any_target": false,
+    "strict_rank": null,
+    "any_rank": null
+  }
+]

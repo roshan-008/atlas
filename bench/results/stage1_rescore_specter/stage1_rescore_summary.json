@@ -1,0 +1,34 @@
+{
+  "n_total": 37,
+  "mean_pool_size": 361.2,
+  "n_has_strict_target": 30,
+  "n_has_any_target": 30,
+  "retention_strict": {
+    "5": 0.733,
+    "10": 0.8,
+    "15": 0.867,
+    "20": 0.867,
+    "30": 0.867,
+    "50": 0.933,
+    "100": 0.967
+  },
+  "retention_any": {
+    "5": 0.8,
+    "10": 0.833,
+    "15": 0.9,
+    "20": 0.9,
+    "30": 0.9,
+    "50": 0.967,
+    "100": 1.0
+  },
+  "chosen_cut_strict": 100,
+  "compression_ratio_at_cut": 0.277,
+  "rescore_note": "offline title-only rescore of preserved pool rows using 'specter' embedding; abstracts and exact publication dates were not present in the artifact",
+  "embed": "specter",
+  "bar": {
+    "pre_registered_bar": "strict >= 0.95 at N <= 20",
+    "strict_at_20": 0.867,
+    "any_at_20": 0.9,
+    "bar_cleared": false
+  }
+}
