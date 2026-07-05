@@ -34,7 +34,14 @@ class ResearchResult:
 
 
 def default_search(query: str) -> list[Candidate]:
-    return default_registry().search_all(query)
+    # A throttled/absent provider (e.g. S2 429 without a key) is logged and
+    # skipped, not fatal — one flaky API must not crash the mission.
+    def _skip(name: str, exc: Exception) -> None:
+        import sys
+
+        print(f"    [retrieval] provider {name} skipped: {type(exc).__name__}", file=sys.stderr)
+
+    return default_registry().search_all(query, on_error=_skip)
 
 
 def research_claim(

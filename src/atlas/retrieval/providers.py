@@ -103,24 +103,43 @@ class RetrieverRegistry:
         max_results: int = 20,
         client: httpx.Client | None = None,
         before: str | None = None,
+        on_error: Callable[[str, Exception], None] | None = None,
     ) -> list[Candidate]:
+        """Best-effort union across providers. A single provider failing (e.g.
+        Semantic Scholar throttling with a 429 when no key is set) must NOT sink
+        the whole retrieval — otherwise one flaky external API crashes an entire
+        mission. Failures are isolated per provider and reported via `on_error`;
+        the union of the survivors is returned."""
         candidates: list[Candidate] = []
         for retriever in self.all():
-            candidates.extend(
-                retriever.search(
-                    query, max_results=max_results, client=client, before=before
+            try:
+                candidates.extend(
+                    retriever.search(
+                        query, max_results=max_results, client=client, before=before
+                    )
                 )
-            )
+            except Exception as exc:  # noqa: BLE001 - provider isolation boundary
+                if on_error is not None:
+                    on_error(retriever.name, exc)
         return candidates
 
 
 def default_retrievers() -> tuple[Retriever, ...]:
-    return (
+    """The standard stack is the three no-key providers used *together* —
+    arXiv + OpenAlex + Crossref cover each other's gaps without an API key.
+    Semantic Scholar is opt-in: it throttles hard (429) without `S2_API_KEY`,
+    so it only joins the registry when a key is actually present, rather than
+    being dead weight that every retrieval has to skip."""
+    import os
+
+    retrievers = [
         FunctionRetriever("arxiv", search_arxiv),
         FunctionRetriever("openalex", search_openalex),
         FunctionRetriever("crossref", search_crossref),
-        FunctionRetriever("semantic_scholar", search_semantic_scholar),
-    )
+    ]
+    if os.environ.get("S2_API_KEY"):
+        retrievers.append(FunctionRetriever("semantic_scholar", search_semantic_scholar))
+    return tuple(retrievers)
 
 
 def default_registry() -> RetrieverRegistry:

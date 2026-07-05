@@ -42,3 +42,23 @@ def test_registry_search_all_composes_plugins():
     results = registry.search_all("x", max_results=1)
 
     assert [candidate.paper_id for candidate in results] == ["p1", "p2"]
+
+
+def test_search_all_isolates_a_failing_provider():
+    def boom(query, *, max_results=20, client=None):
+        raise RuntimeError("throttled (429)")
+
+    good = FunctionRetriever(
+        "good",
+        lambda query, *, max_results=20, client=None: [
+            Candidate("ok", query, "a", None, "good")
+        ],
+    )
+    registry = RetrieverRegistry([FunctionRetriever("bad", boom), good])
+    seen: list[tuple[str, str]] = []
+
+    # one provider raising must not sink the union
+    results = registry.search_all("x", on_error=lambda n, e: seen.append((n, str(e))))
+
+    assert [c.paper_id for c in results] == ["ok"]
+    assert seen == [("bad", "throttled (429)")]
