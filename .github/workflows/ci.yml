@@ -1,0 +1,27 @@
+name: ci
+
+# The whole test suite is offline: network and model judgment are mocked
+# (respx + unittest.mock over the LiteLLM boundary), so CI needs no API keys
+# and no Ollama. It is the same gate that runs locally.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        run: uv python install 3.11
+      - name: Sync (with dev extras)
+        run: uv sync --extra dev
+      - name: Compile-check (no eager heavy imports)
+        run: uv run python -m compileall -q src bench tests
+      - name: Test (offline, mocked network + model)
+        run: uv run pytest -q

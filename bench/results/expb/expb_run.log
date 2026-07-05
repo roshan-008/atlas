@@ -1,0 +1,49 @@
+[ 1/37] moe                      naive_strict=False drill_strict=True  |pool|=443 dfail=0 (28s)
+[ 2/37] rag                      naive_strict=False drill_strict=True  |pool|=303 dfail=0 (18s)
+[ 3/37] diffusion_policy         naive_strict=False drill_strict=True  |pool|=505 dfail=0 (24s)
+[ 4/37] ssm_mamba                naive_strict=False drill_strict=False |pool|=175 dfail=2 (37s)
+[ 5/37] speculative_decoding     naive_strict=False drill_strict=True  |pool|=268 dfail=0 (29s)
+[ 6/37] clip                     naive_strict=False drill_strict=True  |pool|=621 dfail=0 (39s)
+[ 7/37] dpo                      naive_strict=False drill_strict=True  |pool|=225 dfail=1 (35s)
+[ 8/37] lora                     naive_strict=False drill_strict=True  |pool|=365 dfail=0 (26s)
+[ 9/37] gan                      naive_strict=False drill_strict=False |pool|=296 dfail=0 (25s)
+[10/37] vae                      naive_strict=False drill_strict=True  |pool|=163 dfail=2 (39s)
+[11/37] vit                      naive_strict=False drill_strict=True  |pool|=550 dfail=1 (33s)
+[12/37] ppo                      naive_strict=False drill_strict=True  |pool|=486 dfail=0 (19s)
+[13/37] gnn                      naive_strict=False drill_strict=True  |pool|=462 dfail=0 (33s)
+[14/37] chain_of_thought         naive_strict=False drill_strict=True  |pool|=425 dfail=0 (25s)
+[15/37] nerf                     naive_strict=False drill_strict=False |pool|=376 dfail=0 (20s)
+[16/37] seq2seq                  naive_strict=False drill_strict=True  |pool|=240 dfail=1 (31s)
+[17/37] batchnorm                naive_strict=False drill_strict=True  |pool|=401 dfail=0 (28s)
+[18/37] word2vec                 naive_strict=False drill_strict=True  |pool|=282 dfail=0 (15s)
+[19/37] adam                     naive_strict=False drill_strict=True  |pool|=234 dfail=1 (42s)
+[20/37] dropout                  naive_strict=False drill_strict=True  |pool|=398 dfail=1 (33s)
+[21/37] transformer              naive_strict=False drill_strict=True  |pool|=378 dfail=0 (27s)
+[22/37] bert                     naive_strict=False drill_strict=True  |pool|=591 dfail=0 (29s)
+[23/37] in_context_learning      naive_strict=False drill_strict=True  |pool|=192 dfail=2 (35s)
+[24/37] t5                       naive_strict=False drill_strict=True  |pool|=220 dfail=0 (20s)
+[25/37] instruction_tuning       naive_strict=False drill_strict=True  |pool|=385 dfail=1 (40s)
+[26/37] rlhf                     naive_strict=False drill_strict=True  |pool|=262 dfail=0 (27s)
+[27/37] self_consistency         naive_strict=False drill_strict=False |pool|=333 dfail=2 (32s)
+[28/37] classifier_free_guidance naive_strict=True  drill_strict=True  |pool|=372 dfail=0 (28s)
+[29/37] grouped_query_attention  naive_strict=False drill_strict=True  |pool|=294 dfail=0 (14s)
+[30/37] sliding_window_attention naive_strict=False drill_strict=False |pool|=222 dfail=2 (31s)
+[31/37] process_reward_model     naive_strict=False drill_strict=True  |pool|=418 dfail=0 (34s)
+[32/37] mixture_of_depths        naive_strict=False drill_strict=False |pool|=399 dfail=1 (26s)
+[33/37] flash_attention          naive_strict=True  drill_strict=True  |pool|=367 dfail=0 (31s)
+[34/37] chinchilla               naive_strict=True  drill_strict=True  |pool|=440 dfail=0 (31s)
+[35/37] toolformer               naive_strict=True  drill_strict=True  |pool|=401 dfail=0 (24s)
+[36/37] hyena                    naive_strict=True  drill_strict=True  |pool|=341 dfail=0 (26s)
+[37/37] constitutional_ai        naive_strict=False drill_strict=False |pool|=393 dfail=0 (20s)
+
+=== Exp B — oracle-query retrieval (n=37) ===
+arm               strict       any   mean|set|
+naive            5/37     6/37          19.6
+drill           30/37    30/37         357.5
+scoped           7/37     7/37          18.1
+
+drill citation edges: ok=353 failed=17 (5% failed)
+PRIMARY  Δ strict (drill − naive) = +25/37 = +0.68  [pre-reg: 'helps' if ≥ +0.15 and <50% edges failed]
+
+wrote /Users/roshankumarsingh/.claude/jobs/89f82546/tmp/expb_out/expb_summary.json
+=== EXPB DONE Fri Jul  3 21:41:14 IST 2026 ===

@@ -1,0 +1,73 @@
+{
+  "papers": [
+    {
+      "age_days": 2,
+      "candidate": {
+        "abstract": "Understanding and reasoning over long contexts has become a key requirement for deploying large language models (LLMs) in realistic applications. Although recent LLMs support increasingly long context windows, they often fail to use relevant evidence that is already present in the input, revealing a gap between context access and effective context utilization. In this work, we propose Recursive Evidence Replay as LLM Harness for Long-Context Reasoning (RECONTEXT), a training-free inference method for improving long-context reasoning. RECONTEXT uses model-internal relevance signals to construct a query-conditioned evidence pool and replays it before final generation while preserving the full original context. This recursive selection process separates evidence organization from answer generation without training, external memory, or context pruning. We also provide a theoretical analysis based on associative memory, which characterizes the context as a memory store, the question as a retrieval cue, attention as cue-trace association, and replay as trace reactivation. Experiments on eight long-context datasets with 128K context length show that RECONTEXT consistently improves evidence utilization across Qwen3-4B, Qwen3-8B, and Llama3-8B, achieving the best average rank on all three backbones. Code is available at https://github.com/Yanjun-Zhao/ReContext.",
+        "arxiv_id": null,
+        "doi": null,
+        "openalex_id": null,
+        "paper_id": "2607.02509v1",
+        "published": "2026-07-02T17:59:26Z",
+        "source": "arxiv",
+        "title": "ReContext: Recursive Evidence Replay as LLM Harness for Long-Context Reasoning"
+      },
+      "published_date": "2026-07-02",
+      "rank": 1,
+      "reasons": [
+        "2d old",
+        "arXiv-linked",
+        "abstract",
+        "arxiv"
+      ],
+      "score": 1.4879
+    },
+    {
+      "age_days": 170,
+      "candidate": {
+        "abstract": "",
+        "arxiv_id": null,
+        "doi": "10.14711/thesis-hdl167778",
+        "openalex_id": null,
+        "paper_id": "doi:10.14711/thesis-hdl167778",
+        "published": "2026-01-15",
+        "source": "crossref",
+        "title": "On Faithful Citations in Retrieval Augmented Generation"
+      },
+      "published_date": "2026-01-15",
+      "rank": 2,
+      "reasons": [
+        "170d old",
+        "DOI",
+        "crossref"
+      ],
+      "score": 1.0242
+    }
+  ],
+  "pool_size": 11,
+  "provider_receipts": [
+    {
+      "error": null,
+      "n_results": 10,
+      "ok": true,
+      "provider": "arxiv"
+    },
+    {
+      "error": null,
+      "n_results": 10,
+      "ok": true,
+      "provider": "openalex"
+    },
+    {
+      "error": null,
+      "n_results": 10,
+      "ok": true,
+      "provider": "crossref"
+    }
+  ],
+  "query": "retrieval augmented generation",
+  "returned": 2,
+  "since": "2025-07-04",
+  "until": "2026-07-04",
+  "window_days": 365
+}

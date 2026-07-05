@@ -1,0 +1,14 @@
+{
+  "artifact_id": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+  "created_at": "2026-07-04T22:50:57.033431+00:00",
+  "labels": {
+    "kind": "final_state"
+  },
+  "media_type": "application/json",
+  "name": "final_state.json",
+  "object_path": "objects/b4/b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+  "run_id": "atlas_live_no_key_deduped",
+  "sha256": "b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+  "size_bytes": 14972,
+  "source": "workflow"
+}

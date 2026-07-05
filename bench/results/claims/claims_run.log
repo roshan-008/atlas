@@ -1,0 +1,43 @@
+[ 1/12] moe_routing                  recall=3/4 precision_num=3/7
+[ 2/12] diffusion_policy             recall=3/3 precision_num=3/6
+[ 3/12] speculative_decoding         recall=4/4 precision_num=5/6
+[ 4/12] rag_grounding                recall=3/3 precision_num=3/4
+[ 5/12] lora_adaptation              recall=4/4 precision_num=4/5
+[ 6/12] dpo_alignment                recall=2/3 precision_num=2/4
+[ 7/12] batchnorm_helps              recall=3/3 precision_num=4/4
+[ 8/12] batchnorm_hurts_small_batch  recall=2/2 precision_num=3/3
+[ 9/12] dense_retrieval_scales       recall=2/2 precision_num=2/3
+[10/12] dense_retrieval_saturates    recall=2/2 precision_num=2/3
+[11/12] flash_attention              recall=3/3 precision_num=3/4
+[12/12] constitutional_ai            recall=3/3 precision_num=3/6
+
+=== Claim extraction + grounding (n=12 excerpts, 36 gold claims) ===
+RECALL    : 34/36 = 0.94  [bar: >=0.70]
+PRECISION : 37/55 = 0.67  [bar: >=0.70]
+GROUNDING | recalled: 31/37 = 0.84  [bar: >=0.85]
+
+unmatched (potentially invented) extracted claims:
+  [moe_routing] A transformer variant is proposed.
+  [moe_routing] The variant uses a lightweight learned router.
+  [moe_routing] Total parameters grow in the proposed model.
+  [moe_routing] Per-token compute stays fixed in the proposed model.
+  [diffusion_policy] A robot control policy is learned.
+  [diffusion_policy] The policy is trained using a conditional denoising diffusion model.
+  [diffusion_policy] No proprioceptive state is used by the policy.
+  [speculative_decoding] This process does not change the output distribution.
+  [rag_grounding] A language model is augmented.
+  [lora_adaptation] The pretrained weight matrices are frozen.
+  [dpo_alignment] An explicit reward model is not fitted.
+  [dpo_alignment] Reinforcement learning is removed as a necessity.
+  [dense_retrieval_scales] dense passage retrieval improves monotonically
+  [dense_retrieval_saturates] dense retrieval accuracy saturates
+  [flash_attention] The attention computation is restructured.
+  [constitutional_ai] The model uses a written set of principles for critique and revision.
+  [constitutional_ai] The result of the critique and revision is a self-improved training set.
+  [constitutional_ai] Human-generated comparisons are not used for training the preference model.
+
+contradiction-pair distinctness:
+  ('batchnorm_hurts_small_batch', 'batchnorm_helps'): cross_matches=1 kept_distinct=False
+  ('dense_retrieval_saturates', 'dense_retrieval_scales'): cross_matches=0 kept_distinct=True
+
+wrote /Users/roshankumarsingh/.claude/jobs/89f82546/tmp/claims_out/claims_summary.json

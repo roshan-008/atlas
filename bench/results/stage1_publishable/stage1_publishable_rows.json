@@ -1,0 +1,896 @@
+{
+  "original_exact_id": [
+    {
+      "idea_id": "moe",
+      "cell": "old/derivable",
+      "pool_size": 443,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "rag",
+      "cell": "old/derivable",
+      "pool_size": 303,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "diffusion_policy",
+      "cell": "recent/derivable",
+      "pool_size": 505,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "ssm_mamba",
+      "cell": "recent/coined",
+      "pool_size": 175,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "speculative_decoding",
+      "cell": "recent/coined",
+      "pool_size": 268,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "clip",
+      "cell": "old/coined",
+      "pool_size": 622,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "dpo",
+      "cell": "recent/derivable",
+      "pool_size": 284,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "lora",
+      "cell": "old/derivable",
+      "pool_size": 365,
+      "strict_rank": 5,
+      "any_rank": 5,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "gan",
+      "cell": "old/derivable",
+      "pool_size": 296,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "vae",
+      "cell": "old/derivable",
+      "pool_size": 266,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "vit",
+      "cell": "old/derivable",
+      "pool_size": 552,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "ppo",
+      "cell": "old/derivable",
+      "pool_size": 486,
+      "strict_rank": 4,
+      "any_rank": 4,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "gnn",
+      "cell": "old/derivable",
+      "pool_size": 370,
+      "strict_rank": 58,
+      "any_rank": 58,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "chain_of_thought",
+      "cell": "recent/coined",
+      "pool_size": 425,
+      "strict_rank": 3,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "nerf",
+      "cell": "old/coined",
+      "pool_size": 376,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "seq2seq",
+      "cell": "old/derivable",
+      "pool_size": 241,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "batchnorm",
+      "cell": "old/derivable",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "word2vec",
+      "cell": "old/coined",
+      "pool_size": 282,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "adam",
+      "cell": "old/coined",
+      "pool_size": 225,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "dropout",
+      "cell": "old/coined",
+      "pool_size": 375,
+      "strict_rank": 61,
+      "any_rank": 61,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "transformer",
+      "cell": "old/coined",
+      "pool_size": 356,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "bert",
+      "cell": "old/coined",
+      "pool_size": 591,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "in_context_learning",
+      "cell": "old/coined",
+      "pool_size": 323,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "t5",
+      "cell": "old/coined",
+      "pool_size": 180,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "instruction_tuning",
+      "cell": "recent/derivable",
+      "pool_size": 438,
+      "strict_rank": 69,
+      "any_rank": 4,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "rlhf",
+      "cell": "recent/derivable",
+      "pool_size": 263,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "self_consistency",
+      "cell": "recent/derivable",
+      "pool_size": 279,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "classifier_free_guidance",
+      "cell": "recent/derivable",
+      "pool_size": 372,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "grouped_query_attention",
+      "cell": "recent/derivable",
+      "pool_size": 289,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "sliding_window_attention",
+      "cell": "recent/derivable",
+      "pool_size": 222,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "process_reward_model",
+      "cell": "recent/derivable",
+      "pool_size": 418,
+      "strict_rank": 26,
+      "any_rank": 26,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "mixture_of_depths",
+      "cell": "recent/derivable",
+      "pool_size": 416,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "flash_attention",
+      "cell": "recent/coined",
+      "pool_size": 382,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "chinchilla",
+      "cell": "recent/coined",
+      "pool_size": 440,
+      "strict_rank": 6,
+      "any_rank": 6,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "toolformer",
+      "cell": "recent/coined",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "hyena",
+      "cell": "recent/coined",
+      "pool_size": 342,
+      "strict_rank": 4,
+      "any_rank": 4,
+      "metric": "original_exact_id"
+    },
+    {
+      "idea_id": "constitutional_ai",
+      "cell": "recent/coined",
+      "pool_size": 393,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "original_exact_id"
+    }
+  ],
+  "point_in_time_exact_id": [
+    {
+      "idea_id": "moe",
+      "cell": "old/derivable",
+      "pool_size": 443,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "rag",
+      "cell": "old/derivable",
+      "pool_size": 303,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "diffusion_policy",
+      "cell": "recent/derivable",
+      "pool_size": 505,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "ssm_mamba",
+      "cell": "recent/coined",
+      "pool_size": 175,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "speculative_decoding",
+      "cell": "recent/coined",
+      "pool_size": 268,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "clip",
+      "cell": "old/coined",
+      "pool_size": 622,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "dpo",
+      "cell": "recent/derivable",
+      "pool_size": 284,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "lora",
+      "cell": "old/derivable",
+      "pool_size": 365,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "gan",
+      "cell": "old/derivable",
+      "pool_size": 296,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "vae",
+      "cell": "old/derivable",
+      "pool_size": 266,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "vit",
+      "cell": "old/derivable",
+      "pool_size": 552,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "ppo",
+      "cell": "old/derivable",
+      "pool_size": 486,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "gnn",
+      "cell": "old/derivable",
+      "pool_size": 370,
+      "strict_rank": 53,
+      "any_rank": 53,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "chain_of_thought",
+      "cell": "recent/coined",
+      "pool_size": 425,
+      "strict_rank": 3,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "nerf",
+      "cell": "old/coined",
+      "pool_size": 376,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "seq2seq",
+      "cell": "old/derivable",
+      "pool_size": 241,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "batchnorm",
+      "cell": "old/derivable",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "word2vec",
+      "cell": "old/coined",
+      "pool_size": 282,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "adam",
+      "cell": "old/coined",
+      "pool_size": 225,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "dropout",
+      "cell": "old/coined",
+      "pool_size": 375,
+      "strict_rank": 21,
+      "any_rank": 21,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "transformer",
+      "cell": "old/coined",
+      "pool_size": 356,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "bert",
+      "cell": "old/coined",
+      "pool_size": 591,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "in_context_learning",
+      "cell": "old/coined",
+      "pool_size": 323,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "t5",
+      "cell": "old/coined",
+      "pool_size": 180,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "instruction_tuning",
+      "cell": "recent/derivable",
+      "pool_size": 438,
+      "strict_rank": 38,
+      "any_rank": 3,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "rlhf",
+      "cell": "recent/derivable",
+      "pool_size": 263,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "self_consistency",
+      "cell": "recent/derivable",
+      "pool_size": 279,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "classifier_free_guidance",
+      "cell": "recent/derivable",
+      "pool_size": 372,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "grouped_query_attention",
+      "cell": "recent/derivable",
+      "pool_size": 289,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "sliding_window_attention",
+      "cell": "recent/derivable",
+      "pool_size": 222,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "process_reward_model",
+      "cell": "recent/derivable",
+      "pool_size": 418,
+      "strict_rank": 18,
+      "any_rank": 18,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "mixture_of_depths",
+      "cell": "recent/derivable",
+      "pool_size": 416,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "flash_attention",
+      "cell": "recent/coined",
+      "pool_size": 382,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "chinchilla",
+      "cell": "recent/coined",
+      "pool_size": 440,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "toolformer",
+      "cell": "recent/coined",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "hyena",
+      "cell": "recent/coined",
+      "pool_size": 342,
+      "strict_rank": 4,
+      "any_rank": 4,
+      "metric": "point_in_time_exact_id"
+    },
+    {
+      "idea_id": "constitutional_ai",
+      "cell": "recent/coined",
+      "pool_size": 393,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_exact_id"
+    }
+  ],
+  "point_in_time_title_equiv": [
+    {
+      "idea_id": "moe",
+      "cell": "old/derivable",
+      "pool_size": 443,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "rag",
+      "cell": "old/derivable",
+      "pool_size": 303,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "diffusion_policy",
+      "cell": "recent/derivable",
+      "pool_size": 505,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "ssm_mamba",
+      "cell": "recent/coined",
+      "pool_size": 175,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "speculative_decoding",
+      "cell": "recent/coined",
+      "pool_size": 268,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "clip",
+      "cell": "old/coined",
+      "pool_size": 622,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "dpo",
+      "cell": "recent/derivable",
+      "pool_size": 284,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "lora",
+      "cell": "old/derivable",
+      "pool_size": 365,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "gan",
+      "cell": "old/derivable",
+      "pool_size": 296,
+      "strict_rank": 5,
+      "any_rank": 5,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "vae",
+      "cell": "old/derivable",
+      "pool_size": 266,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "vit",
+      "cell": "old/derivable",
+      "pool_size": 552,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "ppo",
+      "cell": "old/derivable",
+      "pool_size": 486,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "gnn",
+      "cell": "old/derivable",
+      "pool_size": 370,
+      "strict_rank": 53,
+      "any_rank": 53,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "chain_of_thought",
+      "cell": "recent/coined",
+      "pool_size": 425,
+      "strict_rank": 3,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "nerf",
+      "cell": "old/coined",
+      "pool_size": 376,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "seq2seq",
+      "cell": "old/derivable",
+      "pool_size": 241,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "batchnorm",
+      "cell": "old/derivable",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "word2vec",
+      "cell": "old/coined",
+      "pool_size": 282,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "adam",
+      "cell": "old/coined",
+      "pool_size": 225,
+      "strict_rank": 3,
+      "any_rank": 3,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "dropout",
+      "cell": "old/coined",
+      "pool_size": 375,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "transformer",
+      "cell": "old/coined",
+      "pool_size": 356,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "bert",
+      "cell": "old/coined",
+      "pool_size": 591,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "in_context_learning",
+      "cell": "old/coined",
+      "pool_size": 323,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "t5",
+      "cell": "old/coined",
+      "pool_size": 180,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "instruction_tuning",
+      "cell": "recent/derivable",
+      "pool_size": 438,
+      "strict_rank": 38,
+      "any_rank": 3,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "rlhf",
+      "cell": "recent/derivable",
+      "pool_size": 263,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "self_consistency",
+      "cell": "recent/derivable",
+      "pool_size": 279,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "classifier_free_guidance",
+      "cell": "recent/derivable",
+      "pool_size": 372,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "grouped_query_attention",
+      "cell": "recent/derivable",
+      "pool_size": 289,
+      "strict_rank": 2,
+      "any_rank": 2,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "sliding_window_attention",
+      "cell": "recent/derivable",
+      "pool_size": 222,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "process_reward_model",
+      "cell": "recent/derivable",
+      "pool_size": 418,
+      "strict_rank": 18,
+      "any_rank": 18,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "mixture_of_depths",
+      "cell": "recent/derivable",
+      "pool_size": 416,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "flash_attention",
+      "cell": "recent/coined",
+      "pool_size": 382,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "chinchilla",
+      "cell": "recent/coined",
+      "pool_size": 440,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "toolformer",
+      "cell": "recent/coined",
+      "pool_size": 401,
+      "strict_rank": 1,
+      "any_rank": 1,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "hyena",
+      "cell": "recent/coined",
+      "pool_size": 342,
+      "strict_rank": 4,
+      "any_rank": 4,
+      "metric": "point_in_time_title_equiv"
+    },
+    {
+      "idea_id": "constitutional_ai",
+      "cell": "recent/coined",
+      "pool_size": 393,
+      "strict_rank": null,
+      "any_rank": null,
+      "metric": "point_in_time_title_equiv"
+    }
+  ]
+}

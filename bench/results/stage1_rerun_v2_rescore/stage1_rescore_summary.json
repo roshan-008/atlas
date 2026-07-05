@@ -1,0 +1,34 @@
+{
+  "n_total": 37,
+  "mean_pool_size": 361.2,
+  "n_has_strict_target": 30,
+  "n_has_any_target": 30,
+  "retention_strict": {
+    "5": 0.767,
+    "10": 0.833,
+    "15": 0.833,
+    "20": 0.833,
+    "30": 0.867,
+    "50": 0.9,
+    "100": 0.933
+  },
+  "retention_any": {
+    "5": 0.833,
+    "10": 0.867,
+    "15": 0.867,
+    "20": 0.867,
+    "30": 0.9,
+    "50": 0.933,
+    "100": 0.967
+  },
+  "chosen_cut_strict": null,
+  "compression_ratio_at_cut": null,
+  "rescore_note": "offline title-only rescore of preserved pool rows using 'lexical' embedding; abstracts and exact publication dates were not present in the artifact",
+  "embed": "lexical",
+  "bar": {
+    "pre_registered_bar": "strict >= 0.95 at N <= 20",
+    "strict_at_20": 0.833,
+    "any_at_20": 0.867,
+    "bar_cleared": false
+  }
+}

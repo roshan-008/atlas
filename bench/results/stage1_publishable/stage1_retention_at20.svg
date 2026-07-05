@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="80" y="34" font-family="Arial" font-size="20" font-weight="700">Stage 01–04 retention@20</text>
+<line x1="82" y1="60" x2="82" y2="300" stroke="#111827"/>
+<line x1="82" y1="300" x2="860" y2="300" stroke="#111827"/>
+<line x1="77" y1="300.0" x2="860" y2="300.0" stroke="#e5e7eb"/>
+<text x="24" y="304.0" font-family="Arial" font-size="12">0.00</text>
+<line x1="77" y1="245.0" x2="860" y2="245.0" stroke="#e5e7eb"/>
+<text x="24" y="249.0" font-family="Arial" font-size="12">0.25</text>
+<line x1="77" y1="190.0" x2="860" y2="190.0" stroke="#e5e7eb"/>
+<text x="24" y="194.0" font-family="Arial" font-size="12">0.50</text>
+<line x1="77" y1="135.0" x2="860" y2="135.0" stroke="#e5e7eb"/>
+<text x="24" y="139.0" font-family="Arial" font-size="12">0.75</text>
+<line x1="77" y1="91.0" x2="860" y2="91.0" stroke="#e5e7eb"/>
+<text x="24" y="95.0" font-family="Arial" font-size="12">0.95</text>
+<line x1="77" y1="80.0" x2="860" y2="80.0" stroke="#e5e7eb"/>
+<text x="24" y="84.0" font-family="Arial" font-size="12">1.00</text>
+<line x1="82" y1="91.0" x2="860" y2="91.0" stroke="#dc2626" stroke-dasharray="6 4"/>
+<rect x="124" y="109.3" width="46" height="190.7" fill="#2563eb"/>
+<rect x="178" y="102.0" width="46" height="198.0" fill="#16a34a"/>
+<text x="114" y="324" font-family="Arial" font-size="11">original exact id</text>
+<text x="124" y="103.3" font-family="Arial" font-size="11">0.867</text>
+<text x="178" y="96.0" font-family="Arial" font-size="11">0.900</text>
+<rect x="369" y="102.0" width="46" height="198.0" fill="#2563eb"/>
+<rect x="423" y="94.7" width="46" height="205.3" fill="#16a34a"/>
+<text x="359" y="324" font-family="Arial" font-size="11">point in time exact id</text>
+<text x="369" y="96.0" font-family="Arial" font-size="11">0.900</text>
+<text x="423" y="88.7" font-family="Arial" font-size="11">0.933</text>
+<rect x="614" y="94.3" width="46" height="205.7" fill="#2563eb"/>
+<rect x="668" y="87.0" width="46" height="213.0" fill="#16a34a"/>
+<text x="604" y="324" font-family="Arial" font-size="11">point in time title equiv</text>
+<text x="614" y="88.3" font-family="Arial" font-size="11">0.935</text>
+<text x="668" y="81.0" font-family="Arial" font-size="11">0.968</text>
+<rect x="690" y="74" width="14" height="14" fill="#2563eb"/><text x="710" y="86" font-family="Arial" font-size="12">strict@20</text>
+<rect x="690" y="98" width="14" height="14" fill="#16a34a"/><text x="710" y="110" font-family="Arial" font-size="12">any@20</text>
+<line x1="690" y1="128" x2="704" y2="128" stroke="#dc2626" stroke-dasharray="6 4"/><text x="710" y="132" font-family="Arial" font-size="12">0.95 bar</text>
+</svg>

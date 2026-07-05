@@ -1,0 +1,50 @@
+[ 1/37] moe                      REC naive=False drill=True  |pool|=421 dfail=1 q1='Mixture of Experts' (145s)
+[ 2/37] rag                      REC naive=False drill=True  |pool|=357 dfail=0 q1='retrieval-augmented generation' (41s)
+[ 3/37] diffusion_policy         REC naive=False drill=False |pool|=360 dfail=1 q1='conditional denoising diffusion ' (64s)
+[ 4/37] ssm_mamba                --- naive=False drill=False |pool|=403 dfail=2 q1='Input-Dependent Linear Recurrent' (65s)
+[ 5/37] speculative_decoding     --- naive=False drill=False |pool|=239 dfail=1 q1='prefix decoding' (52s)
+[ 6/37] clip                     --- naive=False drill=True  |pool|=500 dfail=0 q1='Contrastive Learning' (103s)
+[ 7/37] dpo                      --- naive=False drill=True  |pool|=421 dfail=0 q1='Preference-based Optimization' (44s)
+[ 8/37] lora                     REC naive=False drill=False |pool|=302 dfail=0 q1='low-rank adaptation' (29s)
+[ 9/37] gan                      REC naive=False drill=False |pool|=341 dfail=1 q1='Generative Adversarial Network' (50s)
+[10/37] vae                      REC naive=False drill=True  |pool|=312 dfail=0 q1='Variational Autoencoder' (33s)
+[11/37] vit                      REC naive=False drill=True  |pool|=375 dfail=0 q1='Patch Embedding' (48s)
+[12/37] ppo                      REC naive=False drill=True  |pool|=401 dfail=0 q1='Clipped Policy Gradients' (38s)
+[13/37] gnn                      REC naive=False drill=True  |pool|=504 dfail=0 q1='Graph Convolutional Network' (45s)
+[14/37] chain_of_thought         REC naive=False drill=False |pool|=183 dfail=0 q1='intermediate reasoning' (32s)
+[15/37] nerf                     REC naive=False drill=False |pool|=480 dfail=2 q1='NeRF' (57s)
+[16/37] seq2seq                  REC naive=False drill=True  |pool|=464 dfail=0 q1='sequence-to-sequence' (42s)
+[17/37] batchnorm                --- naive=False drill=True  |pool|=535 dfail=0 q1='Layer Normalization' (33s)
+[18/37] word2vec                 REC naive=False drill=True  |pool|=340 dfail=0 q1='Word2Vec' (62s)
+[19/37] adam                     REC naive=False drill=False |pool|=433 dfail=0 q1='Adaptive Moment Estimation' (39s)
+[20/37] dropout                  REC naive=False drill=True  |pool|=459 dfail=0 q1='Dropout' (32s)
+[21/37] transformer              REC naive=False drill=True  |pool|=429 dfail=0 q1='Transformer' (49s)
+[22/37] bert                     REC naive=False drill=True  |pool|=386 dfail=1 q1='masked language modeling' (50s)
+[23/37] in_context_learning      REC naive=False drill=True  |pool|=544 dfail=0 q1='few-shot learning' (42s)
+[24/37] t5                       REC naive=True  drill=True  |pool|=444 dfail=0 q1='Unified Text-to-Text Framework' (39s)
+[25/37] instruction_tuning       REC naive=False drill=False |pool|=389 dfail=0 q1='instruction-following fine-tunin' (308s)
+[26/37] rlhf                     REC naive=False drill=False |pool|=143 dfail=6 q1='reward model alignment' (160s)
+[27/37] self_consistency         REC naive=False drill=False |pool|=317 dfail=0 q1='ensemble decoding' (31s)
+[28/37] classifier_free_guidance REC naive=False drill=False |pool|=256 dfail=0 q1='conditional generation' (27s)
+[29/37] grouped_query_attention  --- naive=False drill=False |pool|=560 dfail=0 q1='Memory-Efficient Attention' (38s)
+[30/37] sliding_window_attention REC naive=False drill=False |pool|=640 dfail=0 q1='local attention' (44s)
+[31/37] process_reward_model     --- naive=False drill=True  |pool|=294 dfail=0 q1='step-wise reasoning' (74s)
+[32/37] mixture_of_depths        --- naive=False drill=False |pool|=477 dfail=1 q1='Mixture of Experts' (41s)
+[33/37] flash_attention          --- naive=False drill=False |pool|=604 dfail=1 q1='tiled attention' (62s)
+[34/37] chinchilla               --- naive=False drill=False |pool|=398 dfail=0 q1='data-efficient scaling' (49s)
+[35/37] toolformer               --- naive=False drill=True  |pool|=210 dfail=0 q1='Tool-Calling' (53s)
+[36/37] hyena                    --- naive=False drill=False |pool|=310 dfail=3 q1='Implicitly-Parameterized Convolu' (47s)
+[37/37] constitutional_ai        --- naive=False drill=False |pool|=  0 dfail=0 q1='Self-critiquing Models' (300s)
+
+=== Composed pipeline (n=37, frozen-v1 canonicalization) ===
+composed naive-strict : 1/37 = 0.03
+composed DRILL-strict : 18/37 = 0.49   [independence pred 0.53]
+  Δ vs independence   : -0.04  -> ≈ independent (stages neither help nor poison each other)
+
+  drill-strict | recognized     : 13/24 = 0.542   (expected ≈ oracle 0.81)
+  drill-strict | NOT recognized : 5/13 = 0.385   (THE RESCUE NUMBER)
+
+drill edges: ok=340 failed=20 (6% failed)
+
+wrote /Users/roshankumarsingh/.claude/jobs/89f82546/tmp/compose_out/compose_summary.json
+=== COMPOSE DONE Fri Jul  3 22:41:14 IST 2026 ===

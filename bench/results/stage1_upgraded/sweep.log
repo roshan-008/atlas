@@ -1,0 +1,233 @@
+[rag]
+    arxiv failed: HTTPStatusError
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6363.97it/s]
+[diffusion_policy]
+    arxiv failed: HTTPStatusError
+[ssm_mamba]
+    arxiv failed: ReadTimeout
+[speculative_decoding]
+/opt/homebrew/Cellar/python@3.13/3.13.13_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-3523-g08v32d1'}
+  warnings.warn(
+[speculative_decoding]
+    arxiv failed: HTTPStatusError
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5925.63it/s]
+/opt/homebrew/Cellar/python@3.13/3.13.13_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-4142-p9ksx0_u'}
+  warnings.warn(
+[watcher] waiting for arXiv recovery Sun Jul  5 08:23:37 IST 2026
+[watcher] arxiv still down Sun Jul  5 08:24:09 IST 2026
+[watcher] arxiv still down Sun Jul  5 08:27:39 IST 2026
+[watcher] arxiv probe ok (1/2) Sun Jul  5 08:30:49 IST 2026
+[watcher] arxiv probe ok (2/2) Sun Jul  5 08:31:09 IST 2026
+[watcher] launching sweep Sun Jul  5 08:31:29 IST 2026
+[moe]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5969.54it/s]
+[rag]
+    arxiv attempt 0 failed: ReadTimeout
+    arxiv attempt 1 failed: ReadTimeout
+    arxiv attempt 2 failed: ReadTimeout
+    arxiv failed
+    s2 attempt 0 failed: HTTPStatusError
+[diffusion_policy]
+[ssm_mamba]
+    arxiv attempt 0 failed: HTTPStatusError
+    arxiv attempt 1 failed: ReadTimeout
+[speculative_decoding]
+    s2 attempt 0 failed: HTTPStatusError
+[clip]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[dpo]
+[lora]
+    s2 attempt 0 failed: HTTPStatusError
+[gan]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[vae]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[vit]
+[ppo]
+[gnn]
+    s2 attempt 0 failed: HTTPStatusError
+[chain_of_thought]
+[nerf]
+[seq2seq]
+    s2 attempt 0 failed: HTTPStatusError
+[batchnorm]
+    s2 attempt 0 failed: HTTPStatusError
+[word2vec]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+[adam]
+[dropout]
+[transformer]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+[bert]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[in_context_learning]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[t5]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[instruction_tuning]
+    arxiv attempt 0 failed: HTTPStatusError
+    arxiv attempt 1 failed: ReadTimeout
+[rlhf]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[self_consistency]
+[classifier_free_guidance]
+[grouped_query_attention]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[sliding_window_attention]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[process_reward_model]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[mixture_of_depths]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[flash_attention]
+    s2 attempt 0 failed: HTTPStatusError
+[chinchilla]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+[toolformer]
+    s2 attempt 0 failed: HTTPStatusError
+[hyena]
+    s2 attempt 0 failed: HTTPStatusError
+[constitutional_ai]
+# Stage-1 UPGRADED retention sweep (base n=37)
+
+Upgrades under test: server-side date caps, multi-provider identity-keyed
+pooling, citation snowballing as a standard channel, hybrid rank fusion.
+
+## Headline
+
+| Metric | Strict target present | strict@20 | any@20 | strict bar | any bar |
+|---|---:|---:|---:|---|---|
+| upgraded_exact_id | 33/37 | 0.697 | 0.697 | FAIL | FAIL |
+| upgraded_title_equiv | 33/37 | 0.818 | 0.818 | FAIL | FAIL |
+
+## Before / after (vs preserved baseline artifact)
+
+| Metric | baseline strict@20 | upgraded strict@20 | baseline any@20 | upgraded any@20 |
+|---|---:|---:|---:|---:|
+| point_in_time_exact_id → upgraded_exact_id | 0.900 | 0.697 | 0.933 | 0.697 |
+| point_in_time_title_equiv → upgraded_title_equiv | 0.935 | 0.818 | 0.968 | 0.818 |
+
+## 2x2 cell breakdown (title-equivalent, N=20)
+
+| Cell | n | has strict target | strict@20 | any@20 | pool misses |
+|---|---:|---:|---:|---:|---|
+| old/coined | 9 | 7 | 0.571 | 0.571 | `in_context_learning`, `t5` |
+| old/derivable | 10 | 9 | 0.889 | 0.889 | `vae` |
+| recent/coined | 8 | 8 | 0.875 | 0.875 | none |
+| recent/derivable | 10 | 9 | 0.889 | 0.889 | `process_reward_model` |
+
+## Residual misses (title-equivalent, N≤20)
+
+- `rag` (old/derivable): strict title rank 69, pool 296, snowball +260, drill failures 0
+- `ssm_mamba` (recent/coined): strict title rank 23, pool 311, snowball +255, drill failures 0
+- `vae` (old/derivable): strict title rank None, pool 228, snowball +188, drill failures 0
+- `adam` (old/coined): strict title rank 22, pool 232, snowball +179, drill failures 0
+- `transformer` (old/coined): strict title rank 40, pool 246, snowball +205, drill failures 0
+- `bert` (old/coined): strict title rank 22, pool 153, snowball +113, drill failures 0
+- `in_context_learning` (old/coined): strict title rank None, pool 297, snowball +257, drill failures 0
+- `t5` (old/coined): strict title rank None, pool 386, snowball +346, drill failures 0
+- `sliding_window_attention` (recent/derivable): strict title rank 37, pool 289, snowball +249, drill failures 0
+- `process_reward_model` (recent/derivable): strict title rank None, pool 240, snowball +200, drill failures 0
+
+## Reproducibility
+
+```bash
+PYTHONPATH=src:. .venv/bin/python -m bench.stage1_upgraded
+```
+
+Checkpointed (`rows.jsonl`) and response-cached (`http_cache/`);
+a rerun resumes instead of re-spending API calls.
+
+wrote bench/results/stage1_upgraded
+[watcher] base37 sweep exit=0 Sun Jul  5 10:54:50 IST 2026
+[batch_norm]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6704.36it/s]
+[layer_norm]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[knowledge_distillation]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+[resnet]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[ddpm]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+[rope]
+[latent_diffusion]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[mae_pretraining]
+[adam_optimizer]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[moco]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[simclr]
+[alibi]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed
+[tree_of_thoughts]
+[self_instruct]
+    s2 attempt 0 failed: HTTPStatusError
+    s2 attempt 1 failed: HTTPStatusError
+    s2 attempt 2 failed: HTTPStatusError
+    s2 failed

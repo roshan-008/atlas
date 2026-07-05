@@ -1,0 +1,141 @@
+[
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "intake"
+    },
+    "timestamp": "2026-07-04T22:48:08.444220+00:00"
+  },
+  {
+    "event_type": "RequestNormalized",
+    "payload": {
+      "query_chars": 30
+    },
+    "timestamp": "2026-07-04T22:48:08.444224+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "intake"
+    },
+    "timestamp": "2026-07-04T22:48:08.444231+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "retrieval"
+    },
+    "timestamp": "2026-07-04T22:48:08.444761+00:00"
+  },
+  {
+    "event_type": "RetrievalCompleted",
+    "payload": {
+      "candidate_count": 9
+    },
+    "timestamp": "2026-07-04T22:48:14.966387+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "retrieval"
+    },
+    "timestamp": "2026-07-04T22:48:14.966554+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "knowledge"
+    },
+    "timestamp": "2026-07-04T22:48:14.969024+00:00"
+  },
+  {
+    "event_type": "KnowledgeBuilt",
+    "payload": {
+      "items": 9
+    },
+    "timestamp": "2026-07-04T22:48:14.969049+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "knowledge"
+    },
+    "timestamp": "2026-07-04T22:48:14.969062+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "execution"
+    },
+    "timestamp": "2026-07-04T22:48:14.970626+00:00"
+  },
+  {
+    "event_type": "ExecutionCompleted",
+    "payload": {
+      "results": 0
+    },
+    "timestamp": "2026-07-04T22:48:14.970634+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "execution"
+    },
+    "timestamp": "2026-07-04T22:48:14.970643+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "evaluation"
+    },
+    "timestamp": "2026-07-04T22:48:14.971927+00:00"
+  },
+  {
+    "event_type": "EvaluationCompleted",
+    "payload": {
+      "failures": [],
+      "passed": true
+    },
+    "timestamp": "2026-07-04T22:48:14.971954+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "evaluation"
+    },
+    "timestamp": "2026-07-04T22:48:14.971966+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeStarted",
+    "payload": {
+      "attempt": 1,
+      "node": "artifact_publish"
+    },
+    "timestamp": "2026-07-04T22:48:14.974201+00:00"
+  },
+  {
+    "event_type": "ArtifactsPublished",
+    "payload": {
+      "artifact_id": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce"
+    },
+    "timestamp": "2026-07-04T22:48:14.978633+00:00"
+  },
+  {
+    "event_type": "WorkflowNodeSucceeded",
+    "payload": {
+      "attempt": 1,
+      "node": "artifact_publish"
+    },
+    "timestamp": "2026-07-04T22:48:14.978677+00:00"
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "moe_routing": {
+    "excerpt_id": "moe_routing",
+    "extracted": [
+      "A transformer variant is proposed.",
+      "The variant uses a lightweight learned router.",
+      "Each token is dispatched to a small subset of many parallel feed-forward sub-networks.",
+      "Total parameters grow in the proposed model.",
+      "Per-token compute stays fixed in the proposed model.",
+      "Evaluation is conducted on WikiText-103 and the Pile.",
+      "Wall-clock training time is held constant across baselines during evaluation."
+    ],
+    "n_gold": 4,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 3,
+    "grounding_correct": 3,
+    "grounding_checked": 3,
+    "unmatched_extracted": [
+      "A transformer variant is proposed.",
+      "The variant uses a lightweight learned router.",
+      "Total parameters grow in the proposed model.",
+      "Per-token compute stays fixed in the proposed model."
+    ]
+  },
+  "diffusion_policy": {
+    "excerpt_id": "diffusion_policy",
+    "extracted": [
+      "A robot control policy is learned.",
+      "The policy is trained using a conditional denoising diffusion model.",
+      "The model iteratively refines noisy action sequences into executable trajectories.",
+      "The policy conditions on RGB observations only.",
+      "No proprioceptive state is used by the policy.",
+      "Success rate is reported for six manipulation tasks."
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 3,
+    "grounding_correct": 2,
+    "grounding_checked": 3,
+    "unmatched_extracted": [
+      "A robot control policy is learned.",
+      "The policy is trained using a conditional denoising diffusion model.",
+      "No proprioceptive state is used by the policy."
+    ]
+  },
+  "speculative_decoding": {
+    "excerpt_id": "speculative_decoding",
+    "extracted": [
+      "A small fast draft model proposes several future tokens.",
+      "The large target model verifies these proposed tokens in parallel.",
+      "The longest correct prefix is accepted.",
+      "Rejected tokens are resampled from a corrected distribution.",
+      "This process speeds up generation.",
+      "This process does not change the output distribution."
+    ],
+    "n_gold": 4,
+    "n_matched_gold": 4,
+    "n_extracted_matching": 5,
+    "grounding_correct": 5,
+    "grounding_checked": 5,
+    "unmatched_extracted": [
+      "This process does not change the output distribution."
+    ]
+  },
+  "rag_grounding": {
+    "excerpt_id": "rag_grounding",
+    "extracted": [
+      "A language model is augmented.",
+      "Relevant documents are retrieved from an external corpus at inference time.",
+      "Generation is conditioned on the retrieved passages via cross-attention.",
+      "The retriever is trained jointly with the generator end-to-end."
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 3,
+    "grounding_correct": 3,
+    "grounding_checked": 3,
+    "unmatched_extracted": [
+      "A language model is augmented."
+    ]
+  },
+  "lora_adaptation": {
+    "excerpt_id": "lora_adaptation",
+    "extracted": [
+      "The pretrained weight matrices are frozen.",
+      "Trainable low-rank decomposition matrices are injected into each attention layer.",
+      "Only the low-rank matrices are updated during fine-tuning.",
+      "The number of trainable parameters is reduced by three orders of magnitude.",
+      "There is no added inference latency."
+    ],
+    "n_gold": 4,
+    "n_matched_gold": 4,
+    "n_extracted_matching": 4,
+    "grounding_correct": 3,
+    "grounding_checked": 4,
+    "unmatched_extracted": [
+      "The pretrained weight matrices are frozen."
+    ]
+  },
+  "dpo_alignment": {
+    "excerpt_id": "dpo_alignment",
+    "extracted": [
+      "A language model is optimized directly on human preference pairs.",
+      "An explicit reward model is not fitted.",
+      "The objective is a closed-form transformation of the RLHF objective under a Bradley-Terry preference model.",
+      "Reinforcement learning is removed as a necessity."
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 2,
+    "n_extracted_matching": 2,
+    "grounding_correct": 2,
+    "grounding_checked": 2,
+    "unmatched_extracted": [
+      "An explicit reward model is not fitted.",
+      "Reinforcement learning is removed as a necessity."
+    ]
+  },
+  "batchnorm_helps": {
+    "excerpt_id": "batchnorm_helps",
+    "extracted": [
+      "Normalizing layer activations using batch statistics stabilizes training",
+      "Normalizing layer activations using batch statistics allows substantially higher learning rates",
+      "This (stabilization of training and higher learning rates) holds across convolutional architectures",
+      "This (stabilization of training and higher learning rates) holds across fully-connected architectures"
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 4,
+    "grounding_correct": 4,
+    "grounding_checked": 4,
+    "unmatched_extracted": []
+  },
+  "batchnorm_hurts_small_batch": {
+    "excerpt_id": "batchnorm_hurts_small_batch",
+    "extracted": [
+      "normalizing activations using batch statistics degrades accuracy",
+      "the per-device batch size is small",
+      "batch statistics become a noisy estimate of the true population statistics"
+    ],
+    "n_gold": 2,
+    "n_matched_gold": 2,
+    "n_extracted_matching": 3,
+    "grounding_correct": 1,
+    "grounding_checked": 3,
+    "unmatched_extracted": []
+  },
+  "dense_retrieval_scales": {
+    "excerpt_id": "dense_retrieval_scales",
+    "extracted": [
+      "dense passage retrieval improves monotonically",
+      "retrieval corpus grows from one million to one billion passages",
+      "there is no sign of saturation"
+    ],
+    "n_gold": 2,
+    "n_matched_gold": 2,
+    "n_extracted_matching": 2,
+    "grounding_correct": 1,
+    "grounding_checked": 2,
+    "unmatched_extracted": [
+      "dense passage retrieval improves monotonically"
+    ]
+  },
+  "dense_retrieval_saturates": {
+    "excerpt_id": "dense_retrieval_saturates",
+    "extracted": [
+      "dense retrieval accuracy saturates",
+      "the corpus exceeds roughly ten million passages",
+      "further scaling of the corpus yields no measurable improvement"
+    ],
+    "n_gold": 2,
+    "n_matched_gold": 2,
+    "n_extracted_matching": 2,
+    "grounding_correct": 1,
+    "grounding_checked": 2,
+    "unmatched_extracted": [
+      "dense retrieval accuracy saturates"
+    ]
+  },
+  "flash_attention": {
+    "excerpt_id": "flash_attention",
+    "extracted": [
+      "The attention computation is restructured.",
+      "The restructuring aims to minimize reads and writes to high-bandwidth memory.",
+      "The output is computed in tiles that fit in fast on-chip SRAM.",
+      "No approximation is made to the attention output itself."
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 3,
+    "grounding_correct": 3,
+    "grounding_checked": 3,
+    "unmatched_extracted": [
+      "The attention computation is restructured."
+    ]
+  },
+  "constitutional_ai": {
+    "excerpt_id": "constitutional_ai",
+    "extracted": [
+      "The model critiques and revises its own responses.",
+      "The model uses a written set of principles for critique and revision.",
+      "The result of the critique and revision is a self-improved training set.",
+      "No additional human labels are used in generating the self-improved training set.",
+      "A preference model is trained on AI-generated comparisons.",
+      "Human-generated comparisons are not used for training the preference model."
+    ],
+    "n_gold": 3,
+    "n_matched_gold": 3,
+    "n_extracted_matching": 3,
+    "grounding_correct": 3,
+    "grounding_checked": 3,
+    "unmatched_extracted": [
+      "The model uses a written set of principles for critique and revision.",
+      "The result of the critique and revision is a self-improved training set.",
+      "Human-generated comparisons are not used for training the preference model."
+    ]
+  }
+}

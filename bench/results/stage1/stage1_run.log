@@ -1,0 +1,50 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6633.29it/s]
+[ 1/37] moe                      pool=443 strict_rank=12 any_rank=12
+[ 2/37] rag                      pool=303 strict_rank=27 any_rank=27
+[ 3/37] diffusion_policy         pool=505 strict_rank=1 any_rank=1
+[ 4/37] ssm_mamba                pool=165 strict_rank=None any_rank=None
+[ 5/37] speculative_decoding     pool=268 strict_rank=8 any_rank=8
+[ 6/37] clip                     pool=523 strict_rank=4 any_rank=4
+[ 7/37] dpo                      pool=284 strict_rank=1 any_rank=1
+[ 8/37] lora                     pool=365 strict_rank=90 any_rank=90
+[ 9/37] gan                      pool=296 strict_rank=None any_rank=None
+[10/37] vae                      pool=266 strict_rank=3 any_rank=3
+[11/37] vit                      pool=552 strict_rank=1 any_rank=1
+[12/37] ppo                      pool=420 strict_rank=3 any_rank=3
+[13/37] gnn                      pool=461 strict_rank=77 any_rank=77
+[14/37] chain_of_thought         pool=425 strict_rank=9 any_rank=2
+[15/37] nerf                     pool=376 strict_rank=None any_rank=None
+[16/37] seq2seq                  pool=260 strict_rank=3 any_rank=3
+[17/37] batchnorm                pool=401 strict_rank=1 any_rank=1
+[18/37] word2vec                 pool=282 strict_rank=1 any_rank=1
+[19/37] adam                     pool=237 strict_rank=9 any_rank=9
+[20/37] dropout                  pool=417 strict_rank=54 any_rank=54
+[21/37] transformer              pool=289 strict_rank=2 any_rank=2
+[22/37] bert                     pool=533 strict_rank=1 any_rank=1
+[23/37] in_context_learning      pool=323 strict_rank=3 any_rank=3
+[24/37] t5                       pool=206 strict_rank=6 any_rank=6
+[25/37] instruction_tuning       pool=411 strict_rank=None any_rank=20
+[26/37] rlhf                     pool=263 strict_rank=5 any_rank=5
+[27/37] self_consistency         pool=333 strict_rank=None any_rank=None
+[28/37] classifier_free_guidance pool=373 strict_rank=18 any_rank=18
+[29/37] grouped_query_attention  pool=294 strict_rank=4 any_rank=4
+[30/37] sliding_window_attention pool=222 strict_rank=None any_rank=None
+[31/37] process_reward_model     pool=418 strict_rank=4 any_rank=4
+[32/37] mixture_of_depths        pool=416 strict_rank=None any_rank=None
+[33/37] flash_attention          pool=382 strict_rank=1 any_rank=1
+[34/37] chinchilla               pool=376 strict_rank=15 any_rank=15
+[35/37] toolformer               pool=381 strict_rank=1 any_rank=1
+[36/37] hyena                    pool=341 strict_rank=23 any_rank=23
+[37/37] constitutional_ai        pool=354 strict_rank=None any_rank=None
+
+=== Stage 1 retention sweep (n=37, mean pool=355.8) ===
+has strict target: 29/37  has any target: 30/37
+
+  cutoff       5      10      15      20      30      50     100
+  strict    0.59    0.72    0.79    0.83    0.90    0.90    1.00
+     any    0.60    0.70    0.77    0.83    0.90    0.90    1.00
+
+CHOSEN CUT (strict, >= 0.95 retention): N=100 (compression 0.28x mean pool)
+
+wrote /Users/roshankumarsingh/.claude/jobs/89f82546/tmp/stage1_out/stage1_summary.json

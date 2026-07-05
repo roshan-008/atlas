@@ -1,0 +1,135 @@
+{
+  "input": "bench/results/stage1_rerun/stage1_rows.json",
+  "summaries": [
+    {
+      "metric": "original_exact_id",
+      "n_total": 37,
+      "mean_pool_size": 361.2,
+      "n_has_strict_target": 30,
+      "n_has_any_target": 30,
+      "retention_strict": {
+        "5": 0.833,
+        "10": 0.867,
+        "15": 0.867,
+        "20": 0.867,
+        "30": 0.9,
+        "50": 0.9,
+        "100": 1.0
+      },
+      "retention_any": {
+        "5": 0.867,
+        "10": 0.9,
+        "15": 0.9,
+        "20": 0.9,
+        "30": 0.933,
+        "50": 0.933,
+        "100": 1.0
+      },
+      "strict_at_20": 0.867,
+      "any_at_20": 0.9,
+      "strict_bar_cleared": false,
+      "any_bar_cleared": false
+    },
+    {
+      "metric": "point_in_time_exact_id",
+      "n_total": 37,
+      "mean_pool_size": 361.2,
+      "n_has_strict_target": 30,
+      "n_has_any_target": 30,
+      "retention_strict": {
+        "5": 0.867,
+        "10": 0.867,
+        "15": 0.867,
+        "20": 0.9,
+        "30": 0.933,
+        "50": 0.967,
+        "100": 1.0
+      },
+      "retention_any": {
+        "5": 0.9,
+        "10": 0.9,
+        "15": 0.9,
+        "20": 0.933,
+        "30": 0.967,
+        "50": 0.967,
+        "100": 1.0
+      },
+      "strict_at_20": 0.9,
+      "any_at_20": 0.933,
+      "strict_bar_cleared": false,
+      "any_bar_cleared": false
+    },
+    {
+      "metric": "point_in_time_title_equiv",
+      "n_total": 37,
+      "mean_pool_size": 361.2,
+      "n_has_strict_target": 31,
+      "n_has_any_target": 31,
+      "retention_strict": {
+        "5": 0.903,
+        "10": 0.903,
+        "15": 0.903,
+        "20": 0.935,
+        "30": 0.935,
+        "50": 0.968,
+        "100": 1.0
+      },
+      "retention_any": {
+        "5": 0.935,
+        "10": 0.935,
+        "15": 0.935,
+        "20": 0.968,
+        "30": 0.968,
+        "50": 0.968,
+        "100": 1.0
+      },
+      "strict_at_20": 0.935,
+      "any_at_20": 0.968,
+      "strict_bar_cleared": false,
+      "any_bar_cleared": true
+    }
+  ],
+  "cell_breakdown": [
+    {
+      "cell": "old/coined",
+      "n_total": 9,
+      "n_has_strict_target": 8,
+      "strict_at_cutoff": 1.0,
+      "any_at_cutoff": 1.0,
+      "pool_miss_ids": [
+        "nerf"
+      ]
+    },
+    {
+      "cell": "old/derivable",
+      "n_total": 10,
+      "n_has_strict_target": 10,
+      "strict_at_cutoff": 0.9,
+      "any_at_cutoff": 0.9,
+      "pool_miss_ids": []
+    },
+    {
+      "cell": "recent/coined",
+      "n_total": 8,
+      "n_has_strict_target": 6,
+      "strict_at_cutoff": 1.0,
+      "any_at_cutoff": 1.0,
+      "pool_miss_ids": [
+        "ssm_mamba",
+        "constitutional_ai"
+      ]
+    },
+    {
+      "cell": "recent/derivable",
+      "n_total": 10,
+      "n_has_strict_target": 7,
+      "strict_at_cutoff": 0.857,
+      "any_at_cutoff": 1.0,
+      "pool_miss_ids": [
+        "self_consistency",
+        "sliding_window_attention",
+        "mixture_of_depths"
+      ]
+    }
+  ]
+}

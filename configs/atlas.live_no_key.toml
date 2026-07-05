@@ -1,0 +1,25 @@
+extends = "atlas.default.toml"
+profile = "live_no_key"
+data_dir = ".atlas-live"
+
+[retrieval]
+providers = ["arxiv", "openalex", "crossref"]
+max_results = 3
+ranker = "ranker_v2"
+cache = true
+
+[evaluation]
+suites = ["retro_novelty"]
+bars = { knowledge_coverage = 1.0 }
+output_format = "both"
+
+[tracking]
+experiment_name = "atlas_live_no_key"
+root = "runs"
+log_artifacts = true
+mirror_mlflow = false
+mirror_wandb = false
+
+[artifacts]
+root = "artifacts"
+retention_policy = "keep_all"

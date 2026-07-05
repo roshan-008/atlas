@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="72" y="34" font-family="Arial" font-size="20" font-weight="700">Live scholarly provider smoke</text>
+<line x1="78" y1="62" x2="78" y2="280" stroke="#111827"/>
+<line x1="78" y1="280" x2="778" y2="280" stroke="#111827"/>
+<line x1="73" y1="280.0" x2="778" y2="280.0" stroke="#e5e7eb"/>
+<text x="24" y="284.0" font-family="Arial" font-size="12">0.00</text>
+<line x1="73" y1="230.0" x2="778" y2="230.0" stroke="#e5e7eb"/>
+<text x="24" y="234.0" font-family="Arial" font-size="12">0.25</text>
+<line x1="73" y1="180.0" x2="778" y2="180.0" stroke="#e5e7eb"/>
+<text x="24" y="184.0" font-family="Arial" font-size="12">0.50</text>
+<line x1="73" y1="130.0" x2="778" y2="130.0" stroke="#e5e7eb"/>
+<text x="24" y="134.0" font-family="Arial" font-size="12">0.75</text>
+<line x1="73" y1="80.0" x2="778" y2="80.0" stroke="#e5e7eb"/>
+<text x="24" y="84.0" font-family="Arial" font-size="12">1.00</text>
+<rect x="128" y="80.0" width="24" height="200.0" fill="#2563eb"/>
+<rect x="162" y="80.0" width="24" height="200.0" fill="#7c3aed"/>
+<rect x="196" y="280.0" width="24" height="0.0" fill="#16a34a"/>
+<rect x="230" y="80.0" width="24" height="200.0" fill="#ea580c"/>
+<text x="122" y="304" font-family="Arial" font-size="12">arxiv</text>
+<rect x="338" y="80.0" width="24" height="200.0" fill="#2563eb"/>
+<rect x="372" y="280.0" width="24" height="0.0" fill="#7c3aed"/>
+<rect x="406" y="80.0" width="24" height="200.0" fill="#16a34a"/>
+<rect x="440" y="226.6" width="24" height="53.4" fill="#ea580c"/>
+<text x="332" y="304" font-family="Arial" font-size="12">crossref</text>
+<rect x="548" y="80.0" width="24" height="200.0" fill="#2563eb"/>
+<rect x="582" y="253.4" width="24" height="26.6" fill="#7c3aed"/>
+<rect x="616" y="120.0" width="24" height="160.0" fill="#16a34a"/>
+<rect x="650" y="80.0" width="24" height="200.0" fill="#ea580c"/>
+<text x="542" y="304" font-family="Arial" font-size="12">openalex</text>
+<rect x="592" y="72" width="14" height="14" fill="#2563eb"/>
+<text x="612" y="84" font-family="Arial" font-size="12">availability</text>
+<rect x="592" y="96" width="14" height="14" fill="#7c3aed"/>
+<text x="612" y="108" font-family="Arial" font-size="12">arxiv id coverage</text>
+<rect x="592" y="120" width="14" height="14" fill="#16a34a"/>
+<text x="612" y="132" font-family="Arial" font-size="12">doi coverage</text>
+<rect x="592" y="144" width="14" height="14" fill="#ea580c"/>
+<text x="612" y="156" font-family="Arial" font-size="12">abstract coverage</text>
+</svg>

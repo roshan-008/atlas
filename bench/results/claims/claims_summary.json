@@ -1,0 +1,30 @@
+{
+  "n_excerpts": 12,
+  "recall": 0.944,
+  "precision": 0.673,
+  "grounding_accuracy_given_recalled": 0.838,
+  "n_gold": 36,
+  "n_matched": 34,
+  "n_extracted": 55,
+  "n_extracted_matching": 37,
+  "n_ground_checked": 37,
+  "n_ground_ok": 31,
+  "contradiction_pairs": [
+    {
+      "pair": [
+        "batchnorm_hurts_small_batch",
+        "batchnorm_helps"
+      ],
+      "cross_matches": 1,
+      "kept_distinct": false
+    },
+    {
+      "pair": [
+        "dense_retrieval_saturates",
+        "dense_retrieval_scales"
+      ],
+      "cross_matches": 0,
+      "kept_distinct": true
+    }
+  ]
+}

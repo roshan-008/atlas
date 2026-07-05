@@ -1,0 +1,547 @@
+{
+  "ended_at": "2026-07-04T22:50:57.035138+00:00",
+  "node_results": {
+    "artifact_publish": {
+      "artifacts": [
+        "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce"
+      ],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:57.034316+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "artifact_publish",
+      "outputs": {
+        "artifact:final_state": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+        "final_artifact_id": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce"
+      },
+      "started_at": "2026-07-04T22:50:57.033003+00:00",
+      "status": "SUCCEEDED"
+    },
+    "evaluation": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:57.031824+00:00",
+      "error": null,
+      "metrics": {
+        "knowledge_coverage": 1.0
+      },
+      "node": "evaluation",
+      "outputs": {
+        "metric:knowledge_coverage": 1.0,
+        "passed_bars": true,
+        "scores": {
+          "candidate_count": 9,
+          "knowledge_count": 9,
+          "knowledge_coverage": 1.0
+        }
+      },
+      "started_at": "2026-07-04T22:50:57.031791+00:00",
+      "status": "SUCCEEDED"
+    },
+    "execution": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:57.030593+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "execution",
+      "outputs": {
+        "execution_results": []
+      },
+      "started_at": "2026-07-04T22:50:57.030564+00:00",
+      "status": "SUCCEEDED"
+    },
+    "intake": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:49.866398+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "intake",
+      "outputs": {
+        "normalized_query": "retrieval augmented generation"
+      },
+      "started_at": "2026-07-04T22:50:49.866373+00:00",
+      "status": "SUCCEEDED"
+    },
+    "knowledge": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:57.029344+00:00",
+      "error": null,
+      "metrics": {
+        "knowledge_items": 9.0
+      },
+      "node": "knowledge",
+      "outputs": {
+        "knowledge_graph": {
+          "edges": [],
+          "nodes": [
+            {
+              "id": "paper:2506.06962v3",
+              "kind": "paper",
+              "label": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+            },
+            {
+              "id": "paper:2504.13684v1",
+              "kind": "paper",
+              "label": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+            },
+            {
+              "id": "paper:2504.17204v1",
+              "kind": "paper",
+              "label": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+            },
+            {
+              "id": "paper:https://openalex.org/W4389984066",
+              "kind": "paper",
+              "label": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+            },
+            {
+              "id": "paper:https://openalex.org/W4389519118",
+              "kind": "paper",
+              "label": "Active Retrieval Augmented Generation"
+            },
+            {
+              "id": "paper:https://openalex.org/W4393147129",
+              "kind": "paper",
+              "label": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+            },
+            {
+              "id": "paper:doi:10.59350/r9dj1-zkx52",
+              "kind": "paper",
+              "label": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented"
+            },
+            {
+              "id": "paper:doi:10.59350/q2pq3-0fv85",
+              "kind": "paper",
+              "label": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented"
+            },
+            {
+              "id": "paper:doi:10.2139/ssrn.5253805",
+              "kind": "paper",
+              "label": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented"
+            }
+          ]
+        },
+        "knowledge_items": [
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:2506.06962v3",
+            "source": "arxiv",
+            "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:2504.13684v1",
+            "source": "arxiv",
+            "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:2504.17204v1",
+            "source": "arxiv",
+            "title": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:https://openalex.org/W4389984066",
+            "source": "openalex",
+            "title": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:https://openalex.org/W4389519118",
+            "source": "openalex",
+            "title": "Active Retrieval Augmented Generation"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:https://openalex.org/W4393147129",
+            "source": "openalex",
+            "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:doi:10.59350/r9dj1-zkx52",
+            "source": "crossref",
+            "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:doi:10.59350/q2pq3-0fv85",
+            "source": "crossref",
+            "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:doi:10.2139/ssrn.5253805",
+            "source": "crossref",
+            "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval"
+          }
+        ],
+        "metric:knowledge_items": 9.0
+      },
+      "started_at": "2026-07-04T22:50:57.029314+00:00",
+      "status": "SUCCEEDED"
+    },
+    "retrieval": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:50:57.028045+00:00",
+      "error": null,
+      "metrics": {
+        "retrieval_candidates": 9.0
+      },
+      "node": "retrieval",
+      "outputs": {
+        "candidates": [
+          {
+            "abstract": "We introduce Autoregressive Retrieval Augmentation (AR-RAG), a novel paradigm that enhances image generation by autoregressively incorporating knearest neighbor retrievals at the patch level. Unlike prior methods that perform a single, static retrieval before generation and condition the entire generation on fixed reference images, AR-RAG performs context-aware retrievals at each generation step, using prior-generated patches as queries to retrieve and incorporate the most relevant patch-level visual references, enabling the model to respond to evolving generation needs while avoiding limitations (e.g., over-copying, stylistic bias, etc.) prevalent in existing methods. To realize AR-RAG, we propose two parallel frameworks: (1) Distribution-Augmentation in Decoding (DAiD), a training-free plug-and-use decoding strategy that directly merges the distribution of model-predicted patches with the distribution of retrieved patches, and (2) Feature-Augmentation in Decoding (FAiD), a parameter-efficient fine-tuning method that progressively smooths the features of retrieved patches via multi-scale convolution operations and leverages them to augment the image generation process. We validate the effectiveness of AR-RAG on widely adopted benchmarks, including Midjourney-30K, GenEval and DPG-Bench, demonstrating significant performance gains over state-of-the-art image generation models.",
+            "arxiv_id": null,
+            "doi": null,
+            "openalex_id": null,
+            "paper_id": "2506.06962v3",
+            "published": "2025-06-08T01:33:05Z",
+            "source": "arxiv",
+            "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+          },
+          {
+            "abstract": "Human cognition is constrained by processing limitations, leading to cognitive overload and inefficiencies in knowledge synthesis and decision-making. Large Language Models (LLMs) present an opportunity for cognitive augmentation, but their current reactive nature limits their real-world applicability. This position paper explores the potential of context-aware cognitive augmentation, where LLMs dynamically adapt to users' cognitive states and task environments to provide appropriate support. Through a think-aloud study in an exhibition setting, we examine how individuals interact with multi-modal information and identify key cognitive challenges in structuring, retrieving, and applying knowledge. Our findings highlight the need for AI-driven cognitive support systems that integrate real-time contextual awareness, personalized reasoning assistance, and socially adaptive interactions. We propose a framework for AI augmentation that seamlessly transitions between real-time cognitive support and post-experience knowledge organization, contributing to the design of more effective human-centered AI systems.",
+            "arxiv_id": null,
+            "doi": null,
+            "openalex_id": null,
+            "paper_id": "2504.13684v1",
+            "published": "2025-04-18T13:35:21Z",
+            "source": "arxiv",
+            "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+          },
+          {
+            "abstract": "Wearable devices are transforming human capabilities by seamlessly augmenting cognitive functions. In this position paper, we propose a voice-based, interactive learning companion designed to amplify and extend cognitive abilities through informal learning. Our vision is threefold: (1) to enable users to discover new knowledge on-the-go through contextual interactive quizzes, fostering critical thinking and mindfulness, (2) to proactively detect misinformation, empowering users to critically assess information in real time, and (3) to provide spoken language correction and prompting hints for second language learning and effective communication. As an initial step toward this vision, we present Factually - a proactive, wearable fact-checking system integrated into devices like smartwatches or rings. Factually discreetly alerts users to potential falsehoods via vibrotactile feedback, helping them assess information critically. We demonstrate its utility through three illustrative scenarios, highlighting its potential to extend cognitive abilities for real-time misinformation detection. Early qualitative feedback suggests that Factually can enhance users' fact-checking capabilities, offering both practical and experiential benefits.",
+            "arxiv_id": null,
+            "doi": null,
+            "openalex_id": null,
+            "paper_id": "2504.17204v1",
+            "published": "2025-04-24T02:29:50Z",
+            "source": "arxiv",
+            "title": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+          },
+          {
+            "abstract": "Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domain-specific information. RAG synergistically merges LLMs' intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive review paper offers a detailed examination of the progression of RAG paradigms, encompassing the Naive RAG, the Advanced RAG, and the Modular RAG. It meticulously scrutinizes the tripartite foundation of RAG frameworks, which includes the retrieval, the generation and the augmentation techniques. The paper highlights the state-of-the-art technologies embedded in each of these critical components, providing a profound understanding of the advancements in RAG systems. Furthermore, this paper introduces up-to-date evaluation framework and benchmark. At the end, this article delineates the challenges currently faced and points out prospective avenues for research and development.",
+            "arxiv_id": "2312.10997",
+            "doi": "10.48550/arxiv.2312.10997",
+            "openalex_id": "https://openalex.org/W4389984066",
+            "paper_id": "https://openalex.org/W4389984066",
+            "published": "2023-12-18",
+            "source": "openalex",
+            "title": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+          },
+          {
+            "abstract": "Zhengbao Jiang, Frank Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, Graham Neubig. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing. 2023.",
+            "arxiv_id": null,
+            "doi": "10.18653/v1/2023.emnlp-main.495",
+            "openalex_id": "https://openalex.org/W4389519118",
+            "paper_id": "https://openalex.org/W4389519118",
+            "published": "2023-01-01",
+            "source": "openalex",
+            "title": "Active Retrieval Augmented Generation"
+          },
+          {
+            "abstract": "Retrieval-Augmented Generation (RAG) is a promising approach for mitigating the hallucination of large language models (LLMs). However, existing research lacks rigorous evaluation of the impact of retrieval-augmented generation on different large language models, which make it challenging to identify the potential bottlenecks in the capabilities of RAG for different LLMs. In this paper, we systematically investigate the impact of Retrieval-Augmented Generation on large language models. We analyze the performance of different large language models in 4 fundamental abilities required for RAG, including noise robustness, negative rejection, information integration, and counterfactual robustness. To this end, we establish Retrieval-Augmented Generation Benchmark (RGB), a new corpus for RAG evaluation in both English and Chinese. RGB divides the instances within the benchmark into 4 separate testbeds based on the aforementioned fundamental abilities required to resolve the case. Then we evaluate 6 representative LLMs on RGB to diagnose the challenges of current LLMs when applying RAG. Evaluation reveals that while LLMs exhibit a certain degree of noise robustness, they still struggle significantly in terms of negative rejection, information integration, and dealing with false information. The aforementioned assessment outcomes indicate that there is still a considerable journey ahead to effectively apply RAG to LLMs.",
+            "arxiv_id": null,
+            "doi": "10.1609/aaai.v38i16.29728",
+            "openalex_id": "https://openalex.org/W4393147129",
+            "paper_id": "https://openalex.org/W4393147129",
+            "published": "2024-03-24",
+            "source": "openalex",
+            "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+          },
+          {
+            "abstract": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+            "arxiv_id": null,
+            "doi": "10.59350/r9dj1-zkx52",
+            "openalex_id": null,
+            "paper_id": "doi:10.59350/r9dj1-zkx52",
+            "published": "2024-02-27",
+            "source": "crossref",
+            "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+          },
+          {
+            "abstract": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+            "arxiv_id": null,
+            "doi": "10.59350/q2pq3-0fv85",
+            "openalex_id": null,
+            "paper_id": "doi:10.59350/q2pq3-0fv85",
+            "published": "2024-02-27",
+            "source": "crossref",
+            "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+          },
+          {
+            "abstract": "",
+            "arxiv_id": null,
+            "doi": "10.2139/ssrn.5253805",
+            "openalex_id": null,
+            "paper_id": "doi:10.2139/ssrn.5253805",
+            "published": "2025-01-01",
+            "source": "crossref",
+            "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval"
+          }
+        ],
+        "metric:retrieval_candidates": 9.0,
+        "retrieval_receipts": {
+          "arxiv": {
+            "count": 3
+          },
+          "crossref": {
+            "count": 3
+          },
+          "openalex": {
+            "count": 3
+          },
+          "providers": [
+            "arxiv",
+            "openalex",
+            "crossref"
+          ]
+        }
+      },
+      "started_at": "2026-07-04T22:50:49.866969+00:00",
+      "status": "SUCCEEDED"
+    }
+  },
+  "run_id": "atlas_live_no_key_deduped",
+  "spec_name": "atlas_research_os",
+  "spec_version": "1",
+  "started_at": "2026-07-04T22:50:49.866351+00:00",
+  "state": {
+    "artifact:final_state": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+    "candidates": [
+      {
+        "abstract": "We introduce Autoregressive Retrieval Augmentation (AR-RAG), a novel paradigm that enhances image generation by autoregressively incorporating knearest neighbor retrievals at the patch level. Unlike prior methods that perform a single, static retrieval before generation and condition the entire generation on fixed reference images, AR-RAG performs context-aware retrievals at each generation step, using prior-generated patches as queries to retrieve and incorporate the most relevant patch-level visual references, enabling the model to respond to evolving generation needs while avoiding limitations (e.g., over-copying, stylistic bias, etc.) prevalent in existing methods. To realize AR-RAG, we propose two parallel frameworks: (1) Distribution-Augmentation in Decoding (DAiD), a training-free plug-and-use decoding strategy that directly merges the distribution of model-predicted patches with the distribution of retrieved patches, and (2) Feature-Augmentation in Decoding (FAiD), a parameter-efficient fine-tuning method that progressively smooths the features of retrieved patches via multi-scale convolution operations and leverages them to augment the image generation process. We validate the effectiveness of AR-RAG on widely adopted benchmarks, including Midjourney-30K, GenEval and DPG-Bench, demonstrating significant performance gains over state-of-the-art image generation models.",
+        "arxiv_id": null,
+        "doi": null,
+        "openalex_id": null,
+        "paper_id": "2506.06962v3",
+        "published": "2025-06-08T01:33:05Z",
+        "source": "arxiv",
+        "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+      },
+      {
+        "abstract": "Human cognition is constrained by processing limitations, leading to cognitive overload and inefficiencies in knowledge synthesis and decision-making. Large Language Models (LLMs) present an opportunity for cognitive augmentation, but their current reactive nature limits their real-world applicability. This position paper explores the potential of context-aware cognitive augmentation, where LLMs dynamically adapt to users' cognitive states and task environments to provide appropriate support. Through a think-aloud study in an exhibition setting, we examine how individuals interact with multi-modal information and identify key cognitive challenges in structuring, retrieving, and applying knowledge. Our findings highlight the need for AI-driven cognitive support systems that integrate real-time contextual awareness, personalized reasoning assistance, and socially adaptive interactions. We propose a framework for AI augmentation that seamlessly transitions between real-time cognitive support and post-experience knowledge organization, contributing to the design of more effective human-centered AI systems.",
+        "arxiv_id": null,
+        "doi": null,
+        "openalex_id": null,
+        "paper_id": "2504.13684v1",
+        "published": "2025-04-18T13:35:21Z",
+        "source": "arxiv",
+        "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+      },
+      {
+        "abstract": "Wearable devices are transforming human capabilities by seamlessly augmenting cognitive functions. In this position paper, we propose a voice-based, interactive learning companion designed to amplify and extend cognitive abilities through informal learning. Our vision is threefold: (1) to enable users to discover new knowledge on-the-go through contextual interactive quizzes, fostering critical thinking and mindfulness, (2) to proactively detect misinformation, empowering users to critically assess information in real time, and (3) to provide spoken language correction and prompting hints for second language learning and effective communication. As an initial step toward this vision, we present Factually - a proactive, wearable fact-checking system integrated into devices like smartwatches or rings. Factually discreetly alerts users to potential falsehoods via vibrotactile feedback, helping them assess information critically. We demonstrate its utility through three illustrative scenarios, highlighting its potential to extend cognitive abilities for real-time misinformation detection. Early qualitative feedback suggests that Factually can enhance users' fact-checking capabilities, offering both practical and experiential benefits.",
+        "arxiv_id": null,
+        "doi": null,
+        "openalex_id": null,
+        "paper_id": "2504.17204v1",
+        "published": "2025-04-24T02:29:50Z",
+        "source": "arxiv",
+        "title": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+      },
+      {
+        "abstract": "Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination, outdated knowledge, and non-transparent, untraceable reasoning processes. Retrieval-Augmented Generation (RAG) has emerged as a promising solution by incorporating knowledge from external databases. This enhances the accuracy and credibility of the generation, particularly for knowledge-intensive tasks, and allows for continuous knowledge updates and integration of domain-specific information. RAG synergistically merges LLMs' intrinsic knowledge with the vast, dynamic repositories of external databases. This comprehensive review paper offers a detailed examination of the progression of RAG paradigms, encompassing the Naive RAG, the Advanced RAG, and the Modular RAG. It meticulously scrutinizes the tripartite foundation of RAG frameworks, which includes the retrieval, the generation and the augmentation techniques. The paper highlights the state-of-the-art technologies embedded in each of these critical components, providing a profound understanding of the advancements in RAG systems. Furthermore, this paper introduces up-to-date evaluation framework and benchmark. At the end, this article delineates the challenges currently faced and points out prospective avenues for research and development.",
+        "arxiv_id": "2312.10997",
+        "doi": "10.48550/arxiv.2312.10997",
+        "openalex_id": "https://openalex.org/W4389984066",
+        "paper_id": "https://openalex.org/W4389984066",
+        "published": "2023-12-18",
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+      },
+      {
+        "abstract": "Zhengbao Jiang, Frank Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, Graham Neubig. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing. 2023.",
+        "arxiv_id": null,
+        "doi": "10.18653/v1/2023.emnlp-main.495",
+        "openalex_id": "https://openalex.org/W4389519118",
+        "paper_id": "https://openalex.org/W4389519118",
+        "published": "2023-01-01",
+        "source": "openalex",
+        "title": "Active Retrieval Augmented Generation"
+      },
+      {
+        "abstract": "Retrieval-Augmented Generation (RAG) is a promising approach for mitigating the hallucination of large language models (LLMs). However, existing research lacks rigorous evaluation of the impact of retrieval-augmented generation on different large language models, which make it challenging to identify the potential bottlenecks in the capabilities of RAG for different LLMs. In this paper, we systematically investigate the impact of Retrieval-Augmented Generation on large language models. We analyze the performance of different large language models in 4 fundamental abilities required for RAG, including noise robustness, negative rejection, information integration, and counterfactual robustness. To this end, we establish Retrieval-Augmented Generation Benchmark (RGB), a new corpus for RAG evaluation in both English and Chinese. RGB divides the instances within the benchmark into 4 separate testbeds based on the aforementioned fundamental abilities required to resolve the case. Then we evaluate 6 representative LLMs on RGB to diagnose the challenges of current LLMs when applying RAG. Evaluation reveals that while LLMs exhibit a certain degree of noise robustness, they still struggle significantly in terms of negative rejection, information integration, and dealing with false information. The aforementioned assessment outcomes indicate that there is still a considerable journey ahead to effectively apply RAG to LLMs.",
+        "arxiv_id": null,
+        "doi": "10.1609/aaai.v38i16.29728",
+        "openalex_id": "https://openalex.org/W4393147129",
+        "paper_id": "https://openalex.org/W4393147129",
+        "published": "2024-03-24",
+        "source": "openalex",
+        "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+      },
+      {
+        "abstract": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+        "arxiv_id": null,
+        "doi": "10.59350/r9dj1-zkx52",
+        "openalex_id": null,
+        "paper_id": "doi:10.59350/r9dj1-zkx52",
+        "published": "2024-02-27",
+        "source": "crossref",
+        "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "abstract": "&lt;strong&gt; How to efficiently retrieve information for different applications &lt;/strong&gt; Author Wenyi Pi (ORCID: 0009-0002-2884-2771) This article aims to explore various ways in which Retrieval-Augmented Generation (RAG) can be utilised to retrieve information and generate responses effectively within the dialogue system. The rationale behind utilising RAG as well as potential ways in which it can be employed effectively will be covered.",
+        "arxiv_id": null,
+        "doi": "10.59350/q2pq3-0fv85",
+        "openalex_id": null,
+        "paper_id": "doi:10.59350/q2pq3-0fv85",
+        "published": "2024-02-27",
+        "source": "crossref",
+        "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "abstract": "",
+        "arxiv_id": null,
+        "doi": "10.2139/ssrn.5253805",
+        "openalex_id": null,
+        "paper_id": "doi:10.2139/ssrn.5253805",
+        "published": "2025-01-01",
+        "source": "crossref",
+        "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval"
+      }
+    ],
+    "execution_results": [],
+    "final_artifact_id": "sha256:b4939cedfdfefa38659e8ccff524fca22a015556fa4539b3cc54497e9c925dce",
+    "knowledge_graph": {
+      "edges": [],
+      "nodes": [
+        {
+          "id": "paper:2506.06962v3",
+          "kind": "paper",
+          "label": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+        },
+        {
+          "id": "paper:2504.13684v1",
+          "kind": "paper",
+          "label": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+        },
+        {
+          "id": "paper:2504.17204v1",
+          "kind": "paper",
+          "label": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+        },
+        {
+          "id": "paper:https://openalex.org/W4389984066",
+          "kind": "paper",
+          "label": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+        },
+        {
+          "id": "paper:https://openalex.org/W4389519118",
+          "kind": "paper",
+          "label": "Active Retrieval Augmented Generation"
+        },
+        {
+          "id": "paper:https://openalex.org/W4393147129",
+          "kind": "paper",
+          "label": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+        },
+        {
+          "id": "paper:doi:10.59350/r9dj1-zkx52",
+          "kind": "paper",
+          "label": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented"
+        },
+        {
+          "id": "paper:doi:10.59350/q2pq3-0fv85",
+          "kind": "paper",
+          "label": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented"
+        },
+        {
+          "id": "paper:doi:10.2139/ssrn.5253805",
+          "kind": "paper",
+          "label": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented"
+        }
+      ]
+    },
+    "knowledge_items": [
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:2506.06962v3",
+        "source": "arxiv",
+        "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:2504.13684v1",
+        "source": "arxiv",
+        "title": "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:2504.17204v1",
+        "source": "arxiv",
+        "title": "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:https://openalex.org/W4389984066",
+        "source": "openalex",
+        "title": "Retrieval-Augmented Generation for Large Language Models: A Survey"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:https://openalex.org/W4389519118",
+        "source": "openalex",
+        "title": "Active Retrieval Augmented Generation"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:https://openalex.org/W4393147129",
+        "source": "openalex",
+        "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:doi:10.59350/r9dj1-zkx52",
+        "source": "crossref",
+        "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:doi:10.59350/q2pq3-0fv85",
+        "source": "crossref",
+        "title": "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:doi:10.2139/ssrn.5253805",
+        "source": "crossref",
+        "title": "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval"
+      }
+    ],
+    "metric:knowledge_coverage": 1.0,
+    "metric:knowledge_items": 9.0,
+    "metric:retrieval_candidates": 9.0,
+    "normalized_query": "retrieval augmented generation",
+    "passed_bars": true,
+    "query": "retrieval augmented generation",
+    "retrieval_receipts": {
+      "arxiv": {
+        "count": 3
+      },
+      "crossref": {
+        "count": 3
+      },
+      "openalex": {
+        "count": 3
+      },
+      "providers": [
+        "arxiv",
+        "openalex",
+        "crossref"
+      ]
+    },
+    "scores": {
+      "candidate_count": 9,
+      "knowledge_count": 9,
+      "knowledge_coverage": 1.0
+    }
+  },
+  "status": "SUCCEEDED"
+}

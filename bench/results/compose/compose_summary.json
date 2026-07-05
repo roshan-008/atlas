@@ -1,0 +1,17 @@
+{
+  "n": 37,
+  "independence_prediction": 0.53,
+  "composed_drill_strict": 18,
+  "composed_drill_strict_rate": 0.486,
+  "composed_naive_strict": 1,
+  "composed_drill_any": 19,
+  "recognized_n": 24,
+  "drill_strict_given_recognized": 13,
+  "drill_strict_given_recognized_rate": 0.542,
+  "drill_strict_given_NOT_recognized": 5,
+  "drill_strict_given_NOT_recognized_rate": 0.385,
+  "drill_edges_failed": 20,
+  "drill_edges_ok": 340,
+  "delta_vs_independence": -0.044,
+  "verdict": "\u2248 independent (stages neither help nor poison each other)"
+}

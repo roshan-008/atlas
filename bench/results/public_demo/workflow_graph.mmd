@@ -1,0 +1,13 @@
+flowchart TD
+  intake["intake\napi.normalize_request"]
+  retrieval["retrieval\nretrieval.retrieve"]
+  intake --> retrieval
+  knowledge["knowledge\nknowledge.build"]
+  retrieval --> knowledge
+  execution["execution\nexecution.execute"]
+  knowledge --> execution
+  evaluation["evaluation\nevaluation.score"]
+  knowledge --> evaluation
+  execution --> evaluation
+  artifact_publish["artifact_publish\nartifact_store.publish"]
+  evaluation --> artifact_publish

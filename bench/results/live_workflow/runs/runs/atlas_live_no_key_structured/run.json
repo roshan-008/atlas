@@ -1,0 +1,12 @@
+{
+  "config_hash": "c46bb996dad4d1579113e862555deccead76db119a1d22deb2f4f1db77226d63",
+  "ended_at": "2026-07-04T22:48:14.987621+00:00",
+  "experiment_name": "atlas_live_no_key",
+  "run_id": "atlas_live_no_key_structured",
+  "started_at": "2026-07-04T22:48:08.442373+00:00",
+  "status": "FINISHED",
+  "tags": {
+    "profile": "live_no_key",
+    "workflow": "atlas_research_os"
+  }
+}

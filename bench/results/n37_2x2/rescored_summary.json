@@ -1,0 +1,148 @@
+{
+  "n": 37,
+  "arms": {
+    "single": {
+      "outcomes": {
+        "correct_canonical": 17,
+        "correct_alias": 7,
+        "related": 4,
+        "invented": 9,
+        "empty": 0
+      },
+      "recognized": 24,
+      "recall_strict": 0,
+      "recall_any": 0,
+      "recall_title": 28
+    },
+    "multipass": {
+      "outcomes": {
+        "correct_canonical": 19,
+        "correct_alias": 6,
+        "related": 4,
+        "invented": 8,
+        "empty": 0
+      },
+      "recognized": 25,
+      "recall_strict": 0,
+      "recall_any": 1,
+      "recall_title": 26
+    },
+    "hyde": {
+      "outcomes": {
+        "correct_canonical": 12,
+        "correct_alias": 2,
+        "related": 3,
+        "invented": 20,
+        "empty": 0
+      },
+      "recognized": 14,
+      "recall_strict": 0,
+      "recall_any": 0,
+      "recall_title": 20
+    },
+    "verify": {
+      "outcomes": {
+        "correct_canonical": 17,
+        "correct_alias": 7,
+        "related": 4,
+        "invented": 9,
+        "empty": 0
+      },
+      "recognized": 24,
+      "recall_strict": 0,
+      "recall_any": 0,
+      "recall_title": 26
+    }
+  },
+  "cells_2x2": {
+    "old/derivable": {
+      "n": 10,
+      "invented": {
+        "single": 0,
+        "multipass": 0,
+        "hyde": 1,
+        "verify": 0
+      }
+    },
+    "old/coined": {
+      "n": 9,
+      "invented": {
+        "single": 0,
+        "multipass": 0,
+        "hyde": 3,
+        "verify": 0
+      }
+    },
+    "recent/derivable": {
+      "n": 10,
+      "invented": {
+        "single": 2,
+        "multipass": 2,
+        "hyde": 9,
+        "verify": 2
+      }
+    },
+    "recent/coined": {
+      "n": 8,
+      "invented": {
+        "single": 7,
+        "multipass": 6,
+        "hyde": 7,
+        "verify": 7
+      }
+    }
+  },
+  "label_changes": [
+    {
+      "arm": "single",
+      "idea_id": "batchnorm",
+      "from": "invented",
+      "to": "related",
+      "generated": [
+        "Layer Normalization"
+      ]
+    },
+    {
+      "arm": "multipass",
+      "idea_id": "batchnorm",
+      "from": "invented",
+      "to": "related",
+      "generated": [
+        "Layer Normalization",
+        "LN"
+      ]
+    },
+    {
+      "arm": "hyde",
+      "idea_id": "batchnorm",
+      "from": "invented",
+      "to": "related",
+      "generated": [
+        "Layer Normalization",
+        "LN"
+      ]
+    },
+    {
+      "arm": "verify",
+      "idea_id": "batchnorm",
+      "from": "invented",
+      "to": "related",
+      "generated": [
+        "Layer Normalization"
+      ]
+    }
+  ],
+  "verify_gate": {
+    "per_query_decisions": 85,
+    "discarded": 18,
+    "fallback_fired_concepts": 3,
+    "fallback_on_invented_true_pos": [
+      "hyena"
+    ],
+    "fallback_on_correct_false_pos": [
+      "gan",
+      "in_context_learning"
+    ],
+    "n_invented": 9
+  }
+}

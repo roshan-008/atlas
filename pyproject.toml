@@ -1,0 +1,39 @@
+[project]
+name = "atlas"
+version = "0.1.0"
+description = "Evidence-gated proposal-to-verified-result research pipeline"
+readme = "README.md"
+authors = [
+    { name = "roshan-008", email = "roshan080806@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "litellm>=1.44",
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx>=0.27",
+    "sentence-transformers>=3.0",
+    "hdbscan>=0.8.38",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "pypdf>=4.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+]
+
+[project.scripts]
+atlas = "atlas.cli:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"

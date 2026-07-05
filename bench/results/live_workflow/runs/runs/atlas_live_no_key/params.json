@@ -1,0 +1,57 @@
+{
+  "artifacts": {
+    "retention_policy": "keep_all",
+    "root": "artifacts"
+  },
+  "data_dir": "bench/results/live_workflow",
+  "evaluation": {
+    "bars": {
+      "knowledge_coverage": 1.0
+    },
+    "options": {},
+    "output_format": "both",
+    "suites": [
+      "retro_novelty"
+    ]
+  },
+  "execution": {
+    "backend": "local",
+    "default_budget_usd": 40.0,
+    "max_parallel": 1,
+    "options": {}
+  },
+  "knowledge": {
+    "contradiction_policy": "keep",
+    "options": {},
+    "provider": "atlas_fact_store",
+    "require_grounding": true
+  },
+  "profile": "live_no_key",
+  "retrieval": {
+    "cache": true,
+    "max_results": 3,
+    "options": {},
+    "providers": [
+      "arxiv",
+      "openalex",
+      "crossref"
+    ],
+    "ranker": "ranker_v2"
+  },
+  "seed": 0,
+  "subsystems": {},
+  "tracking": {
+    "experiment_name": "atlas_live_no_key",
+    "log_artifacts": true,
+    "mirror_mlflow": false,
+    "mirror_wandb": false,
+    "root": "runs"
+  },
+  "workflow": {
+    "checkpoint": true,
+    "name": "atlas_research_os",
+    "options": {},
+    "retry_default": 0,
+    "version": "1"
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "query": "graph neural network",
+    "provider": "arxiv",
+    "ok": true,
+    "latency_ms": 409.1,
+    "n_results": 5,
+    "n_with_arxiv_id": 5,
+    "n_with_doi": 0,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "A Tutorial about Random Neural Networks in Supervised Learning",
+      "Learning Universal Graph Neural Network Embeddings With Aid Of Transfer Learning",
+      "Predicting concentration levels of air pollutants by transfer learning and recurrent neural network"
+    ],
+    "error": null
+  },
+  {
+    "query": "graph neural network",
+    "provider": "openalex",
+    "ok": true,
+    "latency_ms": 2572.3,
+    "n_results": 5,
+    "n_with_arxiv_id": 0,
+    "n_with_doi": 4,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "The Graph Neural Network Model",
+      "A Comprehensive Survey on Graph Neural Networks",
+      "Graph neural networks: A review of methods and applications"
+    ],
+    "error": null
+  },
+  {
+    "query": "graph neural network",
+    "provider": "crossref",
+    "ok": true,
+    "latency_ms": 3196.4,
+    "n_results": 5,
+    "n_with_arxiv_id": 0,
+    "n_with_doi": 5,
+    "n_with_abstract": 1,
+    "top_titles": [
+      "NuGraph2: A Graph Neural Network for Neutrino Event Reconstruction",
+      "Figure 3: Graph neural network.",
+      "Graph Neural Network, ChebNet, Graph Convolutional Network, and Graph Autoencoder: Tutorial and Survey"
+    ],
+    "error": null
+  },
+  {
+    "query": "dropout neural networks",
+    "provider": "arxiv",
+    "ok": true,
+    "latency_ms": 147.9,
+    "n_results": 5,
+    "n_with_arxiv_id": 5,
+    "n_with_doi": 0,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "Towards Dropout Training for Convolutional Neural Networks",
+      "The Deep Arbitrary Polynomial Chaos Neural Network or how Deep Artificial Neural Networks could benefit from Data-Driven Homogeneous Chaos Theory",
+      "Learning Active Subspaces and Discovering Important Features with Gaussian Radial Basis Functions Neural Networks"
+    ],
+    "error": null
+  },
+  {
+    "query": "dropout neural networks",
+    "provider": "openalex",
+    "ok": true,
+    "latency_ms": 1080.7,
+    "n_results": 5,
+    "n_with_arxiv_id": 1,
+    "n_with_doi": 3,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "Dropout: a simple way to prevent neural networks from overfitting",
+      "ImageNet classification with deep convolutional neural networks",
+      "Improving deep neural networks for LVCSR using rectified linear units and dropout"
+    ],
+    "error": null
+  },
+  {
+    "query": "dropout neural networks",
+    "provider": "crossref",
+    "ok": true,
+    "latency_ms": 1832.7,
+    "n_results": 5,
+    "n_with_arxiv_id": 0,
+    "n_with_doi": 5,
+    "n_with_abstract": 1,
+    "top_titles": [
+      "Biased Dropout and Crossmap Dropout: Learning towards effective Dropout regularization in convolutional neural network",
+      "Regularization of deep neural networks with spectral dropout",
+      "Towards dropout training for convolutional neural networks"
+    ],
+    "error": null
+  },
+  {
+    "query": "retrieval augmented generation",
+    "provider": "arxiv",
+    "ok": true,
+    "latency_ms": 49.4,
+    "n_results": 5,
+    "n_with_arxiv_id": 5,
+    "n_with_doi": 0,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+      "Intelligent Interaction Strategies for Context-Aware Cognitive Augmentation",
+      "Factually: Exploring Wearable Fact-Checking for Augmented Truth Discernment"
+    ],
+    "error": null
+  },
+  {
+    "query": "retrieval augmented generation",
+    "provider": "openalex",
+    "ok": true,
+    "latency_ms": 1792.5,
+    "n_results": 5,
+    "n_with_arxiv_id": 1,
+    "n_with_doi": 5,
+    "n_with_abstract": 5,
+    "top_titles": [
+      "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "Active Retrieval Augmented Generation",
+      "Benchmarking Large Language Models in Retrieval-Augmented Generation"
+    ],
+    "error": null
+  },
+  {
+    "query": "retrieval augmented generation",
+    "provider": "crossref",
+    "ok": true,
+    "latency_ms": 2148.9,
+    "n_results": 5,
+    "n_with_arxiv_id": 0,
+    "n_with_doi": 5,
+    "n_with_abstract": 2,
+    "top_titles": [
+      "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)",
+      "Efficient Information Retrieval and Response Generation with Retrieval-Augmented Generation (RAG)",
+      "A Comparative Study of Retrieval-Augmented Generation, Graph Retrieval-Augmented Generation, and Fine-Tuned Large Language Models for Fire Engineering Knowledge Retrieval"
+    ],
+    "error": null
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "ssm_mamba": {
+    "strict": false,
+    "any": false,
+    "pool": 175,
+    "dfail": 2,
+    "dok": 8
+  },
+  "self_consistency": {
+    "strict": false,
+    "any": false,
+    "pool": 333,
+    "dfail": 2,
+    "dok": 8
+  },
+  "sliding_window_attention": {
+    "strict": false,
+    "any": false,
+    "pool": 222,
+    "dfail": 2,
+    "dok": 8
+  },
+  "mixture_of_depths": {
+    "strict": false,
+    "any": false,
+    "pool": 416,
+    "dfail": 0,
+    "dok": 10
+  },
+  "gan": {
+    "strict": false,
+    "any": false,
+    "pool": 296,
+    "dfail": 0,
+    "dok": 10
+  },
+  "nerf": {
+    "strict": false,
+    "any": false,
+    "pool": 376,
+    "dfail": 0,
+    "dok": 10
+  },
+  "constitutional_ai": {
+    "strict": false,
+    "any": false,
+    "pool": 393,
+    "dfail": 0,
+    "dok": 10
+  }
+}

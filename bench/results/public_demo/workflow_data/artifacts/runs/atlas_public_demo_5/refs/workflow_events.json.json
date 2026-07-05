@@ -1,0 +1,14 @@
+{
+  "artifact_id": "sha256:5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+  "created_at": "2026-07-04T22:54:08.094945+00:00",
+  "labels": {
+    "kind": "trace"
+  },
+  "media_type": "application/json",
+  "name": "workflow_events.json",
+  "object_path": "objects/5b/5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+  "run_id": "atlas_public_demo_5",
+  "sha256": "5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+  "size_bytes": 3059,
+  "source": "experiment_tracker"
+}

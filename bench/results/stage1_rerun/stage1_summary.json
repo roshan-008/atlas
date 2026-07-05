@@ -1,0 +1,26 @@
+{
+  "n_total": 37,
+  "mean_pool_size": 361.2,
+  "n_has_strict_target": 30,
+  "n_has_any_target": 30,
+  "retention_strict": {
+    "5": 0.833,
+    "10": 0.867,
+    "15": 0.867,
+    "20": 0.867,
+    "30": 0.9,
+    "50": 0.9,
+    "100": 1.0
+  },
+  "retention_any": {
+    "5": 0.867,
+    "10": 0.9,
+    "15": 0.9,
+    "20": 0.9,
+    "30": 0.933,
+    "50": 0.933,
+    "100": 1.0
+  },
+  "chosen_cut_strict": 100,
+  "compression_ratio_at_cut": 0.277
+}

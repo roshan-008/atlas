@@ -1,0 +1,293 @@
+{
+  "ended_at": "2026-07-04T22:23:26.008938+00:00",
+  "node_results": {
+    "artifact_publish": {
+      "artifacts": [
+        "sha256:e853caf13b5007176757357c5011908cad22790648c399d758d53442e9707cd9"
+      ],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.008218+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "artifact_publish",
+      "outputs": {
+        "artifact:final_state": "sha256:e853caf13b5007176757357c5011908cad22790648c399d758d53442e9707cd9",
+        "final_artifact_id": "sha256:e853caf13b5007176757357c5011908cad22790648c399d758d53442e9707cd9"
+      },
+      "started_at": "2026-07-04T22:23:26.007001+00:00",
+      "status": "SUCCEEDED"
+    },
+    "evaluation": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.006207+00:00",
+      "error": null,
+      "metrics": {
+        "knowledge_coverage": 1.0
+      },
+      "node": "evaluation",
+      "outputs": {
+        "metric:knowledge_coverage": 1.0,
+        "passed_bars": true,
+        "scores": {
+          "candidate_count": 5,
+          "knowledge_count": 5,
+          "knowledge_coverage": 1.0
+        }
+      },
+      "started_at": "2026-07-04T22:23:26.006183+00:00",
+      "status": "SUCCEEDED"
+    },
+    "execution": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.005512+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "execution",
+      "outputs": {
+        "execution_results": []
+      },
+      "started_at": "2026-07-04T22:23:26.005493+00:00",
+      "status": "SUCCEEDED"
+    },
+    "intake": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.002838+00:00",
+      "error": null,
+      "metrics": {},
+      "node": "intake",
+      "outputs": {
+        "normalized_query": "retrieval augmented generation for scientific literature review"
+      },
+      "started_at": "2026-07-04T22:23:26.002819+00:00",
+      "status": "SUCCEEDED"
+    },
+    "knowledge": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.004635+00:00",
+      "error": null,
+      "metrics": {
+        "knowledge_items": 5.0
+      },
+      "node": "knowledge",
+      "outputs": {
+        "knowledge_graph": {
+          "edges": [],
+          "nodes": [
+            {
+              "id": "paper:candidate_0",
+              "kind": "paper",
+              "label": ""
+            },
+            {
+              "id": "paper:candidate_1",
+              "kind": "paper",
+              "label": ""
+            },
+            {
+              "id": "paper:candidate_2",
+              "kind": "paper",
+              "label": ""
+            },
+            {
+              "id": "paper:candidate_3",
+              "kind": "paper",
+              "label": ""
+            },
+            {
+              "id": "paper:candidate_4",
+              "kind": "paper",
+              "label": ""
+            }
+          ]
+        },
+        "knowledge_items": [
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:candidate_0",
+            "source": null,
+            "title": ""
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:candidate_1",
+            "source": null,
+            "title": ""
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:candidate_2",
+            "source": null,
+            "title": ""
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:candidate_3",
+            "source": null,
+            "title": ""
+          },
+          {
+            "kind": "paper",
+            "knowledge_id": "paper:candidate_4",
+            "source": null,
+            "title": ""
+          }
+        ],
+        "metric:knowledge_items": 5.0
+      },
+      "started_at": "2026-07-04T22:23:26.004603+00:00",
+      "status": "SUCCEEDED"
+    },
+    "retrieval": {
+      "artifacts": [],
+      "attempts": 1,
+      "ended_at": "2026-07-04T22:23:26.003581+00:00",
+      "error": null,
+      "metrics": {
+        "retrieval_candidates": 5.0
+      },
+      "node": "retrieval",
+      "outputs": {
+        "candidates": [
+          {
+            "value": "Candidate(paper_id='rag_2020', title='Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', abstract='A retrieval-augmented sequence model conditions generation on non-parametric memory retrieved from a dense index.', published='2020-05-22', source='fixture', arxiv_id='2005.11401', doi='10.48550/arXiv.2005.11401', openalex_id=None)"
+          },
+          {
+            "value": "Candidate(paper_id='atlas_eval_001', title='Dataset-driven evaluation harnesses for scientific agents', abstract='Benchmark cases, predictions and objective bars are stored as first-class artifacts to keep agent evaluation reproducible.', published='2024-02-12', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.001', openalex_id=None)"
+          },
+          {
+            "value": "Candidate(paper_id='atlas_workflow_001', title='Explicit workflow graphs for reliable tool-using research systems', abstract='A typed workflow DAG records state, retries, checkpoints and node-level metrics for every research run.', published='2024-03-18', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.002', openalex_id=None)"
+          },
+          {
+            "value": "Candidate(paper_id='atlas_tracking_001', title='Local experiment tracking and artifact stores for AI research', abstract='Runs, metrics, configs and artifacts are logged locally before optional mirroring to hosted dashboards.', published='2024-04-10', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.003', openalex_id=None)"
+          },
+          {
+            "value": "Candidate(paper_id='atlas_index_001', title='Document ingestion pipelines for scientific knowledge graphs', abstract='Parsing, chunking, indexing and source-span conversion are separate contracts rather than a single opaque RAG step.', published='2024-05-05', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.004', openalex_id=None)"
+          }
+        ],
+        "metric:retrieval_candidates": 5.0,
+        "retrieval_receipts": {
+          "fixture": {
+            "count": 5
+          },
+          "providers": [
+            "fixture"
+          ]
+        }
+      },
+      "started_at": "2026-07-04T22:23:26.003502+00:00",
+      "status": "SUCCEEDED"
+    }
+  },
+  "run_id": "atlas_public_demo_3",
+  "spec_name": "atlas_research_os",
+  "spec_version": "1",
+  "started_at": "2026-07-04T22:23:26.002805+00:00",
+  "state": {
+    "artifact:final_state": "sha256:e853caf13b5007176757357c5011908cad22790648c399d758d53442e9707cd9",
+    "candidates": [
+      {
+        "value": "Candidate(paper_id='rag_2020', title='Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', abstract='A retrieval-augmented sequence model conditions generation on non-parametric memory retrieved from a dense index.', published='2020-05-22', source='fixture', arxiv_id='2005.11401', doi='10.48550/arXiv.2005.11401', openalex_id=None)"
+      },
+      {
+        "value": "Candidate(paper_id='atlas_eval_001', title='Dataset-driven evaluation harnesses for scientific agents', abstract='Benchmark cases, predictions and objective bars are stored as first-class artifacts to keep agent evaluation reproducible.', published='2024-02-12', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.001', openalex_id=None)"
+      },
+      {
+        "value": "Candidate(paper_id='atlas_workflow_001', title='Explicit workflow graphs for reliable tool-using research systems', abstract='A typed workflow DAG records state, retries, checkpoints and node-level metrics for every research run.', published='2024-03-18', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.002', openalex_id=None)"
+      },
+      {
+        "value": "Candidate(paper_id='atlas_tracking_001', title='Local experiment tracking and artifact stores for AI research', abstract='Runs, metrics, configs and artifacts are logged locally before optional mirroring to hosted dashboards.', published='2024-04-10', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.003', openalex_id=None)"
+      },
+      {
+        "value": "Candidate(paper_id='atlas_index_001', title='Document ingestion pipelines for scientific knowledge graphs', abstract='Parsing, chunking, indexing and source-span conversion are separate contracts rather than a single opaque RAG step.', published='2024-05-05', source='fixture', arxiv_id=None, doi='10.0000/atlas.demo.004', openalex_id=None)"
+      }
+    ],
+    "execution_results": [],
+    "final_artifact_id": "sha256:e853caf13b5007176757357c5011908cad22790648c399d758d53442e9707cd9",
+    "knowledge_graph": {
+      "edges": [],
+      "nodes": [
+        {
+          "id": "paper:candidate_0",
+          "kind": "paper",
+          "label": ""
+        },
+        {
+          "id": "paper:candidate_1",
+          "kind": "paper",
+          "label": ""
+        },
+        {
+          "id": "paper:candidate_2",
+          "kind": "paper",
+          "label": ""
+        },
+        {
+          "id": "paper:candidate_3",
+          "kind": "paper",
+          "label": ""
+        },
+        {
+          "id": "paper:candidate_4",
+          "kind": "paper",
+          "label": ""
+        }
+      ]
+    },
+    "knowledge_items": [
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:candidate_0",
+        "source": null,
+        "title": ""
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:candidate_1",
+        "source": null,
+        "title": ""
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:candidate_2",
+        "source": null,
+        "title": ""
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:candidate_3",
+        "source": null,
+        "title": ""
+      },
+      {
+        "kind": "paper",
+        "knowledge_id": "paper:candidate_4",
+        "source": null,
+        "title": ""
+      }
+    ],
+    "metric:knowledge_coverage": 1.0,
+    "metric:knowledge_items": 5.0,
+    "metric:retrieval_candidates": 5.0,
+    "normalized_query": "retrieval augmented generation for scientific literature review",
+    "passed_bars": true,
+    "query": "retrieval augmented generation for scientific literature review",
+    "retrieval_receipts": {
+      "fixture": {
+        "count": 5
+      },
+      "providers": [
+        "fixture"
+      ]
+    },
+    "scores": {
+      "candidate_count": 5,
+      "knowledge_count": 5,
+      "knowledge_coverage": 1.0
+    }
+  },
+  "status": "SUCCEEDED"
+}

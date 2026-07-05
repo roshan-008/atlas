@@ -1,0 +1,104 @@
+{
+  "metric": "point_in_time_title_equiv strict@20",
+  "baseline_base37": {
+    "hit": 29,
+    "n": 37
+  },
+  "upgraded_base37": {
+    "hit": 27,
+    "n": 37
+  },
+  "upgraded_extension": {
+    "hit": 12,
+    "n": 13
+  },
+  "wins": [
+    {
+      "idea": "nerf",
+      "baseline": null,
+      "upgraded": 20,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "gnn",
+      "baseline": 53,
+      "upgraded": 4,
+      "cell": "old/derivable"
+    },
+    {
+      "idea": "constitutional_ai",
+      "baseline": null,
+      "upgraded": 16,
+      "cell": "recent/coined"
+    },
+    {
+      "idea": "instruction_tuning",
+      "baseline": 38,
+      "upgraded": 5,
+      "cell": "recent/derivable"
+    },
+    {
+      "idea": "self_consistency",
+      "baseline": null,
+      "upgraded": 1,
+      "cell": "recent/derivable"
+    },
+    {
+      "idea": "mixture_of_depths",
+      "baseline": null,
+      "upgraded": 1,
+      "cell": "recent/derivable"
+    }
+  ],
+  "regressions": [
+    {
+      "idea": "adam",
+      "baseline": 3,
+      "upgraded": 22,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "transformer",
+      "baseline": 1,
+      "upgraded": 40,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "bert",
+      "baseline": 1,
+      "upgraded": 22,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "in_context_learning",
+      "baseline": 1,
+      "upgraded": null,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "t5",
+      "baseline": 1,
+      "upgraded": null,
+      "cell": "old/coined"
+    },
+    {
+      "idea": "rag",
+      "baseline": 2,
+      "upgraded": 69,
+      "cell": "old/derivable"
+    },
+    {
+      "idea": "vae",
+      "baseline": 1,
+      "upgraded": null,
+      "cell": "old/derivable"
+    },
+    {
+      "idea": "process_reward_model",
+      "baseline": 18,
+      "upgraded": null,
+      "cell": "recent/derivable"
+    }
+  ],
+  "note": "base37 run during a full S2 outage; reference-seeding channel never fired."
+}

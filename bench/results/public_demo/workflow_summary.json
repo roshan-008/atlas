@@ -1,0 +1,132 @@
+{
+  "run_id": "atlas_public_demo_5",
+  "status": "SUCCEEDED",
+  "query": "retrieval augmented generation for scientific literature review",
+  "candidate_count": 5,
+  "knowledge_items": 5,
+  "knowledge_coverage": 1.0,
+  "passed_bars": true,
+  "workflow_nodes": [
+    {
+      "node": "intake",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "normalized_query"
+      ],
+      "metrics": {},
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "node": "retrieval",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "candidates",
+        "retrieval_receipts"
+      ],
+      "metrics": {
+        "retrieval_candidates": 5.0
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "node": "knowledge",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "knowledge_graph",
+        "knowledge_items"
+      ],
+      "metrics": {
+        "knowledge_items": 5.0
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "node": "execution",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "execution_results"
+      ],
+      "metrics": {},
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "node": "evaluation",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "passed_bars",
+        "scores"
+      ],
+      "metrics": {
+        "knowledge_coverage": 1.0
+      },
+      "artifacts": [],
+      "error": null
+    },
+    {
+      "node": "artifact_publish",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "outputs": [
+        "final_artifact_id"
+      ],
+      "metrics": {},
+      "artifacts": [
+        "sha256:bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f"
+      ],
+      "error": null
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "sha256:bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+      "run_id": "atlas_public_demo_5",
+      "name": "final_state.json",
+      "sha256": "bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+      "size_bytes": 4481,
+      "media_type": "application/json",
+      "object_path": "objects/ba/bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+      "created_at": "2026-07-04T22:54:08.082449+00:00",
+      "labels": {
+        "kind": "final_state"
+      },
+      "source": "workflow"
+    },
+    {
+      "artifact_id": "sha256:9a43ec2da4403fca0aadfe34b6672f4dfc304a6e2804fcbd186fbd9b1f67997a",
+      "run_id": "atlas_public_demo_5",
+      "name": "workflow_run.json",
+      "sha256": "9a43ec2da4403fca0aadfe34b6672f4dfc304a6e2804fcbd186fbd9b1f67997a",
+      "size_bytes": 12669,
+      "media_type": "application/json",
+      "object_path": "objects/9a/9a43ec2da4403fca0aadfe34b6672f4dfc304a6e2804fcbd186fbd9b1f67997a",
+      "created_at": "2026-07-04T22:54:08.091551+00:00",
+      "labels": {
+        "kind": "workflow"
+      },
+      "source": "experiment_tracker"
+    },
+    {
+      "artifact_id": "sha256:5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+      "run_id": "atlas_public_demo_5",
+      "name": "workflow_events.json",
+      "sha256": "5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+      "size_bytes": 3059,
+      "media_type": "application/json",
+      "object_path": "objects/5b/5b84fb44e39854d4623b0e84ca2a4223d3d9227776a5b6f4ddafee0c082d21ce",
+      "created_at": "2026-07-04T22:54:08.094945+00:00",
+      "labels": {
+        "kind": "trace"
+      },
+      "source": "experiment_tracker"
+    }
+  ]
+}

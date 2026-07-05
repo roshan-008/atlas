@@ -1,0 +1,23 @@
+{
+  "n": 37,
+  "arms": {
+    "naive": {
+      "strict": 5,
+      "any": 6,
+      "mean_retrieved": 19.6
+    },
+    "drill": {
+      "strict": 30,
+      "any": 30,
+      "mean_retrieved": 357.5
+    },
+    "scoped": {
+      "strict": 7,
+      "any": 7,
+      "mean_retrieved": 18.1
+    }
+  },
+  "drill_edges_failed": 17,
+  "drill_edges_ok": 353,
+  "delta_strict_drill_minus_naive": 25
+}

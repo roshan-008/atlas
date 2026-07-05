@@ -1,0 +1,14 @@
+{
+  "artifact_id": "sha256:bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+  "created_at": "2026-07-04T22:54:08.082449+00:00",
+  "labels": {
+    "kind": "final_state"
+  },
+  "media_type": "application/json",
+  "name": "final_state.json",
+  "object_path": "objects/ba/bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+  "run_id": "atlas_public_demo_5",
+  "sha256": "bab79f73d2931c24069b98a9ed39ebb534da67a8fb24857c7dc3bead7dc1c94f",
+  "size_bytes": 4481,
+  "source": "workflow"
+}

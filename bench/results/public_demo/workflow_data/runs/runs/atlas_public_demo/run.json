@@ -1,0 +1,12 @@
+{
+  "config_hash": "86bf84bf6001b6259766e08e732ddc4a61533e10baf6ab6d340080e022d6d65c",
+  "ended_at": "2026-07-04T21:54:30.309634+00:00",
+  "experiment_name": "atlas_public_demo",
+  "run_id": "atlas_public_demo",
+  "started_at": "2026-07-04T21:54:30.296171+00:00",
+  "status": "FINISHED",
+  "tags": {
+    "profile": "default",
+    "workflow": "atlas_research_os"
+  }
+}

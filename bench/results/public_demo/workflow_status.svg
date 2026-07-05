@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="250" viewBox="0 0 980 250">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="42" y="36" font-family="Arial" font-size="20" font-weight="700">Atlas public workflow run</text>
+<text x="42" y="60" font-family="Arial" font-size="12" fill="#475569">run=atlas_public_demo_5 status=SUCCEEDED coverage=1.000</text>
+<rect x="42" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="58" y="130" font-family="Arial" font-size="13" font-weight="700">intake</text>
+<text x="58" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+<line x1="172" y1="136" x2="200" y2="136" stroke="#64748b" stroke-width="2"/>
+<polygon points="200,136 191,131 191,141" fill="#64748b"/>
+<rect x="200" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="216" y="130" font-family="Arial" font-size="13" font-weight="700">retrieval</text>
+<text x="216" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+<line x1="330" y1="136" x2="358" y2="136" stroke="#64748b" stroke-width="2"/>
+<polygon points="358,136 349,131 349,141" fill="#64748b"/>
+<rect x="358" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="374" y="130" font-family="Arial" font-size="13" font-weight="700">knowledge</text>
+<text x="374" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+<line x1="488" y1="136" x2="516" y2="136" stroke="#64748b" stroke-width="2"/>
+<polygon points="516,136 507,131 507,141" fill="#64748b"/>
+<rect x="516" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="532" y="130" font-family="Arial" font-size="13" font-weight="700">execution</text>
+<text x="532" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+<line x1="646" y1="136" x2="674" y2="136" stroke="#64748b" stroke-width="2"/>
+<polygon points="674,136 665,131 665,141" fill="#64748b"/>
+<rect x="674" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="690" y="130" font-family="Arial" font-size="13" font-weight="700">evaluation</text>
+<text x="690" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+<line x1="804" y1="136" x2="832" y2="136" stroke="#64748b" stroke-width="2"/>
+<polygon points="832,136 823,131 823,141" fill="#64748b"/>
+<rect x="832" y="102" rx="12" ry="12" width="130" height="68" fill="#16a34a" opacity="0.12" stroke="#16a34a" stroke-width="2"/>
+<text x="848" y="130" font-family="Arial" font-size="13" font-weight="700">artifact_publish</text>
+<text x="848" y="152" font-family="Arial" font-size="11" fill="#334155">SUCCEEDED</text>
+</svg>

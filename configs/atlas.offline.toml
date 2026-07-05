@@ -1,0 +1,13 @@
+extends = "atlas.default.toml"
+profile = "offline"
+
+[retrieval]
+providers = []
+max_results = 20
+ranker = "ranker_v2"
+cache = true
+
+[evaluation]
+suites = ["retro_novelty"]
+bars = { knowledge_coverage = 1.0 }
+output_format = "both"

@@ -1,0 +1,14 @@
+{
+  "artifact_id": "sha256:413243e01a8cc380b49e53dd10c2caa7561a925d751357015ff402431d9fae0d",
+  "created_at": "2026-07-04T22:50:57.037102+00:00",
+  "labels": {
+    "kind": "workflow"
+  },
+  "media_type": "application/json",
+  "name": "workflow_run.json",
+  "object_path": "objects/41/413243e01a8cc380b49e53dd10c2caa7561a925d751357015ff402431d9fae0d",
+  "run_id": "atlas_live_no_key_deduped",
+  "sha256": "413243e01a8cc380b49e53dd10c2caa7561a925d751357015ff402431d9fae0d",
+  "size_bytes": 34426,
+  "source": "experiment_tracker"
+}
